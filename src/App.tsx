@@ -1,12 +1,12 @@
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
-import styles from "./App.module.css";
+import "./App.css";
 
 const View = lazy(() => import("./shared/layouts/View"));
 const Home = lazy(() => import("./features/habits/views/Home"));
 const Calendar = lazy(() => import("./features/calendar/views/Calendar"));
 
-const RouteFallback = () => <p className={styles.routeFallback}>Loading...</p>;
+const RouteFallback = () => <p className="app__route-fallback">Loading...</p>;
 
 const App = () => {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
