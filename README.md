@@ -68,7 +68,6 @@ Data flow:
 
 More detail:
 
-- [Architecture](./docs/ARCHITECTURE.md)
 - [Troubleshooting](./docs/TROUBLESHOOTING.md)
 
 ## Scripts

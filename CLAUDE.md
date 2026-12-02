@@ -5,7 +5,8 @@ Habit tracker web app. Backend: Supabase (auth + data).
 
 ## Hard rules (always)
 
-- Workspace `../ARCHITECTURE_RULES.md` applies, except styling: this repo uses CSS Modules (`*.module.css` next to the component), not Tailwind.
+- Workspace `../ARCHITECTURE_RULES.md` applies in full, including Tailwind CSS for styling.
+- Styling is migrating from CSS Modules to Tailwind: new or touched components use Tailwind; don't add `*.module.css` files.
 - Env: `VITE_SUPABASE_CO`, `VITE_SUPABASE_ANON` in `.env` (see `.env.example`); never commit `.env`.
 
 ## On-demand docs
@@ -16,7 +17,7 @@ Habit tracker web app. Backend: Supabase (auth + data).
 ## Stack
 
 - React 19, TypeScript 5.9, Vite 7 (SWC), React Router 7, TanStack Query 5, Supabase JS 2
-- CSS Modules, Font Awesome 7, fontsource (Roboto, Alice)
+- Tailwind CSS (target; legacy CSS Modules being migrated), Font Awesome 7, fontsource (Roboto, Alice)
 - ESLint 9 + Prettier 3, depcheck, Vitest 4 + Testing Library (jsdom), husky
 - npm, Node 22.18 (`.nvmrc`); deploy: GitHub Pages (`.github/workflows/deploy-pages.yml`)
 
