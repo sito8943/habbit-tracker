@@ -6,9 +6,10 @@ Habit tracker web app. Backend: Supabase (auth + data).
 ## Hard rules (always)
 
 - Workspace `../ARCHITECTURE_RULES.md` applies in full, including Tailwind CSS for styling.
-- Styling is migrating from CSS Modules to Tailwind: new or touched components use Tailwind utilities in `className`; don't add `*.module.css` files; when you touch a component, migrate it and delete its module.
-- Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off until the CSS Modules are gone. Unlayered legacy CSS beats utilities on conflict.
-- Use tokens (`bg-primary`, `text-text-muted`), not arbitrary values; no interpolated class names; classes sorted by `prettier-plugin-tailwindcss`.
+- Styling: Tailwind through semantic classes (`className="habit-card"`), styles in a `styles.css` next to the component with `@reference "<path>/index.css";` + `@apply`. No utility lists inline in JSX. BEM names prefixed by the component (`habit-card__title`, `habit-card--done`).
+- CSS Modules are legacy: don't add `*.module.css`; when you touch a component, move its module to semantic classes and delete the module.
+- Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off until the CSS Modules are gone.
+- `@apply` uses tokens (`bg-primary`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
 - Env: `VITE_SUPABASE_CO`, `VITE_SUPABASE_ANON` in `.env` (see `.env.example`); never commit `.env`.
 
 ## On-demand docs
