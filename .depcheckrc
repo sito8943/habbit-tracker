@@ -1,6 +1,7 @@
 {
   "ignores": [
     "tailwindcss",
+    "prettier-plugin-tailwindcss",
     "@fortawesome/fontawesome-svg-core",
     "@fortawesome/free-regular-svg-icons",
     "@fortawesome/react-fontawesome"

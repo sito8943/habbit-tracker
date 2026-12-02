@@ -6,7 +6,10 @@ Habit tracker web app. Backend: Supabase (auth + data).
 ## Hard rules (always)
 
 - Workspace `../ARCHITECTURE_RULES.md` applies in full, including Tailwind CSS for styling.
-- Styling is migrating from CSS Modules to Tailwind: new or touched components use Tailwind; don't add `*.module.css` files.
+- Styling: Tailwind through semantic classes (`className="habit-card"`), styles in a `styles.css` next to the component with `@reference "<path>/index.css";` + `@apply`. No utility lists inline in JSX. BEM names prefixed by the component (`habit-card__title`, `habit-card--done`).
+- CSS Modules are legacy: don't add `*.module.css`; when you touch a component, move its module to semantic classes and delete the module.
+- Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off until the CSS Modules are gone.
+- `@apply` uses tokens (`bg-primary`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
 - Env: `VITE_SUPABASE_CO`, `VITE_SUPABASE_ANON` in `.env` (see `.env.example`); never commit `.env`.
 
 ## On-demand docs
@@ -17,7 +20,7 @@ Habit tracker web app. Backend: Supabase (auth + data).
 ## Stack
 
 - React 19, TypeScript 5.9, Vite 7 (SWC), React Router 7, TanStack Query 5, Supabase JS 2
-- Tailwind CSS (target; legacy CSS Modules being migrated), Font Awesome 7, fontsource (Roboto, Alice)
+- Tailwind CSS 4 (`@tailwindcss/vite`; legacy CSS Modules being migrated), Font Awesome 7, fontsource (Roboto, Alice)
 - ESLint 9 + Prettier 3, depcheck, Vitest 4 + Testing Library (jsdom), husky
 - npm, Node 22.18 (`.nvmrc`); deploy: GitHub Pages (`.github/workflows/deploy-pages.yml`)
 

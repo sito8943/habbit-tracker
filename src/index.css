@@ -1,5 +1,15 @@
-/* CSS Custom Properties */
-:root {
+/*
+ * Tailwind CSS 4 (CSS-first). Preflight is left out on purpose while legacy
+ * CSS Modules are migrated: it would change their base styles.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/*
+ * Design tokens. `static` keeps every variable in :root so legacy CSS Modules
+ * can still use var(--color-*). Tailwind utilities: bg-primary, text-text-muted...
+ */
+@theme static {
   --color-primary: #00997b;
   --color-bg-primary: #006654;
   --color-hover-primary: #1ab89a;
@@ -20,6 +30,9 @@
   --color-warning: #000000;
   --color-bg-error: hsl(0, 50%, 51%);
   --color-error: #fbfbfb;
+
+  --font-sans: "Roboto Variable", sans-serif;
+  --font-serif: "Alice", serif;
 }
 
 /* Base reset */
