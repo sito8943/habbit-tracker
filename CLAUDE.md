@@ -8,8 +8,8 @@ Habit tracker web app. Backend: Supabase (auth + data).
 - Workspace `../ARCHITECTURE_RULES.md` applies in full, including Tailwind CSS for styling.
 - Styling: Tailwind through semantic classes (`className="habit-card"`), styles in a `styles.css` next to the component with `@reference "<path>/index.css";` + `@apply`. No utility lists inline in JSX. BEM names prefixed by the component (`habit-card__title`, `habit-card--done`).
 - Don't add `*.module.css` files.
-- Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off (styles are written without it). `text-base` resolves to the `--color-base` color, not the font size: use `var(--text-base)`.
-- `@apply` uses tokens (`bg-primary`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
+- Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off (styles are written without it).
+- `@apply` uses tokens (`bg-primary`, `bg-surface`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
 - Env: `VITE_SUPABASE_CO`, `VITE_SUPABASE_ANON` in `.env` (see `.env.example`); never commit `.env`.
 
 ## On-demand docs
