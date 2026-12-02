@@ -1,0 +1,17 @@
+@reference "../../../../index.css";
+
+.sync-code-fab {
+  @apply fixed right-6 bottom-6 z-30;
+}
+
+.sync-code-fab__btn {
+  @apply size-12 rounded-full shadow-lg;
+  /* `text-base` would resolve to the --color-base token, so use the font vars */
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+.sync-code-fab__btn--buzz {
+  @apply origin-center;
+  animation: fab-buzz 1.2s ease-in-out 1;
+}
