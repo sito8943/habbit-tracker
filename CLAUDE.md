@@ -20,7 +20,7 @@ Habit tracker web app. Backend: Supabase (auth + data).
 ## Stack
 
 - React 19, TypeScript 5.9, Vite 7 (SWC), React Router 7, TanStack Query 5, Supabase JS 2
-- Tailwind CSS 4 (`@tailwindcss/vite`; semantic classes with `@apply`), Font Awesome 7, fontsource (Roboto, Alice)
+- Tailwind CSS 4 (`@tailwindcss/vite`; semantic classes with `@apply`), Font Awesome 7, fontsource (Roboto, Bebas Neue)
 - ESLint 9 + Prettier 3, depcheck, Vitest 4 + Testing Library (jsdom), husky
 - npm, Node 22.18 (`.nvmrc`); deploy: GitHub Pages (`.github/workflows/deploy-pages.yml`)
 
