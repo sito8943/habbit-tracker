@@ -1,0 +1,21 @@
+@reference "../../../../index.css";
+
+.calendar {
+  @apply rounded-lg border border-solid border-border bg-base-light p-3 shadow-xs;
+}
+
+.calendar__title {
+  @apply mb-2 text-lg font-semibold text-text capitalize;
+}
+
+.calendar__grid {
+  @apply grid grid-cols-7 gap-1 text-center;
+}
+
+.calendar__weekday {
+  @apply py-1 text-xs font-bold text-text-muted;
+}
+
+.calendar__legend {
+  @apply mt-2 text-xs text-text-muted;
+}

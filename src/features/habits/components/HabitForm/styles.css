@@ -1,0 +1,45 @@
+@reference "../../../../index.css";
+
+.habit-form {
+  @apply mt-4;
+}
+
+.habit-form__notice {
+  @apply mb-3;
+}
+
+.habit-form__input-row {
+  @apply mb-2 flex gap-2;
+}
+
+.habit-form__input {
+  @apply flex-1 rounded-md border border-solid border-border bg-base-light px-3 py-2 text-sm text-text;
+
+  &::placeholder {
+    @apply text-text-muted;
+  }
+
+  &:focus {
+    @apply border-primary outline-none;
+  }
+}
+
+.habit-form__add-btn {
+  @apply px-3 py-2;
+}
+
+.habit-form__color-picker {
+  @apply flex gap-1.5;
+}
+
+.habit-form__color-btn {
+  @apply size-6 rounded-xs border-2 border-solid p-0;
+}
+
+.habit-form__color-btn--active {
+  @apply border-text;
+}
+
+.habit-form__color-btn--inactive {
+  @apply border-transparent;
+}

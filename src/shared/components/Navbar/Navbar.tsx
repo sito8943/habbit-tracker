@@ -1,12 +1,13 @@
 import { NavLink } from "react-router";
-import styles from "./Navbar.module.css";
+import clsx from "clsx";
+import "./styles.css";
 
 const getLinkClass = ({ isActive }: { isActive: boolean }): string =>
-  isActive ? `${styles.link} ${styles.linkActive}` : styles.link;
+  clsx("navbar__link", { "navbar__link--active": isActive });
 
 const Navbar = () => {
   return (
-    <nav className={styles.nav} aria-label="Primary navigation">
+    <nav className="navbar" aria-label="Primary navigation">
       <NavLink to="/" end className={getLinkClass}>
         Today
       </NavLink>

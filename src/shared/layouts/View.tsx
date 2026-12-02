@@ -1,13 +1,13 @@
 import { Outlet } from "react-router";
 import { Navbar } from "../components";
-import styles from "./View.module.css";
+import "./styles.css";
 
 const View = () => {
   return (
     <main>
       <Navbar />
-      <div className={styles.wrapper}>
-        <h1 className={styles.title}>Focus Habit</h1>
+      <div className="view">
+        <h1 className="view__title">Focus Habit</h1>
         <Outlet />
       </div>
     </main>

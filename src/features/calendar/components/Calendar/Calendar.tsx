@@ -2,17 +2,17 @@ import { useCalendarMonth } from "../../hooks";
 import { WEEKDAYS } from "../../../../shared/utils/constants";
 import { Button } from "../../../../shared/components/Button";
 import type { CalendarPropsTypes } from "./types";
-import styles from "./Calendar.module.css";
+import "./styles.css";
 
 const Calendar = ({ logs, selectedDate, onSelectDate }: CalendarPropsTypes) => {
   const { monthLabel, firstDayOffset, days } = useCalendarMonth({ logs, selectedDate });
 
   return (
-    <section className={styles.section}>
-      <h3 className={styles.title}>{monthLabel}</h3>
-      <div className={styles.grid}>
+    <section className="calendar">
+      <h3 className="calendar__title">{monthLabel}</h3>
+      <div className="calendar__grid">
         {WEEKDAYS.map((d) => (
-          <div key={d} className={styles.weekday}>
+          <div key={d} className="calendar__weekday">
             {d}
           </div>
         ))}
@@ -35,7 +35,7 @@ const Calendar = ({ logs, selectedDate, onSelectDate }: CalendarPropsTypes) => {
           );
         })}
       </div>
-      <p className={styles.legend}>
+      <p className="calendar__legend">
         Blue = selected · Green = logged · Orange = today (if not selected/logged)
       </p>
     </section>

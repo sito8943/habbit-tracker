@@ -1,0 +1,25 @@
+@reference "../../../index.css";
+
+.notice {
+  @apply rounded-sm border border-solid px-2 py-1 text-sm;
+}
+
+.notice--neutral {
+  @apply border-border bg-base-light text-text;
+}
+
+.notice--info {
+  @apply border-bg-info bg-bg-info text-info;
+}
+
+.notice--success {
+  @apply border-bg-success bg-bg-success text-success;
+}
+
+.notice--warning {
+  @apply border-bg-warning bg-bg-warning text-warning;
+}
+
+.notice--error {
+  @apply border-bg-error bg-bg-error text-error;
+}

@@ -1,0 +1,17 @@
+@reference "../../../index.css";
+
+.navbar {
+  @apply my-4 flex w-full justify-end gap-2 pr-4;
+}
+
+.navbar__link {
+  @apply flex items-center rounded-sm px-2 py-1 text-sm font-medium text-text no-underline transition-colors;
+
+  &:hover {
+    @apply text-primary;
+  }
+}
+
+.navbar__link--active {
+  @apply text-primary;
+}

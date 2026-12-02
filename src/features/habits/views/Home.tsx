@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react";
 import { HabitForm, HabitList } from "../components";
 import { useHomeView } from "../hooks";
 import { SyncCodeFab } from "../../sync/components/SyncCodeFab";
-import styles from "./Home.module.css";
+import "./styles.css";
 
 const AuthPromptModal = lazy(() =>
   import("../../auth/components/AuthPromptModal").then((module) => ({
@@ -25,7 +25,7 @@ const Home = () => {
 
   return (
     <>
-      <h2 className={styles.subtitle}>
+      <h2 className="home__subtitle">
         {selectedDate} — {doneCount}/{totalHabits} done
       </h2>
       <HabitList onInteraction={handleFirstInteraction} />
