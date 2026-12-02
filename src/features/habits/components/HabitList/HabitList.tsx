@@ -4,7 +4,8 @@ import { useHabitList } from "../../hooks";
 import { IconButton } from "../../../../shared/components/Button";
 import { Notice } from "../../../../shared/components/Notice";
 import type { HabitListProps } from "../types";
-import styles from "./HabitList.module.css";
+import clsx from "clsx";
+import "./styles.css";
 
 const HabitList = ({ onInteraction }: HabitListProps) => {
   const { items, isEmpty, error, isSyncing, isDeletingHabit, onDelete, onToggle } = useHabitList({
@@ -12,35 +13,35 @@ const HabitList = ({ onInteraction }: HabitListProps) => {
   });
 
   if (isEmpty) {
-    return <p className={styles.empty}>No habits yet. Add one below!</p>;
+    return <p className="habit-list__empty">No habits yet. Add one below!</p>;
   }
 
   return (
-    <ul className={styles.list}>
+    <ul className="habit-list">
       {error ? (
-        <Notice role="alert" tone="error" className={styles.notice}>
+        <Notice role="alert" tone="error" className="habit-list__notice">
           {error.message}
         </Notice>
       ) : null}
       {items.map((habit) => {
         return (
-          <li key={habit.id} className={styles.item} style={habit.style}>
+          <li key={habit.id} className="habit-list__item" style={habit.style}>
             <input
               disabled={isSyncing}
               type="checkbox"
               id={habit.inputId}
               checked={habit.logged}
               onChange={() => onToggle(habit.id)}
-              className={styles.checkbox}
+              className="habit-list__checkbox"
             />
             <label
               htmlFor={habit.inputId}
-              className={`${styles.label} ${habit.logged ? styles.labelLogged : ""}`}
+              className={clsx("habit-list__label", { "habit-list__label--logged": habit.logged })}
             >
               {habit.name}
             </label>
             {habit.streak > 0 && (
-              <span title="Current streak" className={styles.streak}>
+              <span title="Current streak" className="habit-list__streak">
                 {habit.streak}d
               </span>
             )}

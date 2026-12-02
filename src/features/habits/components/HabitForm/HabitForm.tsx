@@ -2,7 +2,8 @@ import { useHabitForm } from "../../hooks";
 import { Button } from "../../../../shared/components/Button";
 import { Notice } from "../../../../shared/components/Notice";
 import type { HabitFormProps } from "../types";
-import styles from "./HabitForm.module.css";
+import clsx from "clsx";
+import "./styles.css";
 
 const HabitForm = ({ onInteraction }: HabitFormProps) => {
   const {
@@ -17,38 +18,43 @@ const HabitForm = ({ onInteraction }: HabitFormProps) => {
   } = useHabitForm({ onInteraction });
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className="habit-form">
       {error ? (
-        <Notice role="alert" tone="error" className={styles.notice}>
+        <Notice role="alert" tone="error" className="habit-form__notice">
           {error.message}
         </Notice>
       ) : null}
-      <div className={styles.inputRow}>
+      <div className="habit-form__input-row">
         <input
           value={name}
           onChange={handleNameChange}
           disabled={isCreatingHabit}
           placeholder="New habit..."
-          className={styles.input}
+          className="habit-form__input"
         />
         <Button
           type="submit"
           variant="filled"
           color="primary"
-          className={styles.addBtn}
+          className="habit-form__add-btn"
           disabled={isCreatingHabit}
         >
           {isCreatingHabit ? "Adding..." : "Add"}
         </Button>
       </div>
-      <div className={styles.colorPicker}>
+      <div className="habit-form__color-picker">
         {colors.map((nextColor) => (
           <Button
             key={nextColor}
             type="button"
             onClick={() => handleColorSelect(nextColor)}
             aria-label={`Select color ${nextColor}`}
-            className={`${styles.colorBtn} ${color === nextColor ? styles.colorBtnActive : styles.colorBtnInactive}`}
+            className={clsx(
+              "habit-form__color-btn",
+              color === nextColor
+                ? "habit-form__color-btn--active"
+                : "habit-form__color-btn--inactive"
+            )}
             style={{ background: nextColor }}
           />
         ))}
