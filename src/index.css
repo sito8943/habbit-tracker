@@ -1,12 +1,12 @@
 /*
- * Tailwind CSS 4 (CSS-first). Preflight is left out on purpose while legacy
- * CSS Modules are migrated: it would change their base styles.
+ * Tailwind CSS 4 (CSS-first). Preflight is left out on purpose: the base styles
+ * below and the component styles were written without it.
  */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /*
- * Design tokens. `static` keeps every variable in :root so legacy CSS Modules
+ * Design tokens. `static` keeps every variable in :root so plain CSS
  * can still use var(--color-*). Tailwind utilities: bg-primary, text-text-muted...
  */
 @theme static {
