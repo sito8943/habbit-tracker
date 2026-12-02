@@ -33,7 +33,7 @@
 }
 
 .auth-prompt__title {
-  @apply pr-14 text-lg font-semibold text-text;
+  @apply pr-14 text-lg text-text;
 }
 
 .auth-prompt__description {

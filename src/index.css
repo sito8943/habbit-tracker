@@ -32,7 +32,7 @@
   --color-error: #fbfbfb;
 
   --font-sans: "Roboto Variable", sans-serif;
-  --font-serif: "Alice", serif;
+  --font-display: "Bebas Neue", sans-serif;
 }
 
 /* Base reset */
@@ -45,14 +45,18 @@
 /* Base styles */
 body {
   margin: 0;
-  font-family: "Roboto Variable", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 400;
   background-color: var(--color-surface);
   color: var(--color-text);
 }
 
-h1 {
-  font-family: "Alice", serif;
+/* Titles use Bebas Neue like the FocusHabit app. It has one weight: no bold. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
 }
 
 /* Button component classes */

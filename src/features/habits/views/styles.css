@@ -1,5 +1,5 @@
 @reference "../../../index.css";
 
 .home__subtitle {
-  @apply mb-3 text-lg font-semibold text-text-muted;
+  @apply mb-3 text-lg text-text-muted;
 }

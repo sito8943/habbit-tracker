@@ -4,7 +4,7 @@ import "./index.css";
 import App from "./App.tsx";
 import { AppProviders } from "./providers";
 
-import "@fontsource/alice";
+import "@fontsource/bebas-neue";
 import "@fontsource-variable/roboto";
 
 createRoot(document.getElementById("root")!).render(

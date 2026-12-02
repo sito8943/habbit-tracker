@@ -5,7 +5,7 @@
 }
 
 .calendar__title {
-  @apply mb-2 text-lg font-semibold text-text capitalize;
+  @apply mb-2 text-lg text-text capitalize;
 }
 
 .calendar__grid {
