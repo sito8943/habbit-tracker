@@ -1,7 +1,7 @@
 @reference "../../../../index.css";
 
 .calendar {
-  @apply rounded-lg border border-solid border-border bg-base-light p-3 shadow-xs;
+  @apply rounded-lg border border-solid border-border bg-surface-light p-3 shadow-xs;
 }
 
 .calendar__title {

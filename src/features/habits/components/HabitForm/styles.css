@@ -13,7 +13,7 @@
 }
 
 .habit-form__input {
-  @apply flex-1 rounded-md border border-solid border-border bg-base-light px-3 py-2 text-sm text-text;
+  @apply flex-1 rounded-md border border-solid border-border bg-surface-light px-3 py-2 text-sm text-text;
 
   &::placeholder {
     @apply text-text-muted;

@@ -1,7 +1,7 @@
 @reference "../../index.css";
 
 .view {
-  @apply mx-auto mt-10 max-w-120 rounded-lg border border-solid border-border bg-base-light p-4;
+  @apply mx-auto mt-10 max-w-120 rounded-lg border border-solid border-border bg-surface-light p-4;
 }
 
 .view__title {

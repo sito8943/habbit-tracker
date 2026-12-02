@@ -6,7 +6,7 @@
 
 .sync-code-fab__btn {
   @apply size-12 rounded-full shadow-lg;
-  /* `text-base` would resolve to the --color-base token, so use the font vars */
+  /* `text-base` would resolve to the --color-surface token, so use the font vars */
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
 }
