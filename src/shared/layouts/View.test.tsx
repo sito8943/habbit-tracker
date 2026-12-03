@@ -19,13 +19,13 @@ const renderView = (indexElement: ReactElement = <p data-testid="outlet-content"
   );
 
 describe("View layout", () => {
-  it("renders main layout with navbar", () => {
+  it("renders the sidebar and the main region", () => {
     renderView();
 
-    expect(screen.getByRole("heading", { level: 1, name: "Focus Habit" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Primary navigation" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Today" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Calendar" })).toBeInTheDocument();
+    expect(screen.getByRole("main")).toBeInTheDocument();
   });
 
   it("renders nested route content", () => {

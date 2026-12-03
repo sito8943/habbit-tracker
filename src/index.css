@@ -57,6 +57,8 @@
   --color-heat-3: #1f9c80;
   --color-heat-4: #00664f;
   --color-ink-block: #041e42;
+  /* Text/icons on a user-picked habit color: dark in both themes (>= 3:1 on the palette). */
+  --color-on-habit: #1b1b1b;
 
   /* Brand constants (never on a dark background: use tertiary / ink-block). */
   --color-brand-navy: #041e42;
@@ -71,6 +73,8 @@
   --color-on-success: var(--color-on-primary);
   --color-warning: var(--color-secondary);
   --color-on-warning: #2a1a00;
+
+  --spacing-sidebar: 15.5rem;
 
   --radius-xs: 3px;
   --radius-sm: 8px;

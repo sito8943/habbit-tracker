@@ -1,18 +1,18 @@
 import { Outlet } from "react-router";
 import { GuestBanner } from "../../features/auth/components";
-import { Navbar } from "../components";
+import { Sidebar } from "../components";
 import "./styles.css";
 
+/** Signed-in shell: sidebar on the left (top bar on small screens), the view on the right */
 const View = () => {
   return (
-    <main>
-      <Navbar />
-      <div className="view">
-        <h1 className="view__title">Focus Habit</h1>
+    <div className="view">
+      <Sidebar />
+      <main className="view__main">
         <GuestBanner />
         <Outlet />
-      </div>
-    </main>
+      </main>
+    </div>
   );
 };
 
