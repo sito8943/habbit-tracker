@@ -1,0 +1,9 @@
+@reference "../../../../index.css";
+
+.auth-link {
+  @apply text-primary no-underline;
+
+  &:hover {
+    @apply underline;
+  }
+}

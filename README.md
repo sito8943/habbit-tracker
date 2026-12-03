@@ -35,6 +35,9 @@ npm ci
 ```bash
 VITE_SUPABASE_CO=...
 VITE_SUPABASE_ANON=...
+# sito-auth (sign-in) and habits API; defaults shown
+VITE_AUTH_URL=http://localhost:8081
+VITE_API_URL=http://localhost:8085
 # optional
 VITE_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY=...
 ```

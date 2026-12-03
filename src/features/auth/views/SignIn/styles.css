@@ -1,0 +1,9 @@
+@reference "../../../../index.css";
+
+.sign-in__helper {
+  @apply m-0;
+}
+
+.sign-in__remember {
+  @apply flex items-center gap-2 text-sm text-text;
+}
