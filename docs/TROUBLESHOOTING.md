@@ -43,15 +43,16 @@ Checklist:
 2. Confirm Node version from `.nvmrc`.
 3. Clear stale state and rerun tests: `npm run test`.
 
-## Deploy path issues on GitHub Pages
+## Deploy issues on Firebase Hosting
+
+Site `sito-focus-habit` in Firebase project `sitonotas`, served at https://habit.sito8943.com.
 
 Symptom:
 
-- App loads blank screen or broken assets in Pages.
+- Deploy job skipped, or routes other than `/` return 404.
 
 Fix:
 
-1. Build using repository base path:
-   - `npm run build -- --base=/<repo-name>/`
-2. Ensure `dist/404.html` is copied from `dist/index.html` for SPA fallback.
-3. Verify deploy workflow completed successfully.
+1. CI deploys need the `FIREBASE_SERVICE_ACCOUNT_SITONOTAS` repo secret; without it the deploy jobs are skipped with a warning.
+2. Manual deploy: `npm run deploy` (build + `firebase deploy --only hosting:sito-focus-habit`).
+3. SPA routes rely on the `**` → `/index.html` rewrite in `firebase.json`.

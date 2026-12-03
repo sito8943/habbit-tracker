@@ -22,7 +22,7 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 - React 19, TypeScript 5.9, Vite 7 (SWC), React Router 7, TanStack Query 5, Supabase JS 2
 - Tailwind CSS 4 (`@tailwindcss/vite`; semantic classes with `@apply`), Font Awesome 7, fontsource (Roboto, Bebas Neue)
 - ESLint 9 + Prettier 3, depcheck, Vitest 4 + Testing Library (jsdom), husky
-- npm, Node 22.18 (`.nvmrc`); deploy: GitHub Pages (`.github/workflows/deploy-pages.yml`)
+- npm, Node 22.18 (`.nvmrc`); deploy: Firebase Hosting site `sito-focus-habit` (project `sitonotas`, https://habit.sito8943.com) via `.github/workflows/ci.yml` or `npm run deploy`
 
 ## Commands
 

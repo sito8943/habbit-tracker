@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "preview": "vite preview",
+    "deploy": "npm run build && firebase deploy --only hosting:sito-focus-habit",
     "prepare": "husky"
   },
   "dependencies": {
