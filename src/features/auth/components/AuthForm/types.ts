@@ -6,7 +6,7 @@ export type AuthFormProps = {
   children: ReactNode;
   /** Submit button and other actions */
   actions: ReactNode;
-  /** Links below the form (recovery, back to sign in...) */
+  /** Helper links under the fields (recovery, back to sign in...) */
   footer?: ReactNode;
   /** Error shown above the actions */
   error?: string | null;

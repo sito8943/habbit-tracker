@@ -1,9 +1,9 @@
 @reference "../../../../index.css";
 
-.auth-layout__card {
-  @apply mx-auto mt-10 max-w-120 rounded-lg border border-solid border-outline bg-surface p-4;
+.auth-layout {
+  @apply relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-4 py-16;
 }
 
-.auth-layout__title {
-  @apply mb-4 text-4xl;
+.auth-layout__header {
+  @apply absolute inset-x-0 top-0 z-10 flex items-center justify-end p-3;
 }

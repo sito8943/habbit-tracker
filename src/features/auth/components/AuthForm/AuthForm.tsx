@@ -1,7 +1,8 @@
-import { Notice } from "../../../../shared/components";
+import { Logo, Notice } from "../../../../shared/components";
 import type { AuthFormProps } from "./types";
 import "./styles.css";
 
+/** Auth screen: logo, title, fields, helper links and actions, revealed in steps. */
 const AuthForm = ({
   title,
   onSubmit,
@@ -12,24 +13,23 @@ const AuthForm = ({
   success,
 }: AuthFormProps) => {
   return (
-    <section className="auth-form">
-      <h2 className="auth-form__title">{title}</h2>
-      <form className="auth-form__form" onSubmit={onSubmit} noValidate>
-        {children}
+    <form className="auth-form" onSubmit={onSubmit} noValidate>
+      <div className="auth-form__header auth-form__block">
+        <Logo />
+        <h1 className="auth-form__title">{title}</h1>
+      </div>
+      <div className="auth-form__content auth-form__block">
+        <div className="auth-form__fields">{children}</div>
+        {footer && <div className="auth-form__footer">{footer}</div>}
         {error && (
-          <Notice tone="error" role="alert" className="auth-form__notice">
+          <Notice tone="error" role="alert">
             {error}
           </Notice>
         )}
-        {success && (
-          <Notice tone="success" className="auth-form__notice">
-            {success}
-          </Notice>
-        )}
-        <div className="auth-form__actions">{actions}</div>
-      </form>
-      {footer && <div className="auth-form__footer">{footer}</div>}
-    </section>
+        {success && <Notice tone="success">{success}</Notice>}
+      </div>
+      <div className="auth-form__actions auth-form__block">{actions}</div>
+    </form>
   );
 };
 

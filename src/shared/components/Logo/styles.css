@@ -1,0 +1,13 @@
+@reference "../../../index.css";
+
+.logo {
+  @apply flex w-full flex-col items-center gap-3 text-tertiary;
+}
+
+.logo__mark {
+  @apply h-16 w-auto;
+}
+
+.logo__name {
+  @apply font-display text-5xl leading-none;
+}

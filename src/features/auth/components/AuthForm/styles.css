@@ -1,17 +1,80 @@
 @reference "../../../../index.css";
 
+.auth-form {
+  @apply flex w-full max-w-110 flex-col items-start gap-2 px-5 py-5;
+  animation: auth-form-appear 300ms ease-out both;
+}
+
+.auth-form__header {
+  @apply mb-3 flex w-full flex-col items-start gap-8;
+}
+
 .auth-form__title {
-  @apply mb-4 text-3xl;
+  @apply m-0 text-4xl leading-none text-tertiary;
 }
 
-.auth-form__notice {
-  @apply mb-3;
+.auth-form__content {
+  @apply flex w-full flex-col gap-4;
 }
 
-.auth-form__actions {
-  @apply mt-2 flex justify-end;
+.auth-form__fields {
+  @apply flex w-full flex-col gap-5;
 }
 
 .auth-form__footer {
-  @apply mt-4 flex flex-col gap-1 text-sm text-on-surface-variant;
+  @apply text-base text-on-surface-variant;
+
+  & p {
+    @apply m-0;
+  }
+}
+
+.auth-form__actions {
+  @apply mt-4 flex w-full flex-wrap gap-3;
+}
+
+/* Staggered entrance: the form fades in, then each block rises in order. */
+.auth-form__block {
+  animation: auth-form-block-appear 420ms ease-out both;
+}
+
+.auth-form__block:nth-child(1) {
+  animation-delay: 120ms;
+}
+
+.auth-form__block:nth-child(2) {
+  animation-delay: 220ms;
+}
+
+.auth-form__block:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@keyframes auth-form-appear {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes auth-form-block-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-form,
+  .auth-form__block {
+    animation: none;
+  }
 }
