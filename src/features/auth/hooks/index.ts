@@ -1,1 +1,1 @@
-export * from "./useAuthPromptModal";
+export * from "./useCurrentUserId";

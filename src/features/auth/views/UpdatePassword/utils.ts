@@ -25,7 +25,7 @@ const readParam = (search: URLSearchParams, hash: URLSearchParams, key: string):
 /**
  * Builds the sito-auth reset request from the recovery link the email opened.
  * Supports `token_hash` + `type=recovery` links and links that carry the
- * Supabase session tokens (`access_token` [+ `refresh_token`]).
+ * session tokens (`access_token` [+ `refresh_token`]).
  * @param hash - location.hash
  * @param search - location.search
  * @param newPassword - password typed by the user

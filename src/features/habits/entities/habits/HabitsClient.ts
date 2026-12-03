@@ -1,69 +1,31 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "../../../../shared/lib/supabase/database.types";
-import type { Habit } from "../../utils/habits";
+import type { HttpClient } from "../../../../shared/lib/http";
+import { fetchAllPages, parseIdList } from "../../../../shared/lib/api";
+import type { Habit } from "../../models";
+import { HABITS_BATCH_PATH, HABITS_PATH } from "./constants";
 import type { CreateHabitInput, HabitsClientContract } from "./types";
-
-type HabitRow = Database["public"]["Tables"]["habits"]["Row"];
-
-const mapHabitRow = (row: HabitRow): Habit => ({
-  id: row.id,
-  name: row.name,
-  color: row.color,
-  createdAt: row.created_at,
-  updatedAt: row.updated_at,
-  deletedAt: row.deleted_at,
-});
+import { buildCreateHabitPayload, isLiveHabit, parseHabit } from "./utils";
 
 export class HabitsClient implements HabitsClientContract {
-  private readonly supabase: SupabaseClient<Database>;
+  private readonly http: HttpClient;
 
-  constructor(supabase: SupabaseClient<Database>) {
-    this.supabase = supabase;
+  constructor(http: HttpClient) {
+    this.http = http;
   }
 
-  async listHabits(code: string): Promise<Habit[]> {
-    const { data, error } = await this.supabase
-      .from("habits")
-      .select("*")
-      .eq("code", code)
-      .is("deleted_at", null)
-      .order("created_at", { ascending: true });
-
-    if (error) {
-      throw new Error(`Failed to load habits: ${error.message}`);
-    }
-
-    return ((data as HabitRow[] | null) ?? []).map(mapHabitRow);
+  async listHabits(): Promise<Habit[]> {
+    const habits = await fetchAllPages(this.http, { path: HABITS_PATH, parseItem: parseHabit });
+    return habits.filter(isLiveHabit);
   }
 
-  async createHabit(input: CreateHabitInput, code: string): Promise<Habit> {
-    const { data, error } = await this.supabase
-      .from("habits")
-      .insert({
-        name: input.name,
-        color: input.color,
-        code,
-      })
-      .select("*")
-      .single();
-
-    if (error) {
-      throw new Error(`Failed to create habit: ${error.message}`);
-    }
-
-    return mapHabitRow(data as HabitRow);
+  async createHabit(input: CreateHabitInput): Promise<number> {
+    const body = [buildCreateHabitPayload(input, crypto.randomUUID())];
+    const ids = parseIdList(await this.http.post<unknown>(HABITS_BATCH_PATH, body), "habit");
+    const [id] = ids;
+    if (id === undefined) throw new Error("The server did not return the new habit id");
+    return id;
   }
 
-  async softDeleteHabit(id: number, code: string): Promise<void> {
-    const { error } = await this.supabase
-      .from("habits")
-      .update({ deleted_at: new Date().toISOString() })
-      .eq("id", id)
-      .eq("code", code)
-      .is("deleted_at", null);
-
-    if (error) {
-      throw new Error(`Failed to delete habit: ${error.message}`);
-    }
+  async deleteHabits(ids: number[]): Promise<void> {
+    await this.http.delete<void>(HABITS_PATH, ids);
   }
 }

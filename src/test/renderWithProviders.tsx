@@ -4,7 +4,6 @@ import type { ReactElement } from "react";
 import type { Account } from "../features/auth/models";
 import { AppProviders } from "../providers";
 import type { ApiManager } from "../shared/lib/api";
-import type { SupabaseManagerLike } from "../shared/lib/supabase/manager.types";
 
 export const TEST_ACCOUNT: Account = {
   user: {
@@ -30,7 +29,7 @@ export const createTestQueryClient = () =>
   });
 
 type RenderWithProvidersOptions = {
-  manager: SupabaseManagerLike;
+  /** Use `createMockApi().apiManager` to fake servers/habits */
   apiManager?: ApiManager;
   /** Signed-in account by default; pass `{}` to render signed out */
   account?: Account;
@@ -41,18 +40,16 @@ type RenderWithProvidersOptions = {
 export const renderWithProviders = (
   ui: ReactElement,
   {
-    manager,
     apiManager,
     account = TEST_ACCOUNT,
     queryClient,
     renderOptions,
-  }: RenderWithProvidersOptions
+  }: RenderWithProvidersOptions = {}
 ) => {
   const resolvedQueryClient = queryClient ?? createTestQueryClient();
 
   return render(
     <AppProviders
-      manager={manager}
       apiManager={apiManager}
       initialAccount={account}
       queryClient={resolvedQueryClient}

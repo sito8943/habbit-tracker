@@ -3,14 +3,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useHabitList } from "../../hooks";
 import { IconButton } from "../../../../shared/components/Button";
 import { Notice } from "../../../../shared/components/Notice";
-import type { HabitListProps } from "../types";
 import clsx from "clsx";
 import "./styles.css";
 
-const HabitList = ({ onInteraction }: HabitListProps) => {
-  const { items, isEmpty, error, isSyncing, isDeletingHabit, onDelete, onToggle } = useHabitList({
-    onInteraction,
-  });
+const HabitList = () => {
+  const { items, isEmpty, error, isSyncing, isDeletingHabit, onDelete, onToggle } = useHabitList();
 
   if (isEmpty) {
     return <p className="habit-list__empty">No habits yet. Add one below!</p>;

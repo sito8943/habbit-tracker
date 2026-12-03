@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   useCreateHabitMutation,
   useDeleteHabitMutation,
@@ -6,21 +6,15 @@ import {
   useLogsQuery,
   useToggleLogMutation,
 } from "../../entities";
-import useLocalStorage from "../../../../shared/hooks/useLocalStorage";
-import { getHabitLogsCacheKey, getHabitsCacheKey } from "../../utils/cache";
-import { today, type Habit, type LogEntry } from "../../utils/habits";
-import { useSyncCode } from "../../../sync/providers/SyncCode";
+import { today } from "../../utils/habits";
 import type { HabitsContextType, HabitsProviderProps } from "./types";
 import { mergeErrors } from "./utils";
 import { HabitsContext } from "./useHabitsContext";
 
 export const HabitsProvider = ({ children }: HabitsProviderProps) => {
-  const { code } = useSyncCode();
   const [selectedDate, setSelectedDate] = useState(() => today());
-  const [cachedHabits, setCachedHabits] = useLocalStorage<Habit[]>(getHabitsCacheKey(code), []);
-  const [cachedLogs, setCachedLogs] = useLocalStorage<LogEntry[]>(getHabitLogsCacheKey(code), []);
-  const habitsQuery = useHabitsQuery(cachedHabits);
-  const logsQuery = useLogsQuery(cachedLogs);
+  const habitsQuery = useHabitsQuery();
+  const logsQuery = useLogsQuery();
   const {
     mutate: createHabit,
     error: createHabitError,
@@ -36,18 +30,6 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
     error: toggleLogError,
     isPending: isTogglingLog,
   } = useToggleLogMutation();
-
-  useEffect(() => {
-    if (habitsQuery.data) {
-      setCachedHabits(habitsQuery.data);
-    }
-  }, [habitsQuery.data, setCachedHabits]);
-
-  useEffect(() => {
-    if (logsQuery.data) {
-      setCachedLogs(logsQuery.data);
-    }
-  }, [logsQuery.data, setCachedLogs]);
 
   const addHabit = useCallback(
     (name: string, color: string) => {

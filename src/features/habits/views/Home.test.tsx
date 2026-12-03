@@ -1,36 +1,35 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { COLORS } from "../../../shared/utils/constants";
 import Home from "./Home";
-import { createMockSupabaseManager } from "../../../test/mockSupabaseManager";
+import { createMockApi, type MockApiSeed } from "../../../test/mockApi";
 import { renderWithProviders } from "../../../test/renderWithProviders";
 import { today } from "../utils/habits";
 
-describe("Home view", () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
+const renderHome = (seed?: MockApiSeed) => {
+  const api = createMockApi(seed);
+  renderWithProviders(
+    <MemoryRouter initialEntries={["/"]}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+      </Routes>
+    </MemoryRouter>,
+    { apiManager: api.apiManager }
+  );
+  return api;
+};
 
-  it("renders habits and progress from habits context", async () => {
+describe("Home view", () => {
+  it("renders habits and progress from the API", async () => {
     const selectedDate = today();
 
-    const manager = createMockSupabaseManager({
+    renderHome({
       habits: [
         { id: 1, name: "Read", color: "#3498db" },
         { id: 2, name: "Workout", color: "#2ecc71" },
       ],
-      logs: [{ id: 1, habitId: 1, date: selectedDate }],
+      logs: [{ id: 1, habitId: 1, logDate: selectedDate }],
     });
-
-    renderWithProviders(
-      <MemoryRouter initialEntries={["/"]}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-      </MemoryRouter>,
-      { manager }
-    );
 
     expect(await screen.findByText("Read", {}, { timeout: 10_000 })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
@@ -39,17 +38,20 @@ describe("Home view", () => {
     expect(screen.getByRole("button", { name: "Add" })).toBeInTheDocument();
   });
 
-  it("creates a new habit from form", async () => {
-    const manager = createMockSupabaseManager();
+  it("hides soft-deleted habits", async () => {
+    renderHome({
+      habits: [
+        { id: 1, name: "Read", color: "#3498db" },
+        { id: 2, name: "Gone", color: "#2ecc71", deletedAt: "2026-02-01T00:00:00.000000Z" },
+      ],
+    });
 
-    renderWithProviders(
-      <MemoryRouter initialEntries={["/"]}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-      </MemoryRouter>,
-      { manager }
-    );
+    expect(await screen.findByText("Read", {}, { timeout: 10_000 })).toBeInTheDocument();
+    expect(screen.queryByText("Gone")).not.toBeInTheDocument();
+  });
+
+  it("creates a new habit from the form and lists it", async () => {
+    const { state } = renderHome();
 
     fireEvent.change(screen.getByPlaceholderText("New habit..."), {
       target: { value: "Write tests" },
@@ -57,69 +59,27 @@ describe("Home view", () => {
     fireEvent.click(screen.getByRole("button", { name: "Add" }));
 
     expect(await screen.findByText("Write tests", {}, { timeout: 10_000 })).toBeInTheDocument();
-
-    const createHabitSpy = vi.spyOn(manager.habitsClient, "createHabit");
-    fireEvent.change(screen.getByPlaceholderText("New habit..."), {
-      target: { value: "Read docs" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Add" }));
-
-    await waitFor(() => {
-      expect(createHabitSpy).toHaveBeenCalledWith(
-        { name: "Read docs", color: COLORS[0] },
-        expect.any(String)
-      );
-    });
+    expect(state.habits).toHaveLength(1);
   });
 
-  it("shows recovery code prompt only after clicking the floating action button", async () => {
-    const manager = createMockSupabaseManager({
+  it("marks and unmarks the selected day with POST and DELETE", async () => {
+    const { requests, state } = renderHome({
       habits: [{ id: 1, name: "Read", color: "#3498db" }],
     });
 
-    renderWithProviders(
-      <MemoryRouter initialEntries={["/"]}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-      </MemoryRouter>,
-      { manager }
-    );
+    const checkbox = await screen.findByRole("checkbox", { name: "Read" }, { timeout: 10_000 });
+    fireEvent.click(checkbox);
 
-    expect(
-      await screen.findByRole("checkbox", { name: "Read" }, { timeout: 10_000 })
-    ).toBeInTheDocument();
-
-    const openRecoveryCodeButton = screen.getByRole("button", { name: "Open recovery code" });
-    expect(openRecoveryCodeButton).not.toHaveClass("sync-code-fab__btn--buzz");
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: "Read" })).toBeChecked());
+    expect(requests.find((request) => request.path === "/logs/batch")?.body).toEqual([
+      { clientId: expect.any(String), habitId: 1, logDate: today() },
+    ]);
 
     fireEvent.click(screen.getByRole("checkbox", { name: "Read" }));
-    expect(openRecoveryCodeButton).toHaveClass("sync-code-fab__btn--buzz");
 
-    await waitFor(
-      () => expect(openRecoveryCodeButton).not.toHaveClass("sync-code-fab__btn--buzz"),
-      {
-        timeout: 2000,
-      }
-    );
-
-    expect(
-      screen.queryByRole("heading", { level: 3, name: "Recovery code" })
-    ).not.toBeInTheDocument();
-
-    fireEvent.click(openRecoveryCodeButton);
-
-    expect(
-      await screen.findByRole("heading", { level: 3, name: "Recovery code" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Save this code. Use it on another device to recover and sync your habits.")
-    ).toBeInTheDocument();
-    expect(screen.queryByPlaceholderText("AB12")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Already have Code" }));
-    expect(screen.getByPlaceholderText("AB12")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("checkbox", { name: "Read" }));
-    expect(openRecoveryCodeButton).not.toHaveClass("sync-code-fab__btn--buzz");
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: "Read" })).not.toBeChecked());
+    const remove = requests.find((request) => request.method === "DELETE");
+    expect(remove?.path).toBe("/logs");
+    expect(remove?.body).toEqual([state.logs[0].id]);
   });
 });

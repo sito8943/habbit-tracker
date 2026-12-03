@@ -1,24 +1,28 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { ApiManager } from "../../../../shared/lib/api";
 import { ApiProvider } from "../../../../shared/providers/Api";
 import { jsonResponse, makeJwt } from "../../../../test/http";
+import { createTestQueryClient } from "../../../../test/renderWithProviders";
 import { AccountProvider } from "../../providers/AccountProvider";
 import SignIn from "./SignIn";
 
 const renderSignIn = (fetchFn: typeof fetch) =>
   render(
-    <ApiProvider manager={new ApiManager({ authUrl: "https://auth.test", fetchFn })}>
-      <AccountProvider>
-        <MemoryRouter initialEntries={["/auth"]}>
-          <Routes>
-            <Route path="/auth" element={<SignIn />} />
-            <Route path="/" element={<p>home page</p>} />
-          </Routes>
-        </MemoryRouter>
-      </AccountProvider>
-    </ApiProvider>
+    <QueryClientProvider client={createTestQueryClient()}>
+      <ApiProvider manager={new ApiManager({ authUrl: "https://auth.test", fetchFn })}>
+        <AccountProvider>
+          <MemoryRouter initialEntries={["/auth"]}>
+            <Routes>
+              <Route path="/auth" element={<SignIn />} />
+              <Route path="/" element={<p>home page</p>} />
+            </Routes>
+          </MemoryRouter>
+        </AccountProvider>
+      </ApiProvider>
+    </QueryClientProvider>
   );
 
 const fillAndSubmit = (email: string, password: string) => {

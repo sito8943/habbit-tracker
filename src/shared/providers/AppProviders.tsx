@@ -4,13 +4,10 @@ import { createQueryClient } from "../lib/query/queryClient";
 import { AccountProvider } from "../../features/auth/providers/AccountProvider";
 import { HabitsProvider } from "../../features/habits/providers/Habits";
 import { ApiProvider } from "./Api";
-import { SupabaseProvider } from "./Supabase";
-import { SyncCodeProvider } from "../../features/sync/providers/SyncCode";
 import type { AppProvidersProps } from "./types";
 
 export const AppProviders = ({
   children,
-  manager,
   apiManager,
   initialAccount,
   queryClient,
@@ -21,11 +18,7 @@ export const AppProviders = ({
     <QueryClientProvider client={resolvedQueryClient}>
       <ApiProvider manager={apiManager}>
         <AccountProvider initialAccount={initialAccount}>
-          <SupabaseProvider manager={manager}>
-            <SyncCodeProvider>
-              <HabitsProvider>{children}</HabitsProvider>
-            </SyncCodeProvider>
-          </SupabaseProvider>
+          <HabitsProvider>{children}</HabitsProvider>
         </AccountProvider>
       </ApiProvider>
     </QueryClientProvider>

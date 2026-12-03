@@ -1,1 +1,0 @@
-export { useAuthPromptModal } from "./useAuthPromptModal";

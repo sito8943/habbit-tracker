@@ -1,3 +1,5 @@
 export { LogsClient } from "./LogsClient";
-export { useLogsQuery, useLogsByRangeQuery, useToggleLogMutation } from "./hooks";
+export { useLogsQuery } from "./useLogsQuery";
+export { useLogsByRangeQuery } from "./useLogsByRangeQuery";
+export { useToggleLogMutation } from "./useToggleLogMutation";
 export type { ToggleLogInput, LogsClientContract } from "./types";

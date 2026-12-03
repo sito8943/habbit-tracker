@@ -1,0 +1,169 @@
+import { ApiManager } from "../shared/lib/api";
+import { HabitFrequency, HabitKind, type Habit, type LogEntry } from "../features/habits/models";
+import { jsonResponse, makeJwt } from "./http";
+
+type HabitSeed = Pick<Habit, "id" | "name" | "color"> & Partial<Habit>;
+type LogSeed = Pick<LogEntry, "id" | "habitId" | "logDate"> & Partial<LogEntry>;
+
+export type MockApiSeed = {
+  habits?: HabitSeed[];
+  logs?: LogSeed[];
+  /** Page size forced on GET responses (tests pagination) */
+  pageSize?: number;
+};
+
+export type MockApiRequest = {
+  method: string;
+  path: string;
+  query: URLSearchParams;
+  body: unknown;
+  authorization: string | null;
+};
+
+export type MockApi = {
+  apiManager: ApiManager;
+  fetchFn: ReturnType<typeof vi.fn<typeof fetch>>;
+  /** Every request the app made, in order */
+  requests: MockApiRequest[];
+  /** In-memory server state, soft-deleted rows included */
+  state: { habits: Habit[]; logs: LogEntry[] };
+};
+
+const TIMESTAMP = "2026-01-01T00:00:00.000000Z";
+const asArray = (value: unknown): Record<string, unknown>[] =>
+  Array.isArray(value) ? (value as Record<string, unknown>[]) : [];
+
+const toHabit = (seed: HabitSeed): Habit => ({
+  clientId: `habit-${seed.id}`,
+  kind: HabitKind.Build,
+  frequency: HabitFrequency.Daily,
+  frequencyValue: 0,
+  startDate: "2026-01-01",
+  createdAt: TIMESTAMP,
+  updatedAt: TIMESTAMP,
+  ...seed,
+});
+
+const toLog = (seed: LogSeed): LogEntry => ({
+  clientId: `log-${seed.id}`,
+  createdAt: TIMESTAMP,
+  updatedAt: TIMESTAMP,
+  ...seed,
+});
+
+/**
+ * ApiManager backed by an in-memory fake of servers/habits (GET pages, POST batch,
+ * DELETE soft delete), signed in with a long-lived token.
+ * @param seed - rows the "server" starts with
+ * @returns the manager plus handles to inspect requests and state
+ */
+export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
+  const state = {
+    habits: (seed.habits ?? []).map(toHabit),
+    logs: (seed.logs ?? []).map(toLog),
+  };
+  const requests: MockApiRequest[] = [];
+  let nextId = 1000;
+  const now = () => new Date().toISOString();
+
+  const page = (rows: unknown[], query: URLSearchParams) => {
+    const size = seed.pageSize ?? Number(query.get("size") ?? 500);
+    const index = Number(query.get("page") ?? 0);
+    return jsonResponse(200, {
+      items: rows.slice(index * size, (index + 1) * size),
+      page: index,
+      size,
+      totalItems: rows.length,
+      totalPages: Math.max(1, Math.ceil(rows.length / size)),
+    });
+  };
+
+  const handle = (request: MockApiRequest): Response => {
+    const { method, path, query, body } = request;
+
+    if (method === "GET" && path === "/habits") return page(state.habits, query);
+    if (method === "GET" && path === "/logs") return page(state.logs, query);
+
+    if (method === "POST" && path === "/habits/batch") {
+      const ids = asArray(body).map((row) => {
+        const known = state.habits.find((habit) => habit.clientId === row.clientId);
+        if (known) return known.id;
+        const id = nextId++;
+        state.habits.push({
+          ...(row as unknown as Habit),
+          id,
+          createdAt: now(),
+          updatedAt: now(),
+        });
+        return id;
+      });
+      return jsonResponse(200, ids);
+    }
+
+    if (method === "POST" && path === "/logs/batch") {
+      const ids = asArray(body).map((row) => {
+        const existing = state.logs.find(
+          (log) => log.habitId === row.habitId && log.logDate === row.logDate
+        );
+        if (existing) {
+          delete existing.deletedAt;
+          existing.updatedAt = now();
+          return existing.id;
+        }
+        const id = nextId++;
+        state.logs.push({
+          ...(row as unknown as LogEntry),
+          id,
+          createdAt: now(),
+          updatedAt: now(),
+        });
+        return id;
+      });
+      return jsonResponse(200, ids);
+    }
+
+    if (method === "DELETE" && (path === "/habits" || path === "/logs")) {
+      const ids = Array.isArray(body) ? (body as number[]) : [];
+      const stamp = now();
+      if (path === "/habits") {
+        state.habits.forEach((habit) => {
+          if (ids.includes(habit.id)) habit.deletedAt = stamp;
+        });
+        state.logs.forEach((log) => {
+          if (ids.includes(log.habitId)) log.deletedAt = stamp;
+        });
+      } else {
+        state.logs.forEach((log) => {
+          if (ids.includes(log.id)) log.deletedAt = stamp;
+        });
+      }
+      return new Response(null, { status: 204 });
+    }
+
+    return jsonResponse(404, { message: `Unhandled ${method} ${path}` });
+  };
+
+  const fetchFn = vi.fn<typeof fetch>(async (input, init) => {
+    const url = new URL(String(input));
+    const headers = new Headers(init?.headers);
+    const request: MockApiRequest = {
+      method: init?.method ?? "GET",
+      path: url.pathname,
+      query: url.searchParams,
+      body: typeof init?.body === "string" ? (JSON.parse(init.body) as unknown) : undefined,
+      authorization: headers.get("Authorization"),
+    };
+    requests.push(request);
+    return handle(request);
+  });
+
+  const apiManager = new ApiManager({ fetchFn });
+  apiManager.session.start({
+    accessToken: makeJwt(Math.floor(Date.now() / 1000) + 3600),
+    refreshToken: null,
+    accessTokenExpiresAt: Date.now() + 3_600_000,
+    remember: false,
+  });
+
+  return { apiManager, fetchFn, requests, state };
+};

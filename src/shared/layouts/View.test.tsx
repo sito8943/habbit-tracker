@@ -2,12 +2,12 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import type { ReactElement } from "react";
 import View from "./View";
-import { createMockSupabaseManager } from "../../test/mockSupabaseManager";
+import { createMockApi } from "../../test/mockApi";
 import { AppProviders } from "../providers";
 
 const renderView = (indexElement: ReactElement = <p data-testid="outlet-content">outlet</p>) =>
   render(
-    <AppProviders manager={createMockSupabaseManager()}>
+    <AppProviders apiManager={createMockApi().apiManager}>
       <MemoryRouter initialEntries={["/"]}>
         <Routes>
           <Route path="/" element={<View />}>

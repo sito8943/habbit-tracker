@@ -1,23 +1,14 @@
-export type Habit = {
-  id: number;
-  name: string;
-  color: string;
-  createdAt?: string;
-  updatedAt?: string;
-  deletedAt?: string | null;
-};
+import type { LogEntry } from "../models";
 
-export type LogEntry = {
-  id?: number;
-  habitId: number;
-  date: string; // YYYY-MM-DD
-  createdAt?: string;
-  updatedAt?: string;
-  deletedAt?: string | null;
-};
-
+/**
+ * @param date - any date
+ * @returns its local calendar day as `YYYY-MM-DD` (the server stores the user's local day)
+ */
 export function formatDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
+  const year = String(date.getFullYear()).padStart(4, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 export function today(): string {
@@ -25,11 +16,11 @@ export function today(): string {
 }
 
 export function isLogged(logs: LogEntry[], habitId: number, date: string): boolean {
-  return logs.some((l) => l.habitId === habitId && l.date === date);
+  return logs.some((l) => l.habitId === habitId && l.logDate === date);
 }
 
 export function hasAnyLog(logs: LogEntry[], date: string): boolean {
-  return logs.some((l) => l.date === date);
+  return logs.some((l) => l.logDate === date);
 }
 
 export function getStreak(logs: LogEntry[], habitId: number): number {

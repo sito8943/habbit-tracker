@@ -15,7 +15,7 @@ describe("getResetPasswordRequest", () => {
     expect(getResetPasswordRequest("", "?token_hash=abc&type=signup", "secret")).toBeNull();
   });
 
-  it("reads Supabase session tokens from the hash", () => {
+  it("reads session tokens from the hash", () => {
     expect(
       getResetPasswordRequest("#access_token=at&refresh_token=rt&type=recovery", "", "secret")
     ).toEqual({ accessToken: "at", refreshToken: "rt", newPassword: "secret" });

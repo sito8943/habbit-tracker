@@ -1,9 +1,5 @@
 import type { CSSProperties } from "react";
 
-export type UseHabitListOptions = {
-  onInteraction?: () => void;
-};
-
 export type HabitListItemViewModel = {
   id: number;
   name: string;

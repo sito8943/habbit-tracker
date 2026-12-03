@@ -1,5 +1,5 @@
 import type { ButtonColor, ButtonVariant } from "../../../../shared/components/Button";
-import type { LogEntry } from "../../../habits/utils/habits";
+import type { LogEntry } from "../../../habits/models";
 
 export type UseCalendarMonthOptions = {
   logs: LogEntry[];

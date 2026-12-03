@@ -1,3 +1,5 @@
 export { HabitsClient } from "./HabitsClient";
-export { useHabitsQuery, useCreateHabitMutation, useDeleteHabitMutation } from "./hooks";
+export { useHabitsQuery } from "./useHabitsQuery";
+export { useCreateHabitMutation } from "./useCreateHabitMutation";
+export { useDeleteHabitMutation } from "./useDeleteHabitMutation";
 export type { CreateHabitInput, HabitsClientContract } from "./types";
