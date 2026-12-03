@@ -1,7 +1,7 @@
 # habbit-tracker
 
 Before changing code: load skill `sito-web` (releases: `sito-release`). This file only holds what is specific to this repo; it wins over the skill.
-Habit tracker web app. Backend: Supabase (auth + data).
+Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit_session`); data still on Supabase (migrating to servers/habits).
 
 ## Hard rules (always)
 
@@ -10,7 +10,7 @@ Habit tracker web app. Backend: Supabase (auth + data).
 - Don't add `*.module.css` files.
 - Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off (styles are written without it).
 - `@apply` uses tokens (`bg-primary`, `bg-surface`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
-- Env: `VITE_SUPABASE_CO`, `VITE_SUPABASE_ANON` in `.env` (see `.env.example`); never commit `.env`.
+- Env: `VITE_SUPABASE_CO`, `VITE_SUPABASE_ANON`, `VITE_AUTH_URL` (sito-auth, default http://localhost:8081), `VITE_API_URL` (habits API, default http://localhost:8085) in `.env` (see `.env.example`); never commit `.env`.
 
 ## On-demand docs
 
