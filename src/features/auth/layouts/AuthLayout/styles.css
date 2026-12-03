@@ -1,0 +1,9 @@
+@reference "../../../../index.css";
+
+.auth-layout__card {
+  @apply mx-auto mt-10 max-w-120 rounded-lg border border-solid border-border bg-surface-light p-4;
+}
+
+.auth-layout__title {
+  @apply mb-4 text-4xl;
+}

@@ -1,0 +1,39 @@
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { AppRoute, getAbsoluteRoute } from "../../../../shared/utils/routes";
+import { AUTH_ERROR_MESSAGES } from "../../constants";
+import { useApiManager } from "../../../../shared/providers/Api";
+import { getAuthErrorMessage } from "../../utils";
+
+export const useRecovery = () => {
+  const { user } = useApiManager();
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState<string | undefined>();
+  const [formError, setFormError] = useState<string | null>(null);
+  const [isSent, setIsSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => setEmail(event.target.value);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setFormError(null);
+    setIsSent(false);
+    if (!email.trim()) {
+      setEmailError(AUTH_ERROR_MESSAGES.emailRequired);
+      return;
+    }
+    setEmailError(undefined);
+
+    setIsSubmitting(true);
+    try {
+      await user.forgotPassword(email.trim(), getAbsoluteRoute(AppRoute.UpdatePassword));
+      setIsSent(true);
+    } catch (error) {
+      setFormError(getAuthErrorMessage(error));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return { email, emailError, formError, isSent, isSubmitting, handleChange, handleSubmit };
+};
