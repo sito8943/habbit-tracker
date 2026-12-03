@@ -1,5 +1,9 @@
 import HabitForm from "./HabitForm/HabitForm";
-import HabitList from "./HabitList/HabitList";
 
-export { HabitList };
+export { DayStrip } from "./DayStrip";
+export { HabitList } from "./HabitList";
+export { HabitTile } from "./HabitTile";
+export { Heatmap } from "./Heatmap";
+export { ProgressSummary } from "./ProgressSummary";
+export { SelectedHabitCard } from "./SelectedHabitCard";
 export { HabitForm };

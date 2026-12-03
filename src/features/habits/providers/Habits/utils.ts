@@ -1,3 +1,5 @@
+import type { Habit } from "../../models";
+
 const toError = (candidate: unknown): Error | null => {
   if (!candidate) {
     return null;
@@ -19,4 +21,12 @@ export const mergeErrors = (...candidates: unknown[]): Error | null => {
   }
 
   return null;
+};
+
+/**
+ * @returns the picked habit while it still exists, else the first habit, else null
+ */
+export const resolveSelectedHabitId = (habits: Habit[], pickedId: number | null): number | null => {
+  if (pickedId !== null && habits.some((habit) => habit.id === pickedId)) return pickedId;
+  return habits[0]?.id ?? null;
 };

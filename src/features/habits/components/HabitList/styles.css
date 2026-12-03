@@ -1,37 +1,72 @@
 @reference "../../../../index.css";
 
-.habit-list__empty {
-  @apply text-sm text-on-surface-variant;
-}
-
 .habit-list {
-  @apply list-none p-0;
+  @apply flex flex-col gap-3;
 }
 
-.habit-list__notice {
-  @apply mb-3;
+.habit-list__items {
+  @apply m-0 flex list-none flex-col gap-2.5 p-0;
 }
 
-.habit-list__item {
-  @apply mb-1 flex items-center gap-2 rounded-md border-l-4 border-solid px-2.5 py-2 transition-colors;
+.habit-list__empty {
+  @apply m-0 text-sm text-on-surface-variant;
+}
 
-  &:hover {
-    background-color: var(--habit-hover-bg);
+/* --habit-color is set per row */
+.habit-row {
+  @apply flex items-center gap-3.5 rounded-lg border border-solid border-outline-variant bg-surface py-3 pr-3 pl-3 shadow-1 transition-shadow duration-200 ease-out;
+}
+
+.habit-row--selected {
+  @apply border-tertiary ring-1 ring-tertiary;
+}
+
+.habit-row__body {
+  @apply flex min-w-0 flex-1 cursor-pointer flex-col gap-1 border-0 bg-transparent p-0 text-left text-on-surface;
+
+  &:focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-primary;
   }
 }
 
-.habit-list__checkbox {
-  @apply size-4 accent-primary;
+.habit-row__name {
+  @apply truncate text-base leading-6 font-medium;
 }
 
-.habit-list__label {
-  @apply flex-1 cursor-pointer text-on-surface;
+.habit-row__sub {
+  @apply flex flex-wrap items-center gap-x-2 text-xs leading-4 text-on-surface-variant;
 }
 
-.habit-list__label--logged {
-  @apply text-on-surface-variant line-through;
+.habit-row__streak {
+  @apply flex items-center gap-1;
 }
 
-.habit-list__streak {
-  @apply text-xs font-semibold text-on-surface-variant;
+/* Check: outlined in the habit color (mixed toward the text color for >= 3:1),
+   filled when the day is logged. The tick uses a fixed dark ink: >= 3:1 on every
+   habit color in both themes. */
+.habit-row__check {
+  @apply flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-solid bg-transparent p-0 text-transparent transition-colors duration-200 ease-out;
+  border-color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
+
+  &:hover:enabled {
+    background-color: color-mix(in srgb, var(--habit-color) 16%, transparent);
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  &:disabled {
+    @apply cursor-wait;
+  }
+
+  &[aria-checked="true"] {
+    @apply text-on-habit;
+    border-color: var(--habit-color);
+    background-color: var(--habit-color);
+  }
+}
+
+.habit-row__check-icon {
+  @apply text-base;
 }

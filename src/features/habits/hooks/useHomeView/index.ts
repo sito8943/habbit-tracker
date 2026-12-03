@@ -1,1 +1,0 @@
-export { useHomeView } from "./useHomeView";

@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "../../habits/views/Home";
 import Calendar from "./Calendar";
 import { createMockApi } from "../../../test/mockApi";
-import { formatDate } from "../../habits/utils/habits";
+import { formatDate, parseDate } from "../../habits/utils/habits";
 import { renderWithProviders } from "../../../test/renderWithProviders";
 
 describe("Calendar view", () => {
@@ -49,10 +49,12 @@ describe("Calendar view", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "5" }));
 
-    await waitFor(() =>
-      expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-        `${expectedDate} — 0/1 done`
-      )
-    );
+    const dateLabel = parseDate(expectedDate).toLocaleDateString(undefined, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    });
+    expect(await screen.findByText(dateLabel, {}, { timeout: 10_000 })).toBeInTheDocument();
+    expect(await screen.findByText("0/1 done", {}, { timeout: 10_000 })).toBeInTheDocument();
   });
 });

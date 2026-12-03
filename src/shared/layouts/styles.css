@@ -1,9 +1,35 @@
 @reference "../../index.css";
 
+/* clip: a closed tooltip near the right edge must not widen the page on phones */
 .view {
-  @apply mx-auto mt-10 max-w-120 rounded-lg border border-solid border-outline bg-surface p-4;
+  @apply min-h-dvh overflow-x-clip bg-background md:grid;
+
+  @variant md {
+    grid-template-columns: var(--spacing-sidebar) minmax(0, 1fr);
+  }
 }
 
-.view__title {
-  @apply mb-4 text-4xl;
+/* Below md: the brand and the button that opens the drawer */
+.view__topbar {
+  @apply sticky top-0 z-20 flex items-center gap-2 border-0 border-b border-solid border-outline-variant bg-background px-4 py-2 md:hidden;
+}
+
+.view__brand {
+  @apply font-display text-2xl leading-none text-tertiary;
+}
+
+/*
+ * Fixed drawer on phones (slides in with data-open), sticky column from md. Closed, it is
+ * invisible too, so Tab skips its links; visibility flips after the slide.
+ */
+.view__drawer {
+  @apply invisible fixed inset-y-0 left-0 z-40 w-72 -translate-x-full border-0 border-r border-solid border-outline-variant bg-surface shadow-8 transition-[transform,visibility] duration-300 ease-out data-[open=true]:visible data-[open=true]:translate-x-0 motion-reduce:transition-none md:visible md:sticky md:top-0 md:z-auto md:h-dvh md:w-auto md:max-w-none md:translate-x-0 md:bg-background md:shadow-none;
+}
+
+.view__close {
+  @apply absolute top-6 right-3 z-10 md:hidden;
+}
+
+.view__main {
+  @apply mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-6 px-5 pt-6 pb-12 md:px-10 md:pt-8;
 }

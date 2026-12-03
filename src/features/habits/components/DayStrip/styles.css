@@ -1,0 +1,54 @@
+@reference "../../../../index.css";
+
+.day-strip {
+  @apply grid max-w-md grid-cols-7 gap-2;
+}
+
+.day-strip__day {
+  @apply flex min-h-16 min-w-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg border border-solid border-outline-variant bg-surface p-0 text-on-surface shadow-1 transition-colors duration-200 ease-out;
+
+  &:hover:enabled {
+    @apply border-outline;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  &:disabled {
+    @apply cursor-default bg-transparent text-on-surface-variant shadow-none;
+  }
+}
+
+.day-strip__day[data-fill="partial"] {
+  @apply bg-primary-container text-on-primary-container;
+}
+
+.day-strip__day[data-fill="full"] {
+  @apply border-primary bg-primary text-on-primary;
+}
+
+.day-strip__day--today {
+  @apply border-2 border-status-today;
+}
+
+.day-strip__day--selected {
+  @apply border-tertiary bg-tertiary text-on-tertiary;
+
+  &[data-fill="partial"],
+  &[data-fill="full"] {
+    @apply border-tertiary bg-tertiary text-on-tertiary;
+  }
+}
+
+.day-strip__num {
+  @apply text-lg leading-6 font-semibold;
+}
+
+.day-strip__weekday {
+  @apply text-xs leading-4;
+}
+
+.day-strip__day--today.day-strip__day--selected {
+  @apply border-status-today;
+}

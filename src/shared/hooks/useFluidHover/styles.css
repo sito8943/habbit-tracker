@@ -1,0 +1,6 @@
+@reference "../../../index.css";
+
+/* Gliding background under the hovered item, behind its content. */
+.fluid-highlight {
+  @apply pointer-events-none absolute top-0 left-0 -z-10 rounded-md bg-surface-container-high opacity-0 transition-[transform,width,height,opacity] duration-200 ease-out data-jump:transition-opacity motion-reduce:transition-opacity;
+}

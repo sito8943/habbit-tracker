@@ -1,0 +1,39 @@
+@reference "../../../index.css";
+
+/* relative + isolate: the gliding highlight sits behind the links, inside the column */
+.sidebar {
+  @apply relative isolate flex h-full flex-col gap-6 overflow-y-auto px-4 pt-7 pb-5;
+}
+
+.sidebar__brand {
+  @apply flex items-center gap-3 self-start rounded-sm px-2 text-tertiary no-underline;
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+.sidebar__mark {
+  @apply h-9 w-auto;
+}
+
+.sidebar__name {
+  @apply font-display text-3xl leading-none;
+}
+
+.sidebar__nav {
+  @apply flex flex-col gap-0.5;
+}
+
+.sidebar__heading {
+  @apply m-0 px-4 pb-1 font-sans text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+/* The open section: color and background (aria-current from NavLink). Hover: the highlight. */
+.sidebar__link {
+  @apply flex min-h-11 items-center gap-3 rounded-md px-4 text-sm font-medium text-on-surface-variant no-underline transition-colors duration-200 ease-out aria-[current=page]:bg-primary-container aria-[current=page]:text-on-primary-container data-hovered:text-on-surface;
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
