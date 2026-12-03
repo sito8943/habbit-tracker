@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import type { ReactElement } from "react";
 import View from "./View";
@@ -32,5 +32,16 @@ describe("View layout", () => {
     renderView(<p data-testid="custom-outlet">custom-outlet</p>);
 
     expect(screen.getByTestId("custom-outlet")).toBeInTheDocument();
+  });
+
+  it("opens the drawer from the top bar and closes it", () => {
+    renderView();
+
+    const menu = screen.getByRole("button", { name: "Open menu" });
+    expect(menu).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(menu);
+    expect(menu).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Close menu" }));
+    expect(menu).toHaveAttribute("aria-expanded", "false");
   });
 });

@@ -1,0 +1,26 @@
+@reference "../../../index.css";
+
+/* At the bottom of the sidebar's column */
+.sidebar-account {
+  @apply mt-auto flex items-center gap-1;
+}
+
+.sidebar-account__main {
+  @apply flex min-w-0 flex-1 items-center gap-3 px-3 py-1.5 text-sm text-on-surface;
+}
+
+.sidebar-account__name {
+  @apply truncate;
+}
+
+.sidebar-account__sign-in {
+  @apply min-w-0 flex-1 justify-center gap-2;
+}
+
+.sidebar-account__action {
+  @apply text-on-surface-variant;
+
+  &:hover {
+    @apply text-on-surface;
+  }
+}

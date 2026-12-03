@@ -1,12 +1,12 @@
 @reference "../../../index.css";
 
-/* Column on desktop; a wrapping top bar below lg */
+/* relative + isolate: the gliding highlight sits behind the links, inside the column */
 .sidebar {
-  @apply flex flex-wrap items-center gap-x-6 gap-y-3 border-0 border-b border-solid border-outline-variant bg-background px-4 py-3 lg:sticky lg:top-0 lg:h-dvh lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-7 lg:border-r lg:border-b-0 lg:px-4 lg:pt-7 lg:pb-6;
+  @apply relative isolate flex h-full flex-col gap-6 overflow-y-auto px-4 pt-7 pb-5;
 }
 
 .sidebar__brand {
-  @apply flex items-center gap-3 rounded-sm px-2 text-tertiary no-underline;
+  @apply flex items-center gap-3 self-start rounded-sm px-2 text-tertiary no-underline;
 
   &:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
@@ -22,57 +22,18 @@
 }
 
 .sidebar__nav {
-  @apply flex flex-wrap gap-1 lg:flex-col;
+  @apply flex flex-col gap-0.5;
 }
 
-.sidebar__item {
-  @apply flex min-h-11 items-center gap-3 rounded-md px-4 text-sm font-medium text-on-surface-variant no-underline transition-colors duration-200 ease-out;
+.sidebar__heading {
+  @apply m-0 px-4 pb-1 font-sans text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
 
-  &:hover {
-    @apply bg-surface-container-high text-on-surface;
-  }
+/* The open section: color and background (aria-current from NavLink). Hover: the highlight. */
+.sidebar__link {
+  @apply flex min-h-11 items-center gap-3 rounded-md px-4 text-sm font-medium text-on-surface-variant no-underline transition-colors duration-200 ease-out aria-[current=page]:bg-primary-container aria-[current=page]:text-on-primary-container data-hovered:text-on-surface;
 
   &:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
-}
-
-.sidebar__item--active {
-  @apply bg-primary-container text-on-primary-container;
-
-  &:hover {
-    @apply bg-primary-container text-on-primary-container;
-  }
-}
-
-.sidebar__icon {
-  @apply w-4 shrink-0;
-}
-
-.sidebar__account {
-  @apply ml-auto flex items-center gap-2 lg:mt-auto lg:ml-0 lg:flex-col lg:items-stretch lg:gap-1;
-}
-
-.sidebar__section-label {
-  @apply hidden px-4 pb-2 text-xs font-semibold tracking-wide text-on-surface-variant uppercase lg:block;
-}
-
-.sidebar__user {
-  @apply hidden min-h-11 items-center gap-3 px-4 text-sm text-on-surface lg:flex;
-}
-
-.sidebar__user-text {
-  @apply flex min-w-0 flex-col;
-}
-
-.sidebar__user-name {
-  @apply truncate;
-}
-
-.sidebar__user-hint {
-  @apply text-xs text-on-surface-variant;
-}
-
-.sidebar__actions {
-  @apply flex items-center justify-between gap-2;
 }
