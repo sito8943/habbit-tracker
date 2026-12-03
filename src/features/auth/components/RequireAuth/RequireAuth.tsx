@@ -1,8 +1,7 @@
 import { Navigate, Outlet } from "react-router";
+import { SplashScreen } from "../../../../shared/components";
 import { AppRoute } from "../../../../shared/utils/routes";
 import { useAccount } from "../../providers/AccountProvider";
-import { REQUIRE_AUTH_LOADING_LABEL } from "./constants";
-import "./styles.css";
 
 /**
  * Route guard: renders the nested routes only with a session or in guest mode
@@ -11,7 +10,7 @@ const RequireAuth = () => {
   const { hasAccess, isLoading } = useAccount();
 
   if (isLoading) {
-    return <p className="require-auth__fallback">{REQUIRE_AUTH_LOADING_LABEL}</p>;
+    return <SplashScreen />;
   }
 
   if (!hasAccess) {

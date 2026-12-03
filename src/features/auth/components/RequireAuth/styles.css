@@ -1,5 +1,0 @@
-@reference "../../../../index.css";
-
-.require-auth__fallback {
-  @apply p-4 text-sm text-on-surface-variant;
-}

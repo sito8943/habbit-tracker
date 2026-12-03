@@ -1,0 +1,43 @@
+@reference "../../../index.css";
+
+.splash-screen {
+  @apply flex min-h-dvh w-full items-center justify-center bg-background;
+}
+
+/* Fades in after a short delay so fast loads never flash it, then breathes */
+.splash-screen__logo {
+  animation:
+    splash-screen-appear 400ms ease-out 150ms both,
+    splash-screen-breathe 1600ms ease-in-out 550ms infinite;
+}
+
+.splash-screen__label {
+  @apply sr-only;
+}
+
+@keyframes splash-screen-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-screen-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-screen__logo {
+    animation: none;
+  }
+}
