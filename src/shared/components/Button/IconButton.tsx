@@ -1,29 +1,22 @@
-import { buttonColorClasses, cn, iconButtonBaseClass, iconButtonVariantClasses } from "./styles";
-import type { BaseButtonPropsType } from "./types";
+import { IconButton as SitoIconButton } from "@sito/ui";
+import { SITO_VARIANT } from "./constants";
+import type { IconButtonPropsType } from "./types";
 
 const IconButton = ({
   children,
-  className,
   color = "primary",
-  style,
   type = "button",
   variant = "text",
   ...props
-}: BaseButtonPropsType) => {
+}: IconButtonPropsType) => {
   return (
-    <button
+    <SitoIconButton
       {...props}
       type={type}
-      className={cn(
-        iconButtonBaseClass,
-        buttonColorClasses[color],
-        iconButtonVariantClasses[variant],
-        className
-      )}
-      style={style}
-    >
-      {children}
-    </button>
+      color={color}
+      variant={SITO_VARIANT[variant]}
+      icon={children}
+    />
   );
 };
 

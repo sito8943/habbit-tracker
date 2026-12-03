@@ -1,38 +1,224 @@
 /*
  * Tailwind CSS 4 (CSS-first). Preflight is left out on purpose: the base styles
  * below and the component styles were written without it.
+ * Layer order: @sito/ui sits below utilities, and the app's own (unlayered)
+ * component styles win over both.
  */
+@layer theme, sito-ui, utilities;
 @import "tailwindcss/theme.css" layer(theme);
+@import "@sito/ui/styles.css" layer(sito-ui);
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /*
- * Design tokens. `static` keeps every variable in :root so plain CSS
- * can still use var(--color-*). Tailwind utilities: bg-primary, text-text-muted...
+ * FocusHabit design tokens (design system: https://claude.ai/artifact/JeGmkQgD4axPYpVW8GKxxz).
+ * Material-style roles from the Android app, with contrast fixed for the web:
+ * text pairs >= 4.5:1, control borders and icons >= 3:1, in both themes.
+ * `static` keeps every variable in :root so plain CSS can use var(--color-*).
+ * Utilities: bg-surface, text-on-surface-variant, border-outline...
  */
 @theme static {
-  --color-primary: #00997b;
-  --color-bg-primary: #006654;
-  --color-hover-primary: #1ab89a;
+  --color-background: #eef1f5;
+  --color-on-background: #1b1b1b;
+  --color-surface: #ffffff;
+  --color-on-surface: #1b1b1b;
+  --color-surface-variant: #ebeef1;
+  --color-on-surface-variant: #4a5468;
+  --color-surface-container: #e6eaf0;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container-high: #dde2e9;
+  --color-outline: #7d889a;
+  --color-outline-variant: #e1e5ea;
+  --color-primary: #00806a;
+  --color-primary-hover: #006b58;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d9f0eb;
+  --color-on-primary-container: #00594a;
   --color-secondary: #d7942e;
-  --color-bg-secondary: #9e6a1f;
-  --color-hover-secondary: #ebb04a;
-  --color-surface-dark: hsl(0 0% 90%);
-  --color-surface: hsl(0 0% 95%);
-  --color-surface-light: hsl(0 0% 100%);
-  --color-text: #0d0d0d;
-  --color-border: hsl(0 0% 80%);
-  --color-text-muted: hsl(0 0% 30%);
-  --color-bg-info: #0070ba;
-  --color-info: #fbfbfb;
-  --color-bg-success: hsl(149.76, 68%, 36%);
-  --color-success: #fbfbfb;
-  --color-bg-warning: #ffa500;
-  --color-warning: #000000;
-  --color-bg-error: hsl(0, 50%, 51%);
-  --color-error: #fbfbfb;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #f7ead5;
+  --color-on-secondary-container: #5c3b07;
+  --color-tertiary: #041e42;
+  --color-tertiary-hover: #1d3a63;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #dbdfe5;
+  --color-on-tertiary-container: #041e42;
+  --color-error: #cd212a;
+  --color-error-hover: #a81a22;
+  --color-on-error: #ffffff;
+  --color-error-container: #f8ddde;
+  --color-on-error-container: #7a0f15;
+  --color-status-logged: var(--color-primary);
+  --color-on-status: #ffffff;
+  --color-status-today: #b5761a;
+  --color-status-today-text: #9a6410;
+  --color-heat-0: #e1e5ea;
+  --color-heat-1: #a8ddd0;
+  --color-heat-2: #5cbfa6;
+  --color-heat-3: #1f9c80;
+  --color-heat-4: #00664f;
+  --color-ink-block: #041e42;
+
+  /* Brand constants (never on a dark background: use tertiary / ink-block). */
+  --color-brand-navy: #041e42;
+  --color-brand-green: #00997b;
+  --color-brand-gold: #d7942e;
+  --color-brand-red: #cd212a;
+
+  /* Status aliases for the legacy .btn and Notice styles. */
+  --color-info: var(--color-tertiary);
+  --color-on-info: var(--color-on-tertiary);
+  --color-success: var(--color-primary);
+  --color-on-success: var(--color-on-primary);
+  --color-warning: var(--color-secondary);
+  --color-on-warning: #2a1a00;
+
+  --radius-xs: 3px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-1: 0 1px 2px rgba(4, 30, 66, 0.1), 0 1px 3px rgba(4, 30, 66, 0.06);
+  --shadow-2: 0 2px 6px rgba(4, 30, 66, 0.16);
+  --shadow-8: 0 8px 24px rgba(4, 30, 66, 0.18);
 
   --font-sans: "Roboto Variable", sans-serif;
   --font-display: "Bebas Neue", sans-serif;
+}
+
+/* Dark theme: follows the system, or forced with data-theme="dark" on <html>. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-background: #141414;
+    --color-on-background: #ededed;
+    --color-surface: #242424;
+    --color-on-surface: #ededed;
+    --color-surface-variant: #2e3440;
+    --color-on-surface-variant: #b4bccb;
+    --color-surface-container: #1c1c1c;
+    --color-surface-container-low: #1f1f1f;
+    --color-surface-container-high: #2e2e2e;
+    --color-outline: #78819a;
+    --color-outline-variant: #3a3f49;
+    --color-primary: #3dbfa0;
+    --color-primary-hover: #5fd0b4;
+    --color-on-primary: #00201a;
+    --color-primary-container: #1b3a35;
+    --color-on-primary-container: #8fe3cc;
+    --color-secondary: #ebb04a;
+    --color-on-secondary: #2a1a00;
+    --color-secondary-container: #4a3412;
+    --color-on-secondary-container: #f6d9a8;
+    --color-tertiary: #9db4d9;
+    --color-tertiary-hover: #b8cae6;
+    --color-on-tertiary: #041e42;
+    --color-tertiary-container: #223450;
+    --color-on-tertiary-container: #d3def0;
+    --color-error: #e5575e;
+    --color-error-hover: #ec7b80;
+    --color-on-error: #2a0507;
+    --color-error-container: #5c1a1e;
+    --color-on-error-container: #f7c9cb;
+    --color-on-status: #00201a;
+    --color-status-today: #ebb04a;
+    --color-status-today-text: #ebb04a;
+    --color-heat-0: #2e3440;
+    --color-heat-1: #1f5a4c;
+    --color-heat-2: #2a8a72;
+    --color-heat-3: #3dbfa0;
+    --color-heat-4: #8fe3cc;
+    --color-ink-block: #2b4a78;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.55);
+    --shadow-8: 0 8px 24px rgba(0, 0, 0, 0.6);
+    --sito-ui-color-scheme: dark;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-background: #141414;
+  --color-on-background: #ededed;
+  --color-surface: #242424;
+  --color-on-surface: #ededed;
+  --color-surface-variant: #2e3440;
+  --color-on-surface-variant: #b4bccb;
+  --color-surface-container: #1c1c1c;
+  --color-surface-container-low: #1f1f1f;
+  --color-surface-container-high: #2e2e2e;
+  --color-outline: #78819a;
+  --color-outline-variant: #3a3f49;
+  --color-primary: #3dbfa0;
+  --color-primary-hover: #5fd0b4;
+  --color-on-primary: #00201a;
+  --color-primary-container: #1b3a35;
+  --color-on-primary-container: #8fe3cc;
+  --color-secondary: #ebb04a;
+  --color-on-secondary: #2a1a00;
+  --color-secondary-container: #4a3412;
+  --color-on-secondary-container: #f6d9a8;
+  --color-tertiary: #9db4d9;
+  --color-tertiary-hover: #b8cae6;
+  --color-on-tertiary: #041e42;
+  --color-tertiary-container: #223450;
+  --color-on-tertiary-container: #d3def0;
+  --color-error: #e5575e;
+  --color-error-hover: #ec7b80;
+  --color-on-error: #2a0507;
+  --color-error-container: #5c1a1e;
+  --color-on-error-container: #f7c9cb;
+  --color-on-status: #00201a;
+  --color-status-today: #ebb04a;
+  --color-status-today-text: #ebb04a;
+  --color-heat-0: #2e3440;
+  --color-heat-1: #1f5a4c;
+  --color-heat-2: #2a8a72;
+  --color-heat-3: #3dbfa0;
+  --color-heat-4: #8fe3cc;
+  --color-ink-block: #2b4a78;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.55);
+  --shadow-8: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --sito-ui-color-scheme: dark;
+  color-scheme: dark;
+}
+
+/* @sito/ui themed with the FocusHabit roles. */
+:root {
+  --sito-ui-color-text: var(--color-on-surface);
+  --sito-ui-color-text-muted: var(--color-on-surface-variant);
+  --sito-ui-color-surface: var(--color-surface);
+  --sito-ui-color-border: var(--color-outline);
+  --sito-ui-color-default-text: var(--color-on-surface);
+  --sito-ui-color-default-light: var(--color-surface-container);
+  --sito-ui-color-default-default: var(--color-surface-variant);
+  --sito-ui-color-default-hover: var(--color-surface-container-high);
+  --sito-ui-color-primary-text: var(--color-on-primary);
+  --sito-ui-color-primary-light: var(--color-primary-container);
+  --sito-ui-color-primary-default: var(--color-primary);
+  --sito-ui-color-primary-hover: var(--color-primary-hover);
+  --sito-ui-color-secondary-text: var(--color-on-tertiary);
+  --sito-ui-color-secondary-light: var(--color-tertiary-container);
+  --sito-ui-color-secondary-default: var(--color-tertiary);
+  --sito-ui-color-secondary-hover: var(--color-tertiary-hover);
+  --sito-ui-color-error-text: var(--color-on-error);
+  --sito-ui-color-error-light: var(--color-error-container);
+  --sito-ui-color-error-default: var(--color-error);
+  --sito-ui-color-error-hover: var(--color-error-hover);
+  --sito-ui-color-success-text: var(--color-on-primary);
+  --sito-ui-color-success-light: var(--color-primary-container);
+  --sito-ui-color-success-default: var(--color-primary);
+  --sito-ui-color-success-hover: var(--color-primary-hover);
+  --sito-ui-color-info-text: var(--color-on-tertiary);
+  --sito-ui-color-info-light: var(--color-tertiary-container);
+  --sito-ui-color-info-default: var(--color-tertiary);
+  --sito-ui-color-info-hover: var(--color-tertiary-hover);
+  --sito-ui-color-warning-text: var(--color-on-warning);
+  --sito-ui-color-warning-light: var(--color-secondary-container);
+  --sito-ui-color-warning-default: var(--color-secondary);
+  --sito-ui-color-warning-hover: var(--color-secondary);
+  --sito-ui-radius-dialog: var(--radius-xl);
+  --sito-ui-shadow-dialog: var(--shadow-8);
 }
 
 /* Base reset */
@@ -47,8 +233,16 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 400;
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+}
+
+/* Without preflight, form controls keep the browser font: inherit Roboto. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 /* Titles use Bebas Neue like the FocusHabit app. It has one weight: no bold. */
@@ -57,170 +251,14 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 400;
+  color: var(--color-tertiary);
 }
 
-/* Button component classes */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid transparent;
-  border-radius: 0.375rem;
-  padding: 0.375rem 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.25rem;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    border-color 150ms ease,
-    opacity 150ms ease;
-}
-
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.btn--icon {
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border-radius: 9999px;
-  flex-shrink: 0;
-}
-
-.btn--text {
-  border-color: transparent;
-  background-color: transparent;
-  color: var(--btn-tone);
-}
-
-.btn--text:hover {
-  background-color: var(--btn-soft);
-}
-
-.btn--filled {
-  border-color: var(--btn-surface);
-  background-color: var(--btn-surface);
-  color: var(--btn-contrast);
-}
-
-.btn--filled:hover {
-  border-color: var(--btn-hover);
-  background-color: var(--btn-hover-surface);
-}
-
-.btn--outlined {
-  border-color: var(--btn-tone);
-  background-color: transparent;
-  color: var(--btn-tone);
-}
-
-.btn--outlined:hover {
-  background-color: var(--btn-tone);
-  border-color: var(--btn-tone);
-  color: var(--btn-contrast);
-}
-
-.icon-btn--text {
-  border-color: transparent;
-  background-color: var(--btn-soft-40);
-  color: var(--color-text);
-}
-
-.icon-btn--text:hover {
-  background-color: var(--btn-surface);
-  color: var(--btn-icon-tone);
-}
-
-.btn--primary {
-  --btn-tone: var(--color-primary);
-  --btn-icon-tone: var(--color-primary);
-  --btn-surface: var(--color-bg-primary);
-  --btn-hover-surface: var(--color-hover-primary);
-  --btn-contrast: var(--color-info);
-  --btn-outline: var(--color-bg-primary);
-  --btn-soft: color-mix(in srgb, var(--color-bg-primary) 16%, transparent);
-  --btn-soft-40: color-mix(in srgb, var(--color-bg-primary) 40%, transparent);
-}
-
-.btn--secondary {
-  --btn-tone: var(--color-secondary);
-  --btn-icon-tone: var(--color-secondary);
-  --btn-surface: var(--color-bg-secondary);
-  --btn-hover-surface: var(--color-hover-secondary);
-  --btn-contrast: var(--color-warning);
-  --btn-outline: var(--color-bg-secondary);
-  --btn-soft: color-mix(in srgb, var(--color-bg-secondary) 16%, transparent);
-  --btn-soft-40: color-mix(in srgb, var(--color-bg-secondary) 5%, transparent);
-}
-
-.btn--info {
-  --btn-tone: var(--color-bg-info);
-  --btn-icon-tone: var(--color-info);
-  --btn-surface: var(--color-bg-info);
-  --btn-hover-surface: color-mix(in srgb, var(--color-bg-info) 86%, black);
-  --btn-contrast: var(--color-info);
-  --btn-outline: var(--color-bg-info);
-  --btn-soft: color-mix(in srgb, var(--color-bg-info) 16%, transparent);
-  --btn-soft-40: color-mix(in srgb, var(--color-bg-info) 5%, transparent);
-}
-
-.btn--success {
-  --btn-tone: var(--color-bg-success);
-  --btn-icon-tone: var(--color-success);
-  --btn-surface: var(--color-bg-success);
-  --btn-hover-surface: color-mix(in srgb, var(--color-bg-success) 86%, black);
-  --btn-contrast: var(--color-success);
-  --btn-outline: var(--color-bg-success);
-  --btn-soft: color-mix(in srgb, var(--color-bg-success) 16%, transparent);
-  --btn-soft-40: color-mix(in srgb, var(--color-bg-success) 5%, transparent);
-}
-
-.btn--warning {
-  --btn-tone: var(--color-bg-warning);
-  --btn-icon-tone: var(--color-warning);
-  --btn-surface: var(--color-bg-warning);
-  --btn-hover-surface: color-mix(in srgb, var(--color-bg-warning) 86%, black);
-  --btn-contrast: var(--color-warning);
-  --btn-outline: var(--color-bg-warning);
-  --btn-soft: color-mix(in srgb, var(--color-bg-warning) 16%, transparent);
-  --btn-soft-40: color-mix(in srgb, var(--color-bg-warning) 5%, transparent);
-}
-
-.btn--error {
-  --btn-tone: var(--color-bg-error);
-  --btn-icon-tone: var(--color-error);
-  --btn-surface: var(--color-bg-error);
-  --btn-hover-surface: color-mix(in srgb, var(--color-bg-error) 86%, black);
-  --btn-contrast: var(--color-error);
-  --btn-outline: var(--color-bg-error);
-  --btn-soft: color-mix(in srgb, var(--color-bg-error) 16%, transparent);
-  --btn-soft-40: color-mix(in srgb, var(--color-bg-error) 5%, transparent);
-}
-
-/* FAB animation */
-@keyframes fab-buzz {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-  15% {
-    transform: translateY(-2px) rotate(-8deg) scale(1.03);
-  }
-  30% {
-    transform: translateY(-1px) rotate(8deg) scale(1.03);
-  }
-  45% {
-    transform: translateY(-3px) rotate(-6deg) scale(1.04);
-  }
-  60% {
-    transform: translateY(-1px) rotate(6deg) scale(1.03);
-  }
-  75% {
-    transform: translateY(-2px) rotate(-4deg) scale(1.02);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

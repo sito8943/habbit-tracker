@@ -1,5 +1,5 @@
 @reference "../../../../index.css";
 
 .sign-out__label {
-  @apply text-sm text-text-muted;
+  @apply text-sm text-on-surface-variant;
 }

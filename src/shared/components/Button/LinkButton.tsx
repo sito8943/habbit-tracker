@@ -1,20 +1,20 @@
-import { NavLink } from "react-router";
-import { baseClasses, buttonVariantClasses, cn } from "./styles";
+import { Button as SitoButton } from "@sito/ui";
+import { Link, useMatch } from "react-router";
 import type { LinkButtonPropsType } from "./types";
 
-const LinkButton = (props: LinkButtonPropsType) => {
-  const { to, children } = props;
+const LinkButton = ({ to, children }: LinkButtonPropsType) => {
+  const isActive = useMatch({ path: to, end: true }) !== null;
 
   return (
-    <NavLink
+    <SitoButton
+      as={Link}
       to={to}
-      end
-      className={({ isActive }) =>
-        cn(baseClasses, isActive ? buttonVariantClasses.filled : buttonVariantClasses.outlined)
-      }
+      color="primary"
+      variant={isActive ? "submit" : "outlined"}
+      aria-current={isActive ? "page" : undefined}
     >
       {children}
-    </NavLink>
+    </SitoButton>
   );
 };
 

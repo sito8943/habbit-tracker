@@ -5,7 +5,7 @@
 }
 
 .navbar__link {
-  @apply flex items-center rounded-sm px-2 py-1 text-sm font-medium text-text no-underline transition-colors;
+  @apply flex items-center rounded-sm px-2 py-1 text-sm font-medium text-on-surface no-underline transition-colors;
 
   &:hover {
     @apply text-primary;

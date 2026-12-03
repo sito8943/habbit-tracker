@@ -5,21 +5,21 @@
 }
 
 .notice--neutral {
-  @apply border-border bg-surface-light text-text;
+  @apply border-outline bg-surface text-on-surface;
 }
 
 .notice--info {
-  @apply border-bg-info bg-bg-info text-info;
+  @apply border-info bg-info text-on-info;
 }
 
 .notice--success {
-  @apply border-bg-success bg-bg-success text-success;
+  @apply border-success bg-success text-on-success;
 }
 
 .notice--warning {
-  @apply border-bg-warning bg-bg-warning text-warning;
+  @apply border-warning bg-warning text-on-warning;
 }
 
 .notice--error {
-  @apply border-bg-error bg-bg-error text-error;
+  @apply border-error bg-error text-on-error;
 }
