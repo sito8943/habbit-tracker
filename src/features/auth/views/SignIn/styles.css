@@ -5,5 +5,5 @@
 }
 
 .sign-in__remember {
-  @apply flex items-center gap-2 text-sm text-text;
+  @apply flex items-center gap-2 text-sm text-on-surface;
 }

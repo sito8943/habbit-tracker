@@ -13,10 +13,10 @@
 }
 
 .habit-form__input {
-  @apply flex-1 rounded-md border border-solid border-border bg-surface-light px-3 py-2 text-sm text-text;
+  @apply flex-1 rounded-md border border-solid border-outline bg-surface px-3 py-2 text-sm text-on-surface;
 
   &::placeholder {
-    @apply text-text-muted;
+    @apply text-on-surface-variant;
   }
 
   &:focus {
@@ -37,7 +37,7 @@
 }
 
 .habit-form__color-btn--active {
-  @apply border-text;
+  @apply border-on-surface;
 }
 
 .habit-form__color-btn--inactive {
