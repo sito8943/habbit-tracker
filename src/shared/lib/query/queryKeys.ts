@@ -1,6 +1,5 @@
+/** Query keys are scoped by the signed-in user id so accounts never share cache */
 export const queryKeys = {
-  habits: (code: string) => ["habits", code] as const,
-  logs: (code: string) => ["logs", code] as const,
-  logsByRange: (code: string, from: string, to: string) =>
-    ["logs", code, "range", from, to] as const,
+  habits: (userId: number | undefined) => ["habits", userId ?? null] as const,
+  logs: (userId: number | undefined) => ["logs", userId ?? null] as const,
 };

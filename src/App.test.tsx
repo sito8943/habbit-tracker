@@ -1,19 +1,18 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import App from "./App";
-import { createMockSupabaseManager } from "./test/mockSupabaseManager";
+import { createMockApi } from "./test/mockApi";
 import { renderWithProviders } from "./test/renderWithProviders";
+import { formatDate, today } from "./features/habits/utils/habits";
 
 describe("App integration", () => {
   it("supports the core flow across Home and Calendar views", async () => {
     const now = new Date();
-    const initialDate = now.toISOString().slice(0, 10);
-    const expectedCalendarSelection = new Date(now.getFullYear(), now.getMonth(), 5)
-      .toISOString()
-      .slice(0, 10);
-    const manager = createMockSupabaseManager();
+    const initialDate = today();
+    const expectedCalendarSelection = formatDate(new Date(now.getFullYear(), now.getMonth(), 5));
+    const { apiManager } = createMockApi();
 
-    renderWithProviders(<App />, { manager });
+    renderWithProviders(<App />, { apiManager });
 
     expect(await screen.findByRole("heading", { level: 2 }, { timeout: 10_000 })).toHaveTextContent(
       `${initialDate} — 0/0 done`
@@ -49,37 +48,4 @@ describe("App integration", () => {
       `${expectedCalendarSelection} — 0/1 done`
     );
   }, 15_000);
-
-  it("opens recovery code modal from the floating action button", async () => {
-    const manager = createMockSupabaseManager();
-
-    renderWithProviders(<App />, { manager });
-
-    const openRecoveryCodeButton = await screen.findByRole(
-      "button",
-      {
-        name: "Open recovery code",
-      },
-      { timeout: 10_000 }
-    );
-    expect(openRecoveryCodeButton).not.toHaveClass("sync-code-fab__btn--buzz");
-
-    fireEvent.change(screen.getByPlaceholderText("New habit..."), {
-      target: { value: "Read book" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Add" }));
-
-    await waitFor(() => expect(openRecoveryCodeButton).toHaveClass("sync-code-fab__btn--buzz"));
-    fireEvent.click(openRecoveryCodeButton);
-
-    expect(
-      await screen.findByRole("heading", { level: 3, name: "Recovery code" }, { timeout: 10_000 })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Save this code. Use it on another device to recover and sync your habits.")
-    ).toBeInTheDocument();
-    expect(screen.queryByPlaceholderText("AB12")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Already have Code" }));
-    expect(screen.getByPlaceholderText("AB12")).toBeInTheDocument();
-  });
 });

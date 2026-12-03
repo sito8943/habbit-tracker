@@ -14,10 +14,6 @@ permissions:
 env:
   VITE_AUTH_URL: ${{ secrets.VITE_AUTH_URL }}
   VITE_API_URL: ${{ secrets.VITE_API_URL }}
-  # Supabase stays until habits/logs move to servers/habits
-  VITE_SUPABASE_CO: ${{ secrets.VITE_SUPABASE_CO }}
-  VITE_SUPABASE_ANON: ${{ secrets.VITE_SUPABASE_ANON }}
-  VITE_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY: ${{ secrets.VITE_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY }}
   FIREBASE_PROJECT_ID: sitonotas
   FIREBASE_SITE: sito-focus-habit
 

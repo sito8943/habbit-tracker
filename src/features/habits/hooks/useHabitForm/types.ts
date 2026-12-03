@@ -1,9 +1,5 @@
 import type { ChangeEvent, FormEvent } from "react";
 
-export type UseHabitFormOptions = {
-  onInteraction?: () => void;
-};
-
 export type UseHabitFormResult = {
   name: string;
   color: string;

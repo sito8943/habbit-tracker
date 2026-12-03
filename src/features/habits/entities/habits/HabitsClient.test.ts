@@ -1,0 +1,129 @@
+import { describe, expect, it, vi } from "vitest";
+import { ApiValidationError } from "../../../../shared/lib/api";
+import { HttpClient } from "../../../../shared/lib/http";
+import { jsonResponse } from "../../../../test/http";
+import { today } from "../../utils/habits";
+import { HabitsClient } from "./HabitsClient";
+
+const habitRow = (id: number, extra: Record<string, unknown> = {}) => ({
+  id,
+  clientId: `c-${id}`,
+  name: `Habit ${id}`,
+  color: "#3498db",
+  kind: "build",
+  frequency: "daily",
+  frequencyValue: 0,
+  startDate: "2026-01-01",
+  createdAt: "2026-01-01T00:00:00.000000Z",
+  updatedAt: "2026-01-01T00:00:00.000000Z",
+  ...extra,
+});
+
+const pageBody = (items: unknown[], page: number, totalPages: number) => ({
+  items,
+  page,
+  size: 2,
+  totalItems: 3,
+  totalPages,
+});
+
+const createClient = (fetchFn: typeof fetch) =>
+  new HabitsClient(new HttpClient({ baseUrl: "http://api.test", fetchFn }));
+
+describe("HabitsClient", () => {
+  it("fetches every page and drops soft-deleted habits", async () => {
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(jsonResponse(200, pageBody([habitRow(1), habitRow(2)], 0, 2)))
+      .mockResolvedValueOnce(
+        jsonResponse(
+          200,
+          pageBody([habitRow(3, { deletedAt: "2026-02-01T00:00:00.000000Z" })], 1, 2)
+        )
+      );
+
+    const habits = await createClient(fetchFn).listHabits();
+
+    expect(habits.map((habit) => habit.id)).toEqual([1, 2]);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    expect(String(fetchFn.mock.calls[0][0])).toBe("http://api.test/habits?page=0&size=500");
+    expect(String(fetchFn.mock.calls[1][0])).toBe("http://api.test/habits?page=1&size=500");
+  });
+
+  it("maps optional fields and keeps them undefined when null", async () => {
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(
+        jsonResponse(
+          200,
+          pageBody([habitRow(1, { icon: null, goal: 3, time: "08:30", categoryId: null })], 0, 1)
+        )
+      );
+
+    const [habit] = await createClient(fetchFn).listHabits();
+
+    expect(habit).toMatchObject({ goal: 3, time: "08:30" });
+    expect(habit.icon).toBeUndefined();
+    expect(habit.categoryId).toBeUndefined();
+  });
+
+  it.each([
+    ["a missing field", habitRow(1, { name: undefined })],
+    ["an unknown kind", habitRow(1, { kind: "maybe" })],
+    ["an unknown frequency", habitRow(1, { frequency: "hourly" })],
+    ["a non-numeric id", habitRow(1, { id: "1" })],
+  ])("rejects a response with %s", async (_label, row) => {
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(jsonResponse(200, pageBody([row], 0, 1)));
+
+    await expect(createClient(fetchFn).listHabits()).rejects.toBeInstanceOf(ApiValidationError);
+  });
+
+  it("rejects a response that is not a page", async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, [habitRow(1)]));
+
+    await expect(createClient(fetchFn).listHabits()).rejects.toBeInstanceOf(ApiValidationError);
+  });
+
+  it("creates a daily build habit starting today and returns its id", async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, [42]));
+
+    const id = await createClient(fetchFn).createHabit({ name: "Read", color: "#e74c3c" });
+
+    expect(id).toBe(42);
+    const [url, init] = fetchFn.mock.calls[0];
+    expect(String(url)).toBe("http://api.test/habits/batch");
+    expect(init?.method).toBe("POST");
+    expect(JSON.parse(String(init?.body))).toEqual([
+      {
+        clientId: expect.stringMatching(/^[0-9a-f-]{36}$/),
+        name: "Read",
+        color: "#e74c3c",
+        kind: "build",
+        frequency: "daily",
+        frequencyValue: 0,
+        startDate: today(),
+      },
+    ]);
+  });
+
+  it("rejects when the server returns no id", async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, []));
+
+    await expect(
+      createClient(fetchFn).createHabit({ name: "Read", color: "#e74c3c" })
+    ).rejects.toThrow();
+  });
+
+  it("soft deletes by sending the ids as a DELETE body", async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 204 }));
+
+    await createClient(fetchFn).deleteHabits([1, 2]);
+
+    const [url, init] = fetchFn.mock.calls[0];
+    expect(String(url)).toBe("http://api.test/habits");
+    expect(init?.method).toBe("DELETE");
+    expect(JSON.parse(String(init?.body))).toEqual([1, 2]);
+  });
+});

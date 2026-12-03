@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "../../habits/views/Home";
 import Calendar from "./Calendar";
-import { createMockSupabaseManager } from "../../../test/mockSupabaseManager";
+import { createMockApi } from "../../../test/mockApi";
+import { formatDate } from "../../habits/utils/habits";
 import { renderWithProviders } from "../../../test/renderWithProviders";
 
 describe("Calendar view", () => {
@@ -12,7 +13,7 @@ describe("Calendar view", () => {
   });
 
   it("renders without crashing", async () => {
-    const manager = createMockSupabaseManager();
+    const { apiManager } = createMockApi();
 
     renderWithProviders(
       <MemoryRouter initialEntries={["/calendar"]}>
@@ -21,7 +22,7 @@ describe("Calendar view", () => {
           <Route path="/calendar" element={<Calendar />} />
         </Routes>
       </MemoryRouter>,
-      { manager }
+      { apiManager }
     );
 
     await waitFor(() => expect(screen.getByRole("heading", { level: 3 })).toBeInTheDocument());
@@ -30,9 +31,9 @@ describe("Calendar view", () => {
 
   it("selects a date and navigates back to home", async () => {
     const now = new Date();
-    const expectedDate = new Date(now.getFullYear(), now.getMonth(), 5).toISOString().slice(0, 10);
+    const expectedDate = formatDate(new Date(now.getFullYear(), now.getMonth(), 5));
 
-    const manager = createMockSupabaseManager({
+    const { apiManager } = createMockApi({
       habits: [{ id: 1, name: "Read", color: "#3498db" }],
     });
 
@@ -43,7 +44,7 @@ describe("Calendar view", () => {
           <Route path="/calendar" element={<Calendar />} />
         </Routes>
       </MemoryRouter>,
-      { manager }
+      { apiManager }
     );
 
     fireEvent.click(screen.getByRole("button", { name: "5" }));

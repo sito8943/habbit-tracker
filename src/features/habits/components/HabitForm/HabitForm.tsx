@@ -1,11 +1,10 @@
 import { useHabitForm } from "../../hooks";
 import { Button } from "../../../../shared/components/Button";
 import { Notice } from "../../../../shared/components/Notice";
-import type { HabitFormProps } from "../types";
 import clsx from "clsx";
 import "./styles.css";
 
-const HabitForm = ({ onInteraction }: HabitFormProps) => {
+const HabitForm = () => {
   const {
     name,
     color,
@@ -15,7 +14,7 @@ const HabitForm = ({ onInteraction }: HabitFormProps) => {
     handleNameChange,
     handleColorSelect,
     handleSubmit,
-  } = useHabitForm({ onInteraction });
+  } = useHabitForm();
 
   return (
     <form onSubmit={handleSubmit} className="habit-form">

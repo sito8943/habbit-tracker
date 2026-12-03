@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { isHttpError } from "../../../../shared/lib/http";
 import { useApiManager } from "../../../../shared/providers/Api";
@@ -12,6 +13,7 @@ import { readStoredAccount, removeStoredAccount, storeAccount } from "./utils";
  */
 export const AccountProvider = ({ children, initialAccount }: AccountProviderProps) => {
   const { user: userClient } = useApiManager();
+  const queryClient = useQueryClient();
 
   const [account, setAccount] = useState<Account>(() => {
     if (initialAccount) return initialAccount;
@@ -19,10 +21,13 @@ export const AccountProvider = ({ children, initialAccount }: AccountProviderPro
   });
   const [isLoading, setIsLoading] = useState(() => !initialAccount && userClient.hasSession());
 
+  // Every way out of the session (sign-out, failed refresh, other tab) lands here: drop the
+  // cached habits/logs so the next user never sees them
   const clearAccount = useCallback(() => {
     setAccount({});
     removeStoredAccount();
-  }, []);
+    queryClient.clear();
+  }, [queryClient]);
 
   // The session can end anywhere (failed refresh, other tab, sign-out)
   useEffect(

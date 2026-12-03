@@ -1,27 +1,30 @@
 import { render, screen } from "@testing-library/react";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it } from "vitest";
 import { ApiManager } from "../../../../shared/lib/api";
 import { ApiProvider } from "../../../../shared/providers/Api";
-import { TEST_ACCOUNT } from "../../../../test/renderWithProviders";
+import { TEST_ACCOUNT, createTestQueryClient } from "../../../../test/renderWithProviders";
 import { AccountProvider } from "../../providers/AccountProvider";
 import type { Account } from "../../models";
 import RequireAuth from "./RequireAuth";
 
 const renderGuard = (initialAccount?: Account) =>
   render(
-    <ApiProvider manager={new ApiManager({ fetchFn: vi.fn<typeof fetch>() })}>
-      <AccountProvider initialAccount={initialAccount}>
-        <MemoryRouter initialEntries={["/private"]}>
-          <Routes>
-            <Route path="/auth" element={<p>sign in page</p>} />
-            <Route element={<RequireAuth />}>
-              <Route path="/private" element={<p>private page</p>} />
-            </Route>
-          </Routes>
-        </MemoryRouter>
-      </AccountProvider>
-    </ApiProvider>
+    <QueryClientProvider client={createTestQueryClient()}>
+      <ApiProvider manager={new ApiManager({ fetchFn: vi.fn<typeof fetch>() })}>
+        <AccountProvider initialAccount={initialAccount}>
+          <MemoryRouter initialEntries={["/private"]}>
+            <Routes>
+              <Route path="/auth" element={<p>sign in page</p>} />
+              <Route element={<RequireAuth />}>
+                <Route path="/private" element={<p>private page</p>} />
+              </Route>
+            </Routes>
+          </MemoryRouter>
+        </AccountProvider>
+      </ApiProvider>
+    </QueryClientProvider>
   );
 
 describe("RequireAuth", () => {

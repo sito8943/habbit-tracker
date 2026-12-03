@@ -7,7 +7,7 @@ export interface TokenHashResetRequest {
   newPassword: string;
 }
 
-/** Reset from a link that carries Supabase session tokens */
+/** Reset from a link that carries session tokens */
 export interface AccessTokenResetRequest {
   accessToken: string;
   refreshToken?: string;

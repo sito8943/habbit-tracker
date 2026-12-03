@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { getStreak, isLogged, type Habit, type LogEntry } from "../../utils/habits";
+import type { Habit, LogEntry } from "../../models";
+import { getStreak, isLogged } from "../../utils/habits";
 import type { HabitListItemViewModel } from "./types";
 
 const createHabitStyle = (habitColor: string): CSSProperties => {
