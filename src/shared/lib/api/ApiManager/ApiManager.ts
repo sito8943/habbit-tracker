@@ -1,0 +1,26 @@
+import { env } from "../../../../config/env";
+import { UserApiClient } from "../../../../features/auth/services";
+import { HttpClient, SessionManager } from "../../http";
+import type { ApiManagerOptions } from "./types";
+
+/**
+ * Composition root of the API layer: one SessionManager shared by the
+ * sito-auth client and the habits API client, so both use the same tokens
+ * and the same single-flight refresh.
+ */
+export class ApiManager {
+  readonly session: SessionManager;
+  readonly user: UserApiClient;
+  /** Client bound to the habits API (VITE_API_URL); feature clients use it from PR 2 */
+  readonly http: HttpClient;
+
+  constructor(options: ApiManagerOptions = {}) {
+    const { authUrl = env.authUrl, apiUrl = env.apiUrl, fetchFn } = options;
+
+    this.session = new SessionManager();
+    const authHttp = new HttpClient({ baseUrl: authUrl, session: this.session, fetchFn });
+    this.http = new HttpClient({ baseUrl: apiUrl, session: this.session, fetchFn });
+    this.user = new UserApiClient(authHttp, this.session);
+    this.session.setRefresher((refreshToken) => this.user.refresh(refreshToken));
+  }
+}
