@@ -1,15 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { useCurrentUserId } from "../../../auth/hooks";
+import { useDataScope } from "../../../auth/hooks";
 import { queryKeys } from "../../../../shared/lib/query/queryKeys";
 import { useHabitsClient } from "./useHabitsClient";
 
 export const useHabitsQuery = () => {
-  const userId = useCurrentUserId();
+  const scope = useDataScope();
   const client = useHabitsClient();
 
   return useQuery({
-    queryKey: queryKeys.habits(userId),
+    queryKey: queryKeys.habits(scope),
     queryFn: () => client.listHabits(),
-    enabled: userId !== undefined,
+    enabled: scope !== undefined,
   });
 };

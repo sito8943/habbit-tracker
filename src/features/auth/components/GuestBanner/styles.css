@@ -1,0 +1,9 @@
+@reference "../../../../index.css";
+
+.guest-banner {
+  @apply mb-4;
+}
+
+.guest-banner__link {
+  @apply font-medium text-inherit underline;
+}

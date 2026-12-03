@@ -17,4 +17,6 @@ export type AuthUser = Pick<AuthDto, "id" | "username" | "email" | "admin" | "em
 
 export interface Account {
   user?: AuthUser;
+  /** Guest mode: no account, habits are kept in this browser only */
+  guest?: boolean;
 }

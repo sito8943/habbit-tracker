@@ -6,7 +6,13 @@ import type { Account } from "../../models";
 import { AccountContext } from "./AccountContext";
 import { INVALID_SESSION_STATUSES } from "./constants";
 import type { AccountContextValue, AccountProviderProps } from "./types";
-import { readStoredAccount, removeStoredAccount, storeAccount } from "./utils";
+import {
+  readGuestFlag,
+  readStoredAccount,
+  removeStoredAccount,
+  storeAccount,
+  storeGuestFlag,
+} from "./utils";
 
 /**
  * Signed-in user state, kept in sync with the session
@@ -17,7 +23,8 @@ export const AccountProvider = ({ children, initialAccount }: AccountProviderPro
 
   const [account, setAccount] = useState<Account>(() => {
     if (initialAccount) return initialAccount;
-    return userClient.hasSession() ? readStoredAccount() : {};
+    if (userClient.hasSession()) return readStoredAccount();
+    return readGuestFlag() ? { guest: true } : {};
   });
   const [isLoading, setIsLoading] = useState(() => !initialAccount && userClient.hasSession());
 
@@ -26,6 +33,7 @@ export const AccountProvider = ({ children, initialAccount }: AccountProviderPro
   const clearAccount = useCallback(() => {
     setAccount({});
     removeStoredAccount();
+    storeGuestFlag(false);
     queryClient.clear();
   }, [queryClient]);
 
@@ -72,26 +80,39 @@ export const AccountProvider = ({ children, initialAccount }: AccountProviderPro
   const signIn = useCallback<AccountContextValue["signIn"]>(
     async (email, password, rememberMe) => {
       const user = await userClient.signIn(email, password, rememberMe);
+      storeGuestFlag(false);
+      queryClient.clear();
       setAccount({ user });
       storeAccount({ user });
     },
-    [userClient]
+    [userClient, queryClient]
   );
+
+  const continueAsGuest = useCallback(() => {
+    storeGuestFlag(true);
+    setAccount({ guest: true });
+  }, []);
+
+  const isGuest = account.user === undefined && account.guest === true;
 
   const signOut = useCallback(async () => {
     clearAccount();
-    await userClient.signOut();
-  }, [userClient, clearAccount]);
+    // A guest has no tokens to revoke
+    if (!isGuest) await userClient.signOut();
+  }, [userClient, clearAccount, isGuest]);
 
   const value = useMemo<AccountContextValue>(
     () => ({
       account,
       isAuthenticated: account.user !== undefined,
+      isGuest,
+      hasAccess: account.user !== undefined || isGuest,
       isLoading,
       signIn,
+      continueAsGuest,
       signOut,
     }),
-    [account, isLoading, signIn, signOut]
+    [account, isGuest, isLoading, signIn, continueAsGuest, signOut]
   );
 
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
