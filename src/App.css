@@ -1,5 +1,0 @@
-@reference "./index.css";
-
-.app__route-fallback {
-  @apply p-4 text-sm text-on-surface-variant;
-}
