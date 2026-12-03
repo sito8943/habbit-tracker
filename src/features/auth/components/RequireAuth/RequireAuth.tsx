@@ -5,16 +5,16 @@ import { REQUIRE_AUTH_LOADING_LABEL } from "./constants";
 import "./styles.css";
 
 /**
- * Route guard: renders the nested routes only with an active session
+ * Route guard: renders the nested routes only with a session or in guest mode
  */
 const RequireAuth = () => {
-  const { isAuthenticated, isLoading } = useAccount();
+  const { hasAccess, isLoading } = useAccount();
 
   if (isLoading) {
     return <p className="require-auth__fallback">{REQUIRE_AUTH_LOADING_LABEL}</p>;
   }
 
-  if (!isAuthenticated) {
+  if (!hasAccess) {
     return <Navigate to={AppRoute.Auth} replace />;
   }
 

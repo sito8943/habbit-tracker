@@ -81,4 +81,16 @@ describe("SignIn", () => {
     expect(screen.getByText("Password is required.")).toBeInTheDocument();
     expect(fetchFn).not.toHaveBeenCalled();
   });
+
+  it("continues as guest without calling the server", async () => {
+    localStorage.clear();
+    const fetchFn = vi.fn<typeof fetch>();
+    renderSignIn(fetchFn);
+
+    fireEvent.click(screen.getByRole("button", { name: "Continue as guest" }));
+
+    expect(await screen.findByText("home page")).toBeInTheDocument();
+    expect(fetchFn).not.toHaveBeenCalled();
+    expect(localStorage.getItem("focus_habit_guest")).toBe("true");
+  });
 });

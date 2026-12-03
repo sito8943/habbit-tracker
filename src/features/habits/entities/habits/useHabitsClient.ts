@@ -1,8 +1,17 @@
 import { useMemo } from "react";
+import { useAccount } from "../../../auth/providers/AccountProvider";
 import { useApiManager } from "../../../../shared/providers/Api";
+import { GuestStore } from "../guest";
+import { GuestHabitsClient } from "./GuestHabitsClient";
 import { HabitsClient } from "./HabitsClient";
+import type { HabitsClientContract } from "./types";
 
-export const useHabitsClient = (): HabitsClient => {
+/** @returns the servers/habits client, or the browser-storage one in guest mode */
+export const useHabitsClient = (): HabitsClientContract => {
   const { http } = useApiManager();
-  return useMemo(() => new HabitsClient(http), [http]);
+  const { isGuest } = useAccount();
+  return useMemo(
+    () => (isGuest ? new GuestHabitsClient(new GuestStore(localStorage)) : new HabitsClient(http)),
+    [http, isGuest]
+  );
 };

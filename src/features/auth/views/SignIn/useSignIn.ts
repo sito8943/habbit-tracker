@@ -8,7 +8,7 @@ import type { SignInFormErrors, SignInFormValues } from "./types";
 import { validateSignIn } from "./utils";
 
 export const useSignIn = () => {
-  const { isAuthenticated, signIn } = useAccount();
+  const { hasAccess, signIn, continueAsGuest } = useAccount();
   const [values, setValues] = useState<SignInFormValues>(SIGN_IN_INITIAL_VALUES);
   const [errors, setErrors] = useState<SignInFormErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -41,5 +41,14 @@ export const useSignIn = () => {
     }
   };
 
-  return { values, errors, formError, isSubmitting, isAuthenticated, handleChange, handleSubmit };
+  return {
+    values,
+    errors,
+    formError,
+    isSubmitting,
+    hasAccess,
+    continueAsGuest,
+    handleChange,
+    handleSubmit,
+  };
 };

@@ -1,4 +1,4 @@
-import { USER_STORAGE_KEY } from "../../constants";
+import { GUEST_STORAGE_KEY, USER_STORAGE_KEY } from "../../constants";
 import type { Account, AuthUser } from "../../models";
 
 const isAuthUser = (value: unknown): value is AuthUser => {
@@ -36,6 +36,25 @@ export const storeAccount = (account: Account): void => {
 export const removeStoredAccount = (): void => {
   try {
     localStorage.removeItem(USER_STORAGE_KEY);
+  } catch (error) {
+    console.warn(error);
+  }
+};
+
+/** @returns whether the browser was left in guest mode */
+export const readGuestFlag = (): boolean => {
+  try {
+    return localStorage.getItem(GUEST_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+};
+
+/** @param guest - whether guest mode is on; false removes the flag */
+export const storeGuestFlag = (guest: boolean): void => {
+  try {
+    if (guest) localStorage.setItem(GUEST_STORAGE_KEY, "true");
+    else localStorage.removeItem(GUEST_STORAGE_KEY);
   } catch (error) {
     console.warn(error);
   }

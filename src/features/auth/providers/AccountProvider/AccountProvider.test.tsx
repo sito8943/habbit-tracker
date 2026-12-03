@@ -38,4 +38,40 @@ describe("AccountProvider", () => {
     expect(queryClient.getQueryCache().getAll()).toHaveLength(0);
     expect(account?.isAuthenticated).toBe(false);
   });
+
+  it("leaves guest mode without calling sito-auth and keeps guest habits", async () => {
+    localStorage.clear();
+    localStorage.setItem("focus_habit_guest_data", "{}");
+    const fetchFn = vi.fn<typeof fetch>();
+    let account: AccountContextValue | undefined;
+    const Probe = () => {
+      account = useAccount();
+      return null;
+    };
+
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <ApiProvider manager={new ApiManager({ fetchFn })}>
+          <AccountProvider>
+            <Probe />
+          </AccountProvider>
+        </ApiProvider>
+      </QueryClientProvider>
+    );
+
+    expect(account?.hasAccess).toBe(false);
+    act(() => account?.continueAsGuest());
+    expect(account?.isGuest).toBe(true);
+    expect(account?.hasAccess).toBe(true);
+    expect(account?.isAuthenticated).toBe(false);
+
+    await act(async () => {
+      await account?.signOut();
+    });
+
+    expect(account?.hasAccess).toBe(false);
+    expect(fetchFn).not.toHaveBeenCalled();
+    expect(localStorage.getItem("focus_habit_guest")).toBeNull();
+    expect(localStorage.getItem("focus_habit_guest_data")).toBe("{}");
+  });
 });

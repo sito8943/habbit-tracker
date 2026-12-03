@@ -7,10 +7,18 @@ import { useSignIn } from "./useSignIn";
 import "./styles.css";
 
 const SignIn = () => {
-  const { values, errors, formError, isSubmitting, isAuthenticated, handleChange, handleSubmit } =
-    useSignIn();
+  const {
+    values,
+    errors,
+    formError,
+    isSubmitting,
+    hasAccess,
+    continueAsGuest,
+    handleChange,
+    handleSubmit,
+  } = useSignIn();
 
-  if (isAuthenticated) {
+  if (hasAccess) {
     return <Navigate to={AppRoute.Home} replace />;
   }
 
@@ -24,7 +32,9 @@ const SignIn = () => {
           <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
             {isSubmitting ? SIGN_IN_TEXT.submitting : SIGN_IN_TEXT.submit}
           </Button>
-          <p className="sign-in__note">{SIGN_IN_TEXT.accountNote}</p>
+          <Button variant="outlined" disabled={isSubmitting} onClick={continueAsGuest}>
+            {SIGN_IN_TEXT.guest}
+          </Button>
         </div>
       }
       footer={
