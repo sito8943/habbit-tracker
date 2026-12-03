@@ -4,6 +4,7 @@ import { createQueryClient } from "../lib/query/queryClient";
 import { AccountProvider } from "../../features/auth/providers/AccountProvider";
 import { HabitsProvider } from "../../features/habits/providers/Habits";
 import { ApiProvider } from "./Api";
+import { ThemeProvider } from "./Theme";
 import type { AppProvidersProps } from "./types";
 
 export const AppProviders = ({
@@ -15,12 +16,14 @@ export const AppProviders = ({
   const [resolvedQueryClient] = useState(() => queryClient ?? createQueryClient());
 
   return (
-    <QueryClientProvider client={resolvedQueryClient}>
-      <ApiProvider manager={apiManager}>
-        <AccountProvider initialAccount={initialAccount}>
-          <HabitsProvider>{children}</HabitsProvider>
-        </AccountProvider>
-      </ApiProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={resolvedQueryClient}>
+        <ApiProvider manager={apiManager}>
+          <AccountProvider initialAccount={initialAccount}>
+            <HabitsProvider>{children}</HabitsProvider>
+          </AccountProvider>
+        </ApiProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 };

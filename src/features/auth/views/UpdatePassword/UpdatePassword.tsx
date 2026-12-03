@@ -1,6 +1,6 @@
 import { Button } from "../../../../shared/components";
 import { AppRoute } from "../../../../shared/utils/routes";
-import { AuthField, AuthForm, AuthLink } from "../../components";
+import { AuthForm, AuthLink, PasswordField } from "../../components";
 import { UPDATE_PASSWORD_TEXT } from "./constants";
 import { useUpdatePassword } from "./useUpdatePassword";
 
@@ -26,9 +26,8 @@ const UpdatePassword = () => {
         </p>
       }
     >
-      <AuthField
+      <PasswordField
         name="password"
-        type="password"
         autoComplete="new-password"
         label={UPDATE_PASSWORD_TEXT.password}
         value={values.password}
@@ -36,9 +35,8 @@ const UpdatePassword = () => {
         error={errors.password}
         disabled={isSubmitting}
       />
-      <AuthField
+      <PasswordField
         name="confirmPassword"
-        type="password"
         autoComplete="new-password"
         label={UPDATE_PASSWORD_TEXT.confirmPassword}
         value={values.confirmPassword}

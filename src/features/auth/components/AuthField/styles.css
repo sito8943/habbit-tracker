@@ -1,25 +1,64 @@
 @reference "../../../../index.css";
 
 .auth-field {
-  @apply mb-3 flex flex-col gap-1;
+  @apply flex w-full flex-col gap-1;
 }
 
-.auth-field__label {
-  @apply text-sm font-medium text-on-surface;
+.auth-field__control {
+  @apply relative w-full;
 }
 
 .auth-field__input {
-  @apply rounded-md border border-solid border-outline bg-surface px-3 py-2 text-sm text-on-surface;
+  @apply block h-14 w-full appearance-none rounded-md border-2 border-solid border-outline bg-transparent px-4 pt-5 pb-1.5 text-base text-on-surface outline-none;
+  transition: border-color var(--sito-ui-motion-duration-normal)
+    var(--sito-ui-motion-easing-standard);
+
+  &:hover {
+    @apply border-on-surface-variant;
+  }
 
   &:focus {
-    @apply border-primary outline-none;
+    @apply border-primary;
   }
 
   &[aria-invalid="true"] {
     @apply border-error;
   }
+
+  &:disabled {
+    @apply opacity-60;
+  }
+}
+
+.auth-field__input--adorned {
+  @apply pr-14;
+}
+
+/* The label sits inside the field and floats up when focused or filled. */
+.auth-field__label {
+  @apply pointer-events-none absolute top-4 left-4 origin-top-left text-base text-on-surface-variant;
+  transition:
+    transform var(--sito-ui-motion-duration-normal) var(--sito-ui-motion-easing-standard),
+    color var(--sito-ui-motion-duration-normal) var(--sito-ui-motion-easing-standard);
+}
+
+.auth-field__input:focus ~ .auth-field__label,
+.auth-field__input:not(:placeholder-shown) ~ .auth-field__label {
+  @apply -translate-y-2.5 scale-75 font-medium;
+}
+
+.auth-field__input:focus ~ .auth-field__label {
+  @apply text-primary;
+}
+
+.auth-field__input[aria-invalid="true"] ~ .auth-field__label {
+  @apply text-error;
+}
+
+.auth-field__adornment {
+  @apply absolute top-1/2 right-2 flex -translate-y-1/2 items-center;
 }
 
 .auth-field__error {
-  @apply m-0 text-xs text-error;
+  @apply m-0 px-4 text-sm text-error;
 }

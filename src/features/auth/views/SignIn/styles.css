@@ -1,9 +1,17 @@
 @reference "../../../../index.css";
 
-.sign-in__helper {
-  @apply m-0;
+.sign-in__remember {
+  @apply flex cursor-pointer items-center gap-2 text-sm text-on-surface select-none;
+
+  & input {
+    @apply h-4 w-4 cursor-pointer accent-primary;
+  }
 }
 
-.sign-in__remember {
-  @apply flex items-center gap-2 text-sm text-on-surface;
+.sign-in__cta {
+  @apply flex flex-col items-start gap-2;
+}
+
+.sign-in__note {
+  @apply m-0 text-xs text-on-surface-variant;
 }

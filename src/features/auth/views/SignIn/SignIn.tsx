@@ -1,7 +1,7 @@
 import { Navigate } from "react-router";
 import { Button } from "../../../../shared/components";
 import { AppRoute } from "../../../../shared/utils/routes";
-import { AuthField, AuthForm, AuthLink } from "../../components";
+import { AuthField, AuthForm, AuthLink, PasswordField } from "../../components";
 import { SIGN_IN_TEXT } from "./constants";
 import { useSignIn } from "./useSignIn";
 import "./styles.css";
@@ -20,12 +20,15 @@ const SignIn = () => {
       onSubmit={(event) => void handleSubmit(event)}
       error={formError}
       actions={
-        <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
-          {isSubmitting ? SIGN_IN_TEXT.submitting : SIGN_IN_TEXT.submit}
-        </Button>
+        <div className="sign-in__cta">
+          <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
+            {isSubmitting ? SIGN_IN_TEXT.submitting : SIGN_IN_TEXT.submit}
+          </Button>
+          <p className="sign-in__note">{SIGN_IN_TEXT.accountNote}</p>
+        </div>
       }
       footer={
-        <p className="sign-in__helper">
+        <p>
           {SIGN_IN_TEXT.recoveryQuestion}{" "}
           <AuthLink to={AppRoute.Recovery}>{SIGN_IN_TEXT.recoveryLink}</AuthLink>
         </p>
@@ -41,9 +44,8 @@ const SignIn = () => {
         error={errors.email}
         disabled={isSubmitting}
       />
-      <AuthField
+      <PasswordField
         name="password"
-        type="password"
         autoComplete="current-password"
         label={SIGN_IN_TEXT.password}
         value={values.password}
