@@ -1,5 +1,38 @@
 @reference "../../../index.css";
 
-.home__subtitle {
-  @apply mb-3 text-lg text-on-surface-variant;
+.today {
+  @apply flex flex-col gap-6;
+}
+
+.today__header {
+  @apply flex flex-wrap items-end gap-4;
+}
+
+.today__titles {
+  @apply flex min-w-0 flex-1 basis-80 flex-col gap-2;
+}
+
+.today__title {
+  @apply m-0 text-6xl leading-none;
+}
+
+.today__date {
+  @apply m-0 text-sm leading-5 text-on-surface-variant;
+}
+
+.today__back {
+  @apply gap-2;
+}
+
+/* Two columns from lg; the side card stacks under the list below that */
+.today__columns {
+  @apply flex flex-col gap-6 lg:flex-row lg:items-start;
+}
+
+.today__main {
+  @apply flex min-w-0 flex-1 flex-col gap-5;
+}
+
+.today__side {
+  @apply lg:sticky lg:top-8 lg:w-90 lg:shrink-0;
 }

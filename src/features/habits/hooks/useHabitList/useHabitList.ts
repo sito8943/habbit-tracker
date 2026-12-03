@@ -1,29 +1,15 @@
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { useHabitsContext } from "../../providers/Habits";
 import type { UseHabitListResult } from "./types";
 import { mapHabitToListItem } from "./utils";
 
 export const useHabitList = (): UseHabitListResult => {
-  const { habits, logs, selectedDate, deleteHabit, toggleLog, error, isSyncing, isDeletingHabit } =
+  const { habits, logs, selectedDate, selectedHabitId, toggleLog, selectHabit, error, isSyncing } =
     useHabitsContext();
 
-  const onDelete = useCallback(
-    (id: number) => {
-      deleteHabit(id);
-    },
-    [deleteHabit]
-  );
-
-  const onToggle = useCallback(
-    (habitId: number) => {
-      toggleLog(habitId);
-    },
-    [toggleLog]
-  );
-
   const items = useMemo(
-    () => habits.map((habit) => mapHabitToListItem(habit, logs, selectedDate)),
-    [habits, logs, selectedDate]
+    () => habits.map((habit) => mapHabitToListItem(habit, logs, selectedDate, selectedHabitId)),
+    [habits, logs, selectedDate, selectedHabitId]
   );
 
   return {
@@ -31,8 +17,7 @@ export const useHabitList = (): UseHabitListResult => {
     isEmpty: items.length === 0,
     error,
     isSyncing,
-    isDeletingHabit,
-    onDelete,
-    onToggle,
+    onToggle: toggleLog,
+    onSelect: selectHabit,
   };
 };

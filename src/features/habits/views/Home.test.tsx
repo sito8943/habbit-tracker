@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "./Home";
@@ -31,10 +31,10 @@ describe("Home view", () => {
       logs: [{ id: 1, habitId: 1, logDate: selectedDate }],
     });
 
-    expect(await screen.findByText("Read", {}, { timeout: 10_000 })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      `${selectedDate} — 1/2 done`
-    );
+    expect(await screen.findByText("1/2 done", {}, { timeout: 10_000 })).toBeInTheDocument();
+    expect(screen.getByText("50%")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Mark Read as done" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Mark Workout as done" })).not.toBeChecked();
     expect(screen.getByRole("button", { name: "Add" })).toBeInTheDocument();
   });
 
@@ -46,7 +46,9 @@ describe("Home view", () => {
       ],
     });
 
-    expect(await screen.findByText("Read", {}, { timeout: 10_000 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("checkbox", { name: "Mark Read as done" }, { timeout: 10_000 })
+    ).toBeInTheDocument();
     expect(screen.queryByText("Gone")).not.toBeInTheDocument();
   });
 
@@ -58,7 +60,9 @@ describe("Home view", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Add" }));
 
-    expect(await screen.findByText("Write tests", {}, { timeout: 10_000 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("checkbox", { name: "Mark Write tests as done" }, { timeout: 10_000 })
+    ).toBeInTheDocument();
     expect(state.habits).toHaveLength(1);
   });
 
@@ -67,19 +71,66 @@ describe("Home view", () => {
       habits: [{ id: 1, name: "Read", color: "#3498db" }],
     });
 
-    const checkbox = await screen.findByRole("checkbox", { name: "Read" }, { timeout: 10_000 });
+    const name = "Mark Read as done";
+    const checkbox = await screen.findByRole("checkbox", { name }, { timeout: 10_000 });
     fireEvent.click(checkbox);
 
-    await waitFor(() => expect(screen.getByRole("checkbox", { name: "Read" })).toBeChecked());
+    await waitFor(() => expect(screen.getByRole("checkbox", { name })).toBeChecked());
     expect(requests.find((request) => request.path === "/logs/batch")?.body).toEqual([
       { clientId: expect.any(String), habitId: 1, logDate: today() },
     ]);
 
-    fireEvent.click(screen.getByRole("checkbox", { name: "Read" }));
+    await waitFor(() => expect(screen.getByRole("checkbox", { name })).toBeEnabled());
+    fireEvent.click(screen.getByRole("checkbox", { name }));
 
-    await waitFor(() => expect(screen.getByRole("checkbox", { name: "Read" })).not.toBeChecked());
+    await waitFor(() => expect(screen.getByRole("checkbox", { name })).not.toBeChecked());
     const remove = requests.find((request) => request.method === "DELETE");
     expect(remove?.path).toBe("/logs");
     expect(remove?.body).toEqual([state.logs[0].id]);
+  });
+
+  it("shows the picked habit in the side card and logs it from there", async () => {
+    renderHome({
+      habits: [
+        { id: 1, name: "Read", color: "#3498db" },
+        { id: 2, name: "Workout", color: "#2ecc71" },
+      ],
+    });
+
+    const card = await screen.findByRole(
+      "complementary",
+      { name: "Selected habit" },
+      { timeout: 10_000 }
+    );
+    expect(within(card).getByRole("heading", { name: "Read" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Workout/ }));
+    expect(within(card).getByRole("heading", { name: "Workout" })).toBeInTheDocument();
+    expect(within(card).getByText("Every day")).toBeInTheDocument();
+
+    fireEvent.click(within(card).getByRole("button", { name: "Mark today as done" }));
+    await waitFor(() =>
+      expect(screen.getByRole("checkbox", { name: "Mark Workout as done" })).toBeChecked()
+    );
+    expect(within(card).getByRole("button", { name: "Undo today" })).toBeInTheDocument();
+  });
+
+  it("picks another day of the week and goes back to today", async () => {
+    renderHome({ habits: [{ id: 1, name: "Read", color: "#3498db" }] });
+
+    const days = await screen.findByRole("navigation", { name: "Days of the week" });
+    const otherDay = within(days)
+      .getAllByRole("button")
+      .find(
+        (button) =>
+          button.getAttribute("aria-current") !== "date" && !button.hasAttribute("disabled")
+      );
+
+    if (!otherDay) return; // Monday: no earlier day in this week
+    fireEvent.click(otherDay);
+
+    expect(otherDay).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Back to today" }));
+    expect(screen.queryByRole("button", { name: "Back to today" })).not.toBeInTheDocument();
   });
 });

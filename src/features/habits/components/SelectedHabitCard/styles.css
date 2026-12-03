@@ -1,0 +1,58 @@
+@reference "../../../../index.css";
+
+/* Card: radius 20, padding 24 (padding >= radius); inner panels radius 12 */
+.selected-habit {
+  @apply flex flex-col gap-5 rounded-xl border border-solid border-outline-variant bg-surface p-6 shadow-1;
+}
+
+.selected-habit__head {
+  @apply flex items-center gap-3.5;
+}
+
+.selected-habit__titles {
+  @apply min-w-0 flex-1;
+}
+
+.selected-habit__name {
+  @apply m-0 truncate text-3xl leading-8;
+}
+
+.selected-habit__frequency {
+  @apply mt-1 mb-0 text-xs leading-4 text-on-surface-variant;
+}
+
+.selected-habit__stats {
+  @apply m-0 grid grid-cols-2 gap-3;
+}
+
+.selected-habit__stat {
+  @apply flex flex-col gap-1 rounded-md bg-surface-variant p-4;
+}
+
+.selected-habit__stat-label {
+  @apply text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+.selected-habit__stat-value {
+  @apply m-0 font-display text-4xl leading-none text-tertiary;
+}
+
+.selected-habit__stat-caption {
+  @apply m-0 text-xs text-on-surface-variant;
+}
+
+.selected-habit__cta {
+  @apply flex flex-col gap-2;
+}
+
+.selected-habit__action {
+  @apply w-full justify-center;
+}
+
+.selected-habit__hint {
+  @apply m-0 text-center text-xs text-on-surface-variant;
+}
+
+.selected-habit__delete {
+  @apply gap-2 self-start;
+}

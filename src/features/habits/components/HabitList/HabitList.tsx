@@ -1,60 +1,65 @@
-import { faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faCheck, faFire } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useHabitList } from "../../hooks";
-import { IconButton } from "../../../../shared/components/Button";
-import { Notice } from "../../../../shared/components/Notice";
 import clsx from "clsx";
+import { useHabitList } from "../../hooks";
+import { Notice } from "../../../../shared/components/Notice";
+import { HabitTile } from "../HabitTile";
+import { HABIT_LIST_TEXT } from "./constants";
 import "./styles.css";
 
+/** Habits of the selected day: pick one to see it in the side card, check it to log the day */
 const HabitList = () => {
-  const { items, isEmpty, error, isSyncing, isDeletingHabit, onDelete, onToggle } = useHabitList();
+  const { items, isEmpty, error, isSyncing, onToggle, onSelect } = useHabitList();
 
   if (isEmpty) {
-    return <p className="habit-list__empty">No habits yet. Add one below!</p>;
+    return <p className="habit-list__empty">{HABIT_LIST_TEXT.empty}</p>;
   }
 
   return (
-    <ul className="habit-list">
+    <section className="habit-list" aria-label={HABIT_LIST_TEXT.ariaLabel}>
       {error ? (
-        <Notice role="alert" tone="error" className="habit-list__notice">
+        <Notice role="alert" tone="error">
           {error.message}
         </Notice>
       ) : null}
-      {items.map((habit) => {
-        return (
-          <li key={habit.id} className="habit-list__item" style={habit.style}>
-            <input
-              disabled={isSyncing}
-              type="checkbox"
-              id={habit.inputId}
-              checked={habit.logged}
-              onChange={() => onToggle(habit.id)}
-              className="habit-list__checkbox"
-            />
-            <label
-              htmlFor={habit.inputId}
-              className={clsx("habit-list__label", { "habit-list__label--logged": habit.logged })}
+      <ul className="habit-list__items">
+        {items.map((habit) => (
+          <li
+            key={habit.id}
+            className={clsx("habit-row", { "habit-row--selected": habit.selected })}
+            style={habit.style}
+          >
+            <HabitTile />
+            <button
+              type="button"
+              className="habit-row__body"
+              aria-pressed={habit.selected}
+              onClick={() => onSelect(habit.id)}
             >
-              {habit.name}
-            </label>
-            {habit.streak > 0 && (
-              <span title="Current streak" className="habit-list__streak">
-                {habit.streak}d
+              <span className="habit-row__name">{habit.name}</span>
+              <span className="habit-row__sub">
+                {habit.time ? <span>{habit.time}</span> : null}
+                <span className="habit-row__streak">
+                  {habit.streak > 0 ? <FontAwesomeIcon icon={faFire} /> : null}
+                  {habit.streakLabel}
+                </span>
               </span>
-            )}
-            <IconButton
-              onClick={() => onDelete(habit.id)}
+            </button>
+            <button
+              type="button"
+              role="checkbox"
+              className="habit-row__check"
+              aria-checked={habit.logged}
+              aria-label={habit.checkLabel}
               disabled={isSyncing}
-              aria-label="Delete habit"
-              color="error"
-              variant="text"
+              onClick={() => onToggle(habit.id)}
             >
-              <FontAwesomeIcon icon={isDeletingHabit ? faSpinner : faXmark} />
-            </IconButton>
+              <FontAwesomeIcon icon={faCheck} className="habit-row__check-icon" />
+            </button>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </section>
   );
 };
 

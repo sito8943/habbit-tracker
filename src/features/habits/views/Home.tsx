@@ -1,18 +1,48 @@
-import { HabitForm, HabitList } from "../components";
-import { useHomeView } from "../hooks";
+import { faRotateLeft } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Button } from "../../../shared/components/Button";
+import { DayStrip, HabitForm, HabitList, ProgressSummary, SelectedHabitCard } from "../components";
+import { useTodayView } from "../hooks";
+import { TODAY_TEXT } from "./constants";
 import "./styles.css";
 
+/** Today: the week strip and progress on top, habits on the left, the picked habit on the right */
 const Home = () => {
-  const { selectedDate, doneCount, totalHabits } = useHomeView();
+  const { greeting, dateLabel, isToday, backToToday, isEmpty } = useTodayView();
 
   return (
-    <>
-      <h2 className="home__subtitle">
-        {selectedDate} — {doneCount}/{totalHabits} done
-      </h2>
-      <HabitList />
-      <HabitForm />
-    </>
+    <div className="today">
+      <header className="today__header">
+        <div className="today__titles">
+          <h1 className="today__title">{greeting}</h1>
+          <p className="today__date">{dateLabel}</p>
+        </div>
+        {isToday ? null : (
+          <Button
+            variant="outlined"
+            color="secondary"
+            className="today__back"
+            onClick={backToToday}
+          >
+            <FontAwesomeIcon icon={faRotateLeft} />
+            {TODAY_TEXT.backToToday}
+          </Button>
+        )}
+      </header>
+      <DayStrip />
+      <div className="today__columns">
+        <div className="today__main">
+          {isEmpty ? null : <ProgressSummary />}
+          <HabitList />
+          <HabitForm />
+        </div>
+        {isEmpty ? null : (
+          <div className="today__side">
+            <SelectedHabitCard />
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 

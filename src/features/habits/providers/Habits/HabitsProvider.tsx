@@ -8,11 +8,12 @@ import {
 } from "../../entities";
 import { today } from "../../utils/habits";
 import type { HabitsContextType, HabitsProviderProps } from "./types";
-import { mergeErrors } from "./utils";
+import { mergeErrors, resolveSelectedHabitId } from "./utils";
 import { HabitsContext } from "./useHabitsContext";
 
 export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   const [selectedDate, setSelectedDate] = useState(() => today());
+  const [pickedHabitId, setPickedHabitId] = useState<number | null>(null);
   const habitsQuery = useHabitsQuery();
   const logsQuery = useLogsQuery();
   const {
@@ -56,6 +57,13 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
     setSelectedDate(date);
   }, []);
 
+  const selectHabit = useCallback((id: number) => {
+    setPickedHabitId(id);
+  }, []);
+
+  const habits = useMemo(() => habitsQuery.data ?? [], [habitsQuery.data]);
+  const selectedHabitId = resolveSelectedHabitId(habits, pickedHabitId);
+
   const error = mergeErrors(
     habitsQuery.error,
     logsQuery.error,
@@ -74,13 +82,15 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
 
   const contextValue = useMemo<HabitsContextType>(
     () => ({
-      habits: habitsQuery.data ?? [],
+      habits,
       logs: logsQuery.data ?? [],
       selectedDate,
+      selectedHabitId,
       addHabit,
       deleteHabit,
       toggleLog,
       selectDate,
+      selectHabit,
       isLoading,
       isSyncing,
       isCreatingHabit,
@@ -89,13 +99,15 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       error,
     }),
     [
-      habitsQuery.data,
+      habits,
       logsQuery.data,
       selectedDate,
+      selectedHabitId,
       addHabit,
       deleteHabit,
       toggleLog,
       selectDate,
+      selectHabit,
       isLoading,
       isSyncing,
       isCreatingHabit,

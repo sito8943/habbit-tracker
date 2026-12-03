@@ -3,9 +3,14 @@ import type { CSSProperties } from "react";
 export type HabitListItemViewModel = {
   id: number;
   name: string;
-  inputId: string;
-  logged: boolean;
+  /** Time of day (`HH:mm`), when the habit has one */
+  time?: string;
   streak: number;
+  streakLabel: string;
+  logged: boolean;
+  selected: boolean;
+  checkLabel: string;
+  /** Sets `--habit-color` for the tile and the check */
   style: CSSProperties;
 };
 
@@ -14,7 +19,6 @@ export type UseHabitListResult = {
   isEmpty: boolean;
   error: Error | null;
   isSyncing: boolean;
-  isDeletingHabit: boolean;
-  onDelete: (id: number) => void;
   onToggle: (habitId: number) => void;
+  onSelect: (habitId: number) => void;
 };
