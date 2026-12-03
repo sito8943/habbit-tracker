@@ -18,7 +18,7 @@ It lets you create custom habits, mark daily completions, browse progress on a c
 - TypeScript (strict mode)
 - Vite
 - React Query
-- Supabase
+- sito-auth (sign-in) + servers/habits (REST API for habits and logs)
 - Tailwind CSS 4
 - Vitest + Testing Library
 
@@ -33,13 +33,9 @@ npm ci
 2. Create `.env` (or copy from `.env.example`) with:
 
 ```bash
-VITE_SUPABASE_CO=...
-VITE_SUPABASE_ANON=...
 # sito-auth (sign-in) and habits API; defaults shown
 VITE_AUTH_URL=http://localhost:8081
 VITE_API_URL=http://localhost:8085
-# optional
-VITE_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY=...
 ```
 
 3. Start dev server:
@@ -57,7 +53,7 @@ Codebase is organized by clear boundaries:
 - `src/hooks`: view-model and UI logic
 - `src/providers`: app-level orchestration/context
 - `src/entities`: domain data hooks + contracts
-- `src/lib`: integration layer (Supabase, QueryClient)
+- `src/lib`: integration layer (HTTP client, session, API manager, QueryClient)
 - `src/utils`: pure helpers
 
 Data flow:
@@ -65,9 +61,9 @@ Data flow:
 1. UI event in component
 2. Hook transforms UI intent
 3. Provider action runs mutation/query
-4. Entity hook calls Supabase client
+4. Entity hook calls the REST client (`ApiManager.http`, Bearer token)
 5. React Query cache invalidates and refetches
-6. Provider syncs latest data into localStorage cache per recovery code
+6. Query cache is scoped by signed-in user id and cleared on sign-out
 
 More detail:
 

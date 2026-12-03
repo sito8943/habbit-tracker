@@ -1,7 +1,7 @@
 # habbit-tracker
 
 Before changing code: load skill `sito-web` (releases: `sito-release`). This file only holds what is specific to this repo; it wins over the skill.
-Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit_session`); data still on Supabase (migrating to servers/habits).
+Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit_session`); data: REST API of `servers/habits` (`VITE_API_URL`, contract in `mobile/FocusHabit/docs/sync-api.md`), online-only.
 
 ## Hard rules (always)
 
@@ -10,16 +10,16 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 - Don't add `*.module.css` files.
 - Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off (styles are written without it).
 - `@apply` uses tokens (`bg-primary`, `bg-surface`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
-- Env: `VITE_SUPABASE_CO`, `VITE_SUPABASE_ANON`, `VITE_AUTH_URL` (sito-auth, default http://localhost:8081), `VITE_API_URL` (habits API, default http://localhost:8085) in `.env` (see `.env.example`); never commit `.env`.
+- Env: `VITE_AUTH_URL` (sito-auth, default http://localhost:8081), `VITE_API_URL` (habits API, default http://localhost:8085) in `.env` (see `.env.example`); never commit `.env`.
 
 ## On-demand docs
 
 - `../ARCHITECTURE_RULES.md`: MUST read before any code change that adds/moves files, features, providers or routes.
-- `docs/TROUBLESHOOTING.md`: read when startup, env or Supabase errors appear.
+- `docs/TROUBLESHOOTING.md`: read when startup, env or API errors appear.
 
 ## Stack
 
-- React 19, TypeScript 5.9, Vite 7 (SWC), React Router 7, TanStack Query 5, Supabase JS 2
+- React 19, TypeScript 5.9, Vite 7 (SWC), React Router 7, TanStack Query 5
 - Tailwind CSS 4 (`@tailwindcss/vite`; semantic classes with `@apply`), Font Awesome 7, fontsource (Roboto, Bebas Neue)
 - ESLint 9 + Prettier 3, depcheck, Vitest 4 + Testing Library (jsdom), husky
 - npm, Node 22.18 (`.nvmrc`); deploy: Firebase Hosting site `sito-focus-habit` (project `sitonotas`, https://habit.sito8943.com) via `.github/workflows/ci.yml` or `npm run deploy`
@@ -34,8 +34,8 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 
 - `src/App.tsx`, `src/main.tsx` composition root; `src/config/env.ts` env access
 - `src/features/{auth,calendar,habits,sync}` feature slices (`components`, `hooks`, `views`, `providers`, `entities`, `utils`)
-- `src/shared` components, hooks, `layouts/View`, `lib/{query,supabase}`, providers (`AppProviders`, `Supabase`), `utils/constants.ts`
-- `src/test` setup, `renderWithProviders`, `mockSupabaseManager`
+- `src/shared` components, hooks, `layouts/View`, `lib/{api,http,query}`, providers (`AppProviders`, `Api`), `utils/constants.ts`
+- `src/test` setup, `renderWithProviders`, `mockApi` (fake servers/habits over fetch)
 
 ## Don't read
 
