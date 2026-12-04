@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
 import HabitDetail from "./HabitDetail";
@@ -66,6 +66,33 @@ describe("HabitDetail view", () => {
 
     expect(await screen.findByText("Today view")).toBeInTheDocument();
     await waitFor(() => expect(state.habits[0].deletedAt).toBeTruthy());
+  });
+
+  it("edits the habit from the dialog and updates the header", async () => {
+    const { state, requests } = renderDetail("/habits/1", {
+      habits: [{ id: 1, name: "Read", color: "#3498db", startDate: "2026-01-01" }],
+    });
+
+    fireEvent.click(await screen.findByRole("button", { name: "Edit" }, { timeout: 10_000 }));
+    const dialog = await screen.findByRole("dialog", { name: "Edit habit" });
+    expect(within(dialog).getByLabelText("Name")).toHaveValue("Read");
+    fireEvent.change(within(dialog).getByLabelText("Name"), { target: { value: "Read daily" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Times per week" }));
+    fireEvent.change(within(dialog).getByLabelText("Times per week"), { target: { value: "5" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save habit" }));
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Read daily" })
+    ).toBeInTheDocument();
+    expect(await screen.findByText("5 times a week")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(requests.some((request) => request.method === "PATCH")).toBe(true);
+    expect(state.habits[0]).toMatchObject({
+      name: "Read daily",
+      frequency: "week",
+      frequencyValue: 5,
+      startDate: "2026-01-01",
+    });
   });
 
   it("goes back to Today for an unknown habit", async () => {

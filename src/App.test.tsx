@@ -16,10 +16,9 @@ describe("App integration", () => {
 
     expect(await screen.findByText("No habits yet.", {}, { timeout: 10_000 })).toBeInTheDocument();
 
-    fireEvent.change(screen.getByPlaceholderText("New habit..."), {
-      target: { value: "Meditate" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    fireEvent.click(screen.getByRole("button", { name: "New habit" }));
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Meditate" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
 
     expect(await screen.findByText("0/1 done", {}, { timeout: 10_000 })).toBeInTheDocument();
 

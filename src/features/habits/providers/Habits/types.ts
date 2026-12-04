@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { CreateHabitInput, UpdateHabitInput } from "../../entities";
 import type { Habit, LogEntry } from "../../models";
 
 export type HabitsContextType = {
@@ -7,7 +8,10 @@ export type HabitsContextType = {
   selectedDate: string;
   /** Habit shown in the side card; the first habit when none was picked */
   selectedHabitId: number | null;
-  addHabit: (name: string, color: string) => void;
+  /** @param onDone - runs once the server confirmed the new habit */
+  addHabit: (input: CreateHabitInput, onDone?: () => void) => void;
+  /** @param onDone - runs once the server confirmed the change */
+  updateHabit: (input: UpdateHabitInput, onDone?: () => void) => void;
   /** @param onDeleted - runs once the server confirmed the delete */
   deleteHabit: (id: number, onDeleted?: () => void) => void;
   /** @param date - `YYYY-MM-DD`, the selected day by default */
@@ -17,8 +21,12 @@ export type HabitsContextType = {
   isLoading: boolean;
   isSyncing: boolean;
   isCreatingHabit: boolean;
+  isUpdatingHabit: boolean;
   isDeletingHabit: boolean;
   isTogglingLog: boolean;
+  /** Error of the last create or update; the dialog shows it instead of the list */
+  saveError: Error | null;
+  clearSaveError: () => void;
   error: Error | null;
 };
 

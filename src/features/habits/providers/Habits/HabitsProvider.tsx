@@ -5,7 +5,9 @@ import {
   useHabitsQuery,
   useLogsQuery,
   useToggleLogMutation,
+  useUpdateHabitMutation,
 } from "../../entities";
+import type { CreateHabitInput, UpdateHabitInput } from "../../entities";
 import { today } from "../../utils/habits";
 import type { HabitsContextType, HabitsProviderProps } from "./types";
 import { mergeErrors, resolveSelectedHabitId } from "./utils";
@@ -20,7 +22,14 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
     mutate: createHabit,
     error: createHabitError,
     isPending: isCreatingHabit,
+    reset: resetCreateHabit,
   } = useCreateHabitMutation();
+  const {
+    mutate: editHabit,
+    error: updateHabitError,
+    isPending: isUpdatingHabit,
+    reset: resetUpdateHabit,
+  } = useUpdateHabitMutation();
   const {
     mutate: removeHabit,
     error: deleteHabitError,
@@ -33,11 +42,23 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   } = useToggleLogMutation();
 
   const addHabit = useCallback(
-    (name: string, color: string) => {
-      createHabit({ name, color });
+    (input: CreateHabitInput, onDone?: () => void) => {
+      createHabit(input, { onSuccess: onDone });
     },
     [createHabit]
   );
+
+  const updateHabit = useCallback(
+    (input: UpdateHabitInput, onDone?: () => void) => {
+      editHabit(input, { onSuccess: onDone });
+    },
+    [editHabit]
+  );
+
+  const clearSaveError = useCallback(() => {
+    resetCreateHabit();
+    resetUpdateHabit();
+  }, [resetCreateHabit, resetUpdateHabit]);
 
   const deleteHabit = useCallback(
     (id: number, onDeleted?: () => void) => {
@@ -64,19 +85,16 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   const habits = useMemo(() => habitsQuery.data ?? [], [habitsQuery.data]);
   const selectedHabitId = resolveSelectedHabitId(habits, pickedHabitId);
 
-  const error = mergeErrors(
-    habitsQuery.error,
-    logsQuery.error,
-    createHabitError,
-    deleteHabitError,
-    toggleLogError
-  );
+  const error = mergeErrors(habitsQuery.error, logsQuery.error, deleteHabitError, toggleLogError);
+
+  const saveError = mergeErrors(createHabitError, updateHabitError);
 
   const isLoading = habitsQuery.isLoading || logsQuery.isLoading;
   const isSyncing =
     habitsQuery.isFetching ||
     logsQuery.isFetching ||
     isCreatingHabit ||
+    isUpdatingHabit ||
     isDeletingHabit ||
     isTogglingLog;
 
@@ -87,6 +105,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       selectedDate,
       selectedHabitId,
       addHabit,
+      updateHabit,
       deleteHabit,
       toggleLog,
       selectDate,
@@ -94,8 +113,11 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       isLoading,
       isSyncing,
       isCreatingHabit,
+      isUpdatingHabit,
       isDeletingHabit,
       isTogglingLog,
+      saveError,
+      clearSaveError,
       error,
     }),
     [
@@ -104,6 +126,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       selectedDate,
       selectedHabitId,
       addHabit,
+      updateHabit,
       deleteHabit,
       toggleLog,
       selectDate,
@@ -111,8 +134,11 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       isLoading,
       isSyncing,
       isCreatingHabit,
+      isUpdatingHabit,
       isDeletingHabit,
       isTogglingLog,
+      saveError,
+      clearSaveError,
       error,
     ]
   );

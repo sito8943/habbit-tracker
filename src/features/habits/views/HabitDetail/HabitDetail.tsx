@@ -1,4 +1,4 @@
-import { faArrowLeft, faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faPen, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
 import { Link, Navigate } from "react-router";
@@ -7,6 +7,7 @@ import { AppRoute } from "../../../../shared/utils/routes";
 import {
   DeleteHabitDialog,
   GoalProgress,
+  HabitDialog,
   HabitTile,
   Heatmap,
   WeeklyActivity,
@@ -19,10 +20,14 @@ import "./styles.css";
 const HabitDetail = () => {
   const {
     habit,
+    source,
     notFound,
     isSyncing,
     isDeletingHabit,
     confirmOpen,
+    editOpen,
+    openEdit,
+    closeEdit,
     onToggleToday,
     askDelete,
     cancelDelete,
@@ -48,15 +53,26 @@ const HabitDetail = () => {
             <p className="habit-detail__subtitle">{habit.subtitle}</p>
           </div>
         </div>
-        <Button
-          variant="outlined"
-          color="error"
-          className="habit-detail__delete"
-          onClick={askDelete}
-        >
-          <FontAwesomeIcon icon={faTrash} />
-          {HABIT_DETAIL_VIEW_TEXT.delete}
-        </Button>
+        <div className="habit-detail__actions">
+          <Button
+            variant="outlined"
+            color="secondary"
+            className="habit-detail__edit"
+            onClick={openEdit}
+          >
+            <FontAwesomeIcon icon={faPen} />
+            {HABIT_DETAIL_VIEW_TEXT.edit}
+          </Button>
+          <Button
+            variant="outlined"
+            color="error"
+            className="habit-detail__delete"
+            onClick={askDelete}
+          >
+            <FontAwesomeIcon icon={faTrash} />
+            {HABIT_DETAIL_VIEW_TEXT.delete}
+          </Button>
+        </div>
       </header>
       <div className="habit-detail__columns">
         <div className="habit-detail__main">
@@ -101,6 +117,7 @@ const HabitDetail = () => {
           </div>
         </aside>
       </div>
+      <HabitDialog open={editOpen} habit={source} onClose={closeEdit} />
       <DeleteHabitDialog
         open={confirmOpen}
         habitName={habit.name}

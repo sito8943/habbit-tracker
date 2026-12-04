@@ -1,5 +1,5 @@
 export * from "./useDayStrip";
-export * from "./useHabitForm";
+export * from "./useHabitDialog";
 export * from "./useHabitList";
 export * from "./useProgressSummary";
 export * from "./useSelectedHabit";

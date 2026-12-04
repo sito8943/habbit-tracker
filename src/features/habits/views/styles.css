@@ -1,7 +1,7 @@
 @reference "../../../index.css";
 
 .today {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-6 pb-16;
 }
 
 .today__header {

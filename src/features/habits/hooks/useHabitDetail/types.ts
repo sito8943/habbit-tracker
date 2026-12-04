@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Habit } from "../../models";
 import type { HeatCell } from "../useProgressSummary";
 
 export type WeekdayBar = {
@@ -41,12 +42,17 @@ export type HabitDetailViewModel = {
 
 export type UseHabitDetailResult = {
   habit: HabitDetailViewModel | null;
+  /** The stored habit, for the edit dialog */
+  source: Habit | undefined;
   isLoading: boolean;
   /** Habits loaded and none has the id from the route */
   notFound: boolean;
   isSyncing: boolean;
   isDeletingHabit: boolean;
   confirmOpen: boolean;
+  editOpen: boolean;
+  openEdit: () => void;
+  closeEdit: () => void;
   onToggleToday: () => void;
   askDelete: () => void;
   cancelDelete: () => void;

@@ -35,7 +35,7 @@ describe("Home view", () => {
     expect(screen.getByText("50%")).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "Mark Read as done" })).toBeChecked();
     expect(screen.getByRole("checkbox", { name: "Mark Workout as done" })).not.toBeChecked();
-    expect(screen.getByRole("button", { name: "Add" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "New habit" })).toBeInTheDocument();
   });
 
   it("hides soft-deleted habits", async () => {
@@ -52,18 +52,40 @@ describe("Home view", () => {
     expect(screen.queryByText("Gone")).not.toBeInTheDocument();
   });
 
-  it("creates a new habit from the form and lists it", async () => {
-    const { state } = renderHome();
+  it("shows the New habit button when there are no habits", async () => {
+    renderHome();
 
-    fireEvent.change(screen.getByPlaceholderText("New habit..."), {
-      target: { value: "Write tests" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(await screen.findByText("No habits yet.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "New habit" })).toBeInTheDocument();
+  });
+
+  it("creates a new habit from the button and the dialog, then lists it", async () => {
+    const { state, requests } = renderHome();
+
+    fireEvent.click(await screen.findByRole("button", { name: "New habit" }));
+    const dialog = await screen.findByRole("dialog", { name: "New habit" });
+    fireEvent.change(within(dialog).getByLabelText("Name"), { target: { value: "Write tests" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save habit" }));
 
     expect(
       await screen.findByRole("checkbox", { name: "Mark Write tests as done" }, { timeout: 10_000 })
     ).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(state.habits).toHaveLength(1);
+    expect(requests.find((request) => request.path === "/habits/batch")?.body).toEqual([
+      expect.objectContaining({ name: "Write tests", color: "#3498db", frequency: "daily" }),
+    ]);
+  });
+
+  it("closes the dialog with Cancel without saving", async () => {
+    const { state } = renderHome();
+
+    fireEvent.click(await screen.findByRole("button", { name: "New habit" }));
+    const dialog = await screen.findByRole("dialog", { name: "New habit" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(state.habits).toHaveLength(0);
   });
 
   it("marks and unmarks the selected day with POST and DELETE", async () => {

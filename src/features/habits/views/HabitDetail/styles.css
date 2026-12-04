@@ -29,6 +29,11 @@
   @apply m-0 text-sm leading-5 text-on-surface-variant;
 }
 
+.habit-detail__actions {
+  @apply flex gap-2;
+}
+
+.habit-detail__edit,
 .habit-detail__delete {
   @apply gap-2;
 }

@@ -1,0 +1,35 @@
+@reference "../../../../index.css";
+
+/* Wider than the @sito/ui default; --container-dialog is a theme token */
+.habit-dialog {
+  --sito-ui-dialog-max-width: var(--container-dialog);
+}
+
+.habit-dialog__sections {
+  @apply flex flex-col gap-6;
+}
+
+/* Time and goal side by side; they stack on narrow screens */
+.habit-dialog__row {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+}
+
+.habit-dialog__error {
+  @apply mx-0 mt-4 mb-0 text-sm text-error;
+}
+
+/* Stays at the bottom while the long form scrolls (same as @sito/ui's DialogActions) */
+.habit-dialog__footer {
+  @apply sticky z-10 mt-6 flex flex-col gap-2 bg-surface pt-3;
+  bottom: calc(var(--sito-ui-space-5) * -1);
+  margin-bottom: calc(var(--sito-ui-space-5) * -1);
+  padding-bottom: var(--sito-ui-space-5);
+}
+
+.habit-dialog__actions {
+  @apply flex flex-wrap justify-end gap-2;
+}
+
+.habit-dialog__later {
+  @apply m-0 text-right text-xs text-on-surface-variant;
+}
