@@ -1,6 +1,7 @@
 export const AppRoute = {
   Home: "/",
   Calendar: "/calendar",
+  HabitDetail: "/habits/:habitId",
   Auth: "/auth",
   Recovery: "/auth/recovery",
   UpdatePassword: "/auth/update-password",
@@ -9,6 +10,18 @@ export const AppRoute = {
 } as const;
 
 export type AppRoute = (typeof AppRoute)[keyof typeof AppRoute];
+
+/** Path params of dynamic routes */
+export const RouteParam = {
+  HabitId: "habitId",
+} as const;
+
+/**
+ * @param habitId - server id of the habit
+ * @returns path of the habit detail view
+ */
+export const getHabitRoute = (habitId: number): string =>
+  AppRoute.HabitDetail.replace(`:${RouteParam.HabitId}`, String(habitId));
 
 /** Query/hash params that sito-auth recovery links carry */
 export const AuthRouteQueryParam = {

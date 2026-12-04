@@ -5,11 +5,12 @@
 }
 
 .heatmap__grid {
-  @apply grid grid-flow-col grid-rows-7 justify-start gap-1 overflow-x-auto;
+  @apply grid grid-flow-col grid-rows-7 gap-1;
+  grid-template-columns: repeat(var(--heatmap-weeks), minmax(0, 1fr));
 }
 
 .heatmap__cell {
-  @apply block size-3 rounded-xs bg-heat-0;
+  @apply block aspect-square w-full rounded-xs bg-heat-0;
 
   &[data-level="1"] {
     @apply bg-heat-1;
@@ -38,4 +39,8 @@
 
 .heatmap__legend {
   @apply flex items-center gap-1 text-xs text-on-surface-variant;
+
+  .heatmap__cell {
+    @apply size-3;
+  }
 }

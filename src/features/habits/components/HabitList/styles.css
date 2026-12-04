@@ -18,7 +18,7 @@
 }
 
 .habit-row--selected {
-  @apply border-tertiary ring-1 ring-tertiary;
+  @apply bg-surface-container-high;
 }
 
 .habit-row__body {
