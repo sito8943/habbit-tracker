@@ -1,20 +1,27 @@
-import type { ButtonColor, ButtonVariant } from "../../../../shared/components/Button";
-import type { LogEntry } from "../../../habits/models";
+import type { DayFill } from "../../../habits/hooks";
+import type { VisibleMonth } from "../useCalendarView";
 
-export type UseCalendarMonthOptions = {
-  logs: LogEntry[];
-  selectedDate: string;
-};
+export type UseCalendarMonthOptions = VisibleMonth;
 
-export type CalendarDayViewModel = {
-  dateStr: string;
+export type CalendarDay = {
+  /** `YYYY-MM-DD` */
+  date: string;
   dayOfMonth: number;
-  color: ButtonColor;
-  variant: ButtonVariant;
+  /** Habits logged that day */
+  done: number;
+  /** Habits that had started that day */
+  total: number;
+  fill: DayFill;
+  isToday: boolean;
+  isSelected: boolean;
+  isFuture: boolean;
+  /** Date and progress in words, for screen readers */
+  label: string;
 };
 
 export type UseCalendarMonthResult = {
-  monthLabel: string;
-  firstDayOffset: number;
-  days: CalendarDayViewModel[];
+  /** Empty cells before day 1 (weeks start on Monday) */
+  leadingBlanks: number;
+  days: CalendarDay[];
+  onPick: (date: string) => void;
 };

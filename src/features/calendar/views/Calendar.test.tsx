@@ -1,60 +1,85 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { MemoryRouter, Route, Routes } from "react-router";
-import Home from "../../habits/views/Home";
+import { fireEvent, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router";
 import Calendar from "./Calendar";
-import { createMockApi } from "../../../test/mockApi";
-import { formatDate, parseDate } from "../../habits/utils/habits";
+import { createMockApi, type MockApiSeed } from "../../../test/mockApi";
 import { renderWithProviders } from "../../../test/renderWithProviders";
 
+const renderCalendar = (seed: MockApiSeed = {}) => {
+  const { apiManager } = createMockApi(seed);
+  return renderWithProviders(
+    <MemoryRouter>
+      <Calendar />
+    </MemoryRouter>,
+    { apiManager }
+  );
+};
+
+const dayButton = (name: RegExp) => screen.getByRole("button", { name });
+
 describe("Calendar view", () => {
+  beforeEach(() => {
+    // Only Date: React Query keeps its real timers
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 4, 12, 0, 0));
+  });
+
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it("renders without crashing", async () => {
-    const { apiManager } = createMockApi();
+  it("shows the current month, Monday first, with today selected", async () => {
+    renderCalendar({ habits: [{ id: 1, name: "Read", color: "#3498db" }] });
 
-    renderWithProviders(
-      <MemoryRouter initialEntries={["/calendar"]}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/calendar" element={<Calendar />} />
-        </Routes>
-      </MemoryRouter>,
-      { apiManager }
-    );
-
-    await waitFor(() => expect(screen.getByRole("heading", { level: 3 })).toBeInTheDocument());
-    expect(screen.getByText("Su")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "December 2026" })).toBeInTheDocument();
+    expect(screen.getAllByText(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/)[0]).toHaveTextContent("Mon");
+    const todayCell = await screen.findByRole("button", {
+      name: /Friday, December 4.*0 of 1 done/,
+    });
+    expect(todayCell).toHaveAttribute("aria-pressed", "true");
+    expect(todayCell).toHaveAttribute("aria-current", "date");
+    expect(dayButton(/Saturday, December 5/)).toBeDisabled();
   });
 
-  it("selects a date and navigates back to home", async () => {
-    const now = new Date();
-    const expectedDate = formatDate(new Date(now.getFullYear(), now.getMonth(), 5));
-
-    const { apiManager } = createMockApi({
-      habits: [{ id: 1, name: "Read", color: "#3498db" }],
+  it("logs a habit on a past day picked in the grid", async () => {
+    renderCalendar({
+      habits: [
+        { id: 1, name: "Read", color: "#3498db" },
+        { id: 2, name: "Run", color: "#2ecc71" },
+      ],
+      logs: [{ id: 1, habitId: 1, logDate: "2026-12-02" }],
     });
 
-    renderWithProviders(
-      <MemoryRouter initialEntries={["/calendar"]}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/calendar" element={<Calendar />} />
-        </Routes>
-      </MemoryRouter>,
-      { apiManager }
-    );
+    fireEvent.click(await screen.findByRole("button", { name: /December 2.*1 of 2 done/ }));
 
-    fireEvent.click(screen.getByRole("button", { name: "5" }));
+    const panel = screen.getByRole("complementary", { name: "Selected day" });
+    expect(within(panel).getByRole("heading", { name: "December 2" })).toBeInTheDocument();
+    expect(within(panel).getByText("1/2")).toBeInTheDocument();
+    expect(
+      within(panel).getByText("Changes to past days update your streaks.")
+    ).toBeInTheDocument();
 
-    const dateLabel = parseDate(expectedDate).toLocaleDateString(undefined, {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    });
-    expect(await screen.findByText(dateLabel, {}, { timeout: 10_000 })).toBeInTheDocument();
-    expect(await screen.findByText("0/1 done", {}, { timeout: 10_000 })).toBeInTheDocument();
+    fireEvent.click(within(panel).getByRole("checkbox", { name: "Mark Run as done" }));
+
+    expect(await within(panel).findByText("2/2")).toBeInTheDocument();
+    expect(within(panel).getByText("Every habit done")).toBeInTheDocument();
+    expect(dayButton(/December 2.*2 of 2 done/)).toBeInTheDocument();
+  });
+
+  it("moves between months and comes back to today", () => {
+    renderCalendar();
+
+    fireEvent.click(screen.getByRole("button", { name: "Previous month" }));
+    expect(screen.getByRole("heading", { level: 1, name: "November 2026" })).toBeInTheDocument();
+    fireEvent.click(dayButton(/November 10/));
+
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    expect(screen.getByRole("heading", { level: 1, name: "January 2027" })).toBeInTheDocument();
+    expect(dayButton(/January 1, upcoming/)).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Today" }));
+    expect(screen.getByRole("heading", { level: 1, name: "December 2026" })).toBeInTheDocument();
+    expect(dayButton(/December 4/)).toHaveAttribute("aria-pressed", "true");
   });
 });

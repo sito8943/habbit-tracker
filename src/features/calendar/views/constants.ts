@@ -1,3 +1,6 @@
 export const CALENDAR_VIEW_TEXT = {
-  title: "Calendar",
+  today: "Today",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  monthLabel: "Month",
 } as const;

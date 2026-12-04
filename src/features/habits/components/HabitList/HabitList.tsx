@@ -1,8 +1,9 @@
-import { faCheck, faFire } from "@fortawesome/free-solid-svg-icons";
+import { faFire } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useHabitList } from "../../hooks";
 import { Notice } from "../../../../shared/components/Notice";
+import { HabitCheck } from "../HabitCheck";
 import { HabitTile } from "../HabitTile";
 import { HABIT_LIST_TEXT } from "./constants";
 import "./styles.css";
@@ -45,17 +46,12 @@ const HabitList = () => {
                 </span>
               </span>
             </button>
-            <button
-              type="button"
-              role="checkbox"
-              className="habit-row__check"
-              aria-checked={habit.logged}
-              aria-label={habit.checkLabel}
+            <HabitCheck
+              checked={habit.logged}
+              label={habit.checkLabel}
               disabled={isSyncing}
-              onClick={() => onToggle(habit.id)}
-            >
-              <FontAwesomeIcon icon={faCheck} className="habit-row__check-icon" />
-            </button>
+              onToggle={() => onToggle(habit.id)}
+            />
           </li>
         ))}
       </ul>

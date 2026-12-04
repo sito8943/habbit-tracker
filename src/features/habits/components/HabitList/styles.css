@@ -40,33 +40,3 @@
 .habit-row__streak {
   @apply flex items-center gap-1;
 }
-
-/* Check: outlined in the habit color (mixed toward the text color for >= 3:1),
-   filled when the day is logged. The tick uses a fixed dark ink: >= 3:1 on every
-   habit color in both themes. */
-.habit-row__check {
-  @apply flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-solid bg-transparent p-0 text-transparent transition-colors duration-200 ease-out;
-  border-color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
-
-  &:hover:enabled {
-    background-color: color-mix(in srgb, var(--habit-color) 16%, transparent);
-  }
-
-  &:focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
-  }
-
-  &:disabled {
-    @apply cursor-wait;
-  }
-
-  &[aria-checked="true"] {
-    @apply text-on-habit;
-    border-color: var(--habit-color);
-    background-color: var(--habit-color);
-  }
-}
-
-.habit-row__check-icon {
-  @apply text-base;
-}

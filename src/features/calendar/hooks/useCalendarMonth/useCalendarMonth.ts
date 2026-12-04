@@ -1,46 +1,22 @@
 import { useMemo } from "react";
-import { formatDate, getMonthDays, hasAnyLog } from "../../../habits/utils/habits";
-import { MONTH_LABEL_FORMAT_OPTIONS } from "./constants";
+import { useHabitsContext } from "../../../habits/providers/Habits";
+import { getMonthDays, today } from "../../../habits/utils/habits";
 import type { UseCalendarMonthOptions, UseCalendarMonthResult } from "./types";
-import { resolveCalendarDayAppearance } from "./utils";
+import { getLeadingBlanks, toCalendarDay } from "./utils";
 
+/** Days of one month with how much got done on each */
 export const useCalendarMonth = ({
-  logs,
-  selectedDate,
+  year,
+  month,
 }: UseCalendarMonthOptions): UseCalendarMonthResult => {
-  const now = useMemo(() => new Date(), []);
-  const year = now.getFullYear();
-  const month = now.getMonth();
+  const { habits, logs, selectedDate, selectDate } = useHabitsContext();
 
-  const monthDays = useMemo(() => getMonthDays(year, month), [year, month]);
-  const todayStr = useMemo(() => formatDate(now), [now]);
-  const monthLabel = useMemo(
-    () => now.toLocaleString("default", MONTH_LABEL_FORMAT_OPTIONS),
-    [now]
-  );
+  const days = useMemo(() => {
+    const todayDate = today();
+    return getMonthDays(year, month).map((day) =>
+      toCalendarDay(day, { habits, logs, todayDate, selectedDate })
+    );
+  }, [year, month, habits, logs, selectedDate]);
 
-  const days = useMemo(
-    () =>
-      monthDays.map((day) => {
-        const dateStr = formatDate(day);
-        const isSelected = dateStr === selectedDate;
-        const isToday = dateStr === todayStr;
-        const hasLog = hasAnyLog(logs, dateStr);
-        const { color, variant } = resolveCalendarDayAppearance(isSelected, hasLog, isToday);
-
-        return {
-          dateStr,
-          dayOfMonth: day.getDate(),
-          color,
-          variant,
-        };
-      }),
-    [monthDays, logs, selectedDate, todayStr]
-  );
-
-  return {
-    monthLabel,
-    firstDayOffset: monthDays[0]?.getDay() ?? 0,
-    days,
-  };
+  return { leadingBlanks: getLeadingBlanks(year, month), days, onPick: selectDate };
 };
