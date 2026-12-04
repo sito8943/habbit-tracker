@@ -17,6 +17,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
   const { habits, logs, isLoading, isSyncing, isDeletingHabit, toggleLog, deleteHabit } =
     useHabitsContext();
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
 
   const found = habits.find((candidate) => candidate.id === habitId);
 
@@ -57,6 +58,9 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     if (found) toggleLog(found.id, today());
   }, [found, toggleLog]);
 
+  const openEdit = useCallback(() => setEditOpen(true), []);
+  const closeEdit = useCallback(() => setEditOpen(false), []);
+
   const askDelete = useCallback(() => setConfirmOpen(true), []);
   const cancelDelete = useCallback(() => setConfirmOpen(false), []);
 
@@ -67,11 +71,15 @@ export const useHabitDetail = (): UseHabitDetailResult => {
 
   return {
     habit,
+    source: found,
     isLoading,
     notFound: !isLoading && !found,
     isSyncing,
     isDeletingHabit,
     confirmOpen,
+    editOpen,
+    openEdit,
+    closeEdit,
     onToggleToday,
     askDelete,
     cancelDelete,

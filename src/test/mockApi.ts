@@ -52,7 +52,7 @@ const toLog = (seed: LogSeed): LogEntry => ({
 });
 
 /**
- * ApiManager backed by an in-memory fake of servers/habits (GET pages, POST batch,
+ * ApiManager backed by an in-memory fake of servers/habits (GET pages, POST/PATCH batch,
  * DELETE soft delete), signed in with a long-lived token.
  * @param seed - rows the "server" starts with
  * @returns the manager plus handles to inspect requests and state
@@ -98,6 +98,27 @@ export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
         return id;
       });
       return jsonResponse(200, ids);
+    }
+
+    if (method === "PATCH" && path === "/habits/batch") {
+      const rows = asArray(body).map((row) => {
+        const index = state.habits.findIndex((habit) => habit.id === row.id);
+        if (index < 0) return null;
+        const known = state.habits[index];
+        // The row is replaced: fields the body leaves out are cleared; clientId and
+        // server timestamps are kept
+        const replaced = {
+          ...(row as unknown as Habit),
+          clientId: known.clientId,
+          createdAt: known.createdAt,
+          deletedAt: known.deletedAt,
+          updatedAt: now(),
+        };
+        state.habits[index] = replaced;
+        return replaced;
+      });
+      if (rows.includes(null)) return jsonResponse(404, { message: "Unknown habit id" });
+      return jsonResponse(200, rows);
     }
 
     if (method === "POST" && path === "/logs/batch") {

@@ -1,13 +1,16 @@
-import HabitForm from "./HabitForm/HabitForm";
-
 export { DayStrip } from "./DayStrip";
 export { DeleteHabitDialog } from "./DeleteHabitDialog";
 export { GoalProgress } from "./GoalProgress";
 export { HabitCheck } from "./HabitCheck";
+export { HabitColorField } from "./HabitColorField";
+export { HabitDialog } from "./HabitDialog";
+export { HabitField } from "./HabitField";
+export { HabitFrequencyField } from "./HabitFrequencyField";
 export { HabitList } from "./HabitList";
 export { HabitTile } from "./HabitTile";
 export { Heatmap } from "./Heatmap";
+export { NewHabitFab } from "./NewHabitFab";
 export { ProgressSummary } from "./ProgressSummary";
 export { SelectedHabitCard } from "./SelectedHabitCard";
+export { WeekdayToggles } from "./WeekdayToggles";
 export { WeeklyActivity } from "./WeeklyActivity";
-export { HabitForm };

@@ -1,0 +1,31 @@
+@reference "../../../../index.css";
+
+.habit-color-field {
+  @apply m-0 flex min-w-0 flex-col gap-1.5 border-0 p-0;
+}
+
+.habit-color-field__legend {
+  @apply mb-1.5 p-0 text-xs font-medium text-on-surface-variant;
+}
+
+.habit-color-field__swatches {
+  @apply flex flex-wrap gap-3;
+}
+
+/* Selected: a ring in the text colour (>= 3:1 on the surface in both themes) and a tick */
+.habit-color-field__swatch {
+  @apply flex size-9 cursor-pointer items-center justify-center rounded-full border-0 p-0 text-sm text-on-habit transition-transform duration-200 ease-out;
+  background-color: var(--habit-color);
+
+  &:hover {
+    @apply scale-110;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  &[aria-checked="true"] {
+    @apply outline-2 outline-offset-2 outline-on-surface;
+  }
+}

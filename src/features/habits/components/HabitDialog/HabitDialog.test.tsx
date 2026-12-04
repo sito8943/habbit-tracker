@@ -1,0 +1,194 @@
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import HabitDialog from "./HabitDialog";
+import { createMockApi } from "../../../../test/mockApi";
+import { renderWithProviders } from "../../../../test/renderWithProviders";
+import { today } from "../../utils/habits";
+
+const renderDialog = (props: Partial<Parameters<typeof HabitDialog>[0]> = {}) => {
+  const api = createMockApi();
+  const onClose = vi.fn();
+  renderWithProviders(<HabitDialog open onClose={onClose} {...props} />, {
+    apiManager: api.apiManager,
+  });
+  return { ...api, onClose };
+};
+
+describe("HabitDialog", () => {
+  it("disables Save while the name is blank", async () => {
+    renderDialog();
+
+    const save = await screen.findByRole("button", { name: "Save habit" });
+    expect(save).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "  " } });
+    expect(save).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Read" } });
+    expect(save).toBeEnabled();
+  });
+
+  it("creates a habit with the defaults: blue, every day, starting today", async () => {
+    const { requests, onClose } = renderDialog();
+
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: " Read book " } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    const create = requests.find((request) => request.path === "/habits/batch");
+    expect(create?.method).toBe("POST");
+    expect(create?.body).toEqual([
+      {
+        clientId: expect.any(String),
+        name: "Read book",
+        color: "#3498db",
+        kind: "build",
+        frequency: "daily",
+        frequencyValue: 0,
+        startDate: today(),
+      },
+    ]);
+  });
+
+  it("sends the picked colour, weekdays, time and goal", async () => {
+    const { requests, onClose } = renderDialog();
+
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Gym" } });
+    fireEvent.click(screen.getByRole("radio", { name: "Purple" }));
+    expect(screen.getByRole("radio", { name: "Purple" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "Blue" })).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(screen.getByRole("button", { name: "Some weekdays" }));
+    // Monday to Friday by default; drop Friday, add Sunday
+    fireEvent.click(screen.getByRole("button", { name: "Friday" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sunday" }));
+    fireEvent.change(screen.getByLabelText("Time (optional)"), { target: { value: "07:30" } });
+    fireEvent.change(screen.getByLabelText("Goal (optional)"), { target: { value: "100" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(requests.find((request) => request.path === "/habits/batch")?.body).toEqual([
+      expect.objectContaining({
+        color: "#9b59b6",
+        frequency: "weekdays",
+        frequencyValue: 0b1001111,
+        time: "07:30",
+        goal: 100,
+      }),
+    ]);
+  });
+
+  it("needs at least one weekday", async () => {
+    renderDialog();
+
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Gym" } });
+    fireEvent.click(screen.getByRole("button", { name: "Some weekdays" }));
+    for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]) {
+      fireEvent.click(screen.getByRole("button", { name: day }));
+    }
+
+    expect(screen.getByText("Pick at least one day.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save habit" })).toBeDisabled();
+  });
+
+  it.each([
+    ["Every few days", "Repeat every N days", "interval", 2, "5", 5],
+    ["Times per week", "Times per week", "week", 3, "4", 4],
+    ["Times per month", "Times per month", "month", 10, "12", 12],
+  ])("%s takes a number", async (chip, label, frequency, initial, typed, expected) => {
+    const { requests, onClose } = renderDialog();
+
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Walk" } });
+    fireEvent.click(screen.getByRole("button", { name: chip }));
+    const input = screen.getByLabelText(label);
+    expect(input).toHaveValue(initial);
+    fireEvent.change(input, { target: { value: typed } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(requests.find((request) => request.path === "/habits/batch")?.body).toEqual([
+      expect.objectContaining({ frequency, frequencyValue: expected }),
+    ]);
+  });
+
+  it("blocks a number out of range", async () => {
+    renderDialog();
+
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Walk" } });
+    fireEvent.click(screen.getByRole("button", { name: "Times per week" }));
+    fireEvent.change(screen.getByLabelText("Times per week"), { target: { value: "9" } });
+
+    expect(screen.getByRole("button", { name: "Save habit" })).toBeDisabled();
+  });
+
+  it("edits a habit: prefilled, saved with PATCH, start date untouched", async () => {
+    const api = createMockApi({
+      habits: [
+        {
+          id: 1,
+          name: "Read",
+          color: "#2ecc71",
+          frequency: "week",
+          frequencyValue: 4,
+          startDate: "2026-01-01",
+          goal: 30,
+        },
+      ],
+    });
+    const onClose = vi.fn();
+    const habit = { ...api.state.habits[0] };
+    renderWithProviders(<HabitDialog open habit={habit} onClose={onClose} />, {
+      apiManager: api.apiManager,
+    });
+
+    const dialog = await screen.findByRole("dialog", { name: "Edit habit" });
+    expect(within(dialog).getByLabelText("Name")).toHaveValue("Read");
+    expect(within(dialog).getByRole("radio", { name: "Green" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
+    expect(within(dialog).getByRole("button", { name: "Times per week" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    expect(within(dialog).getByLabelText("Times per week")).toHaveValue(4);
+    expect(within(dialog).getByLabelText("Goal (optional)")).toHaveValue(30);
+
+    fireEvent.change(within(dialog).getByLabelText("Name"), { target: { value: "Read more" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Every day" }));
+    fireEvent.change(within(dialog).getByLabelText("Goal (optional)"), { target: { value: "" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save habit" }));
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    const patch = api.requests.find((request) => request.method === "PATCH");
+    expect(patch?.path).toBe("/habits/batch");
+    expect(api.state.habits[0]).toMatchObject({
+      name: "Read more",
+      frequency: "daily",
+      frequencyValue: 0,
+      startDate: "2026-01-01",
+    });
+    expect(api.state.habits[0].goal).toBeUndefined();
+  });
+
+  it("stays open and shows the error when saving fails", async () => {
+    const { fetchFn, onClose } = renderDialog();
+    fetchFn.mockImplementation(async (_input, init) =>
+      init?.method === "POST"
+        ? new Response(JSON.stringify({ message: "Name is taken" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json" },
+          })
+        : new Response(
+            JSON.stringify({ items: [], page: 0, size: 500, totalItems: 0, totalPages: 1 }),
+            {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            }
+          )
+    );
+
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Read" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/name is taken/i);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+});

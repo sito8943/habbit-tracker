@@ -13,7 +13,12 @@ const HabitList = () => {
   const { items, isEmpty, error, isSyncing, onToggle, onSelect } = useHabitList();
 
   if (isEmpty) {
-    return <p className="habit-list__empty">{HABIT_LIST_TEXT.empty}</p>;
+    return (
+      <div className="habit-list__empty">
+        <p className="habit-list__empty-title">{HABIT_LIST_TEXT.empty}</p>
+        <p className="habit-list__empty-hint">{HABIT_LIST_TEXT.emptyHint}</p>
+      </div>
+    );
   }
 
   return (

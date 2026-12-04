@@ -1,5 +1,6 @@
 export const HABIT_DETAIL_VIEW_TEXT = {
   back: "Back to Today",
+  edit: "Edit",
   delete: "Delete",
   history: "Last 6 months",
   heatAriaLabel: "Days this habit was done over the last 6 months",

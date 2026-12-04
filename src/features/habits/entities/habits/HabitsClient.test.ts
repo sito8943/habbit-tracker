@@ -4,6 +4,9 @@ import { HttpClient } from "../../../../shared/lib/http";
 import { jsonResponse } from "../../../../test/http";
 import { today } from "../../utils/habits";
 import { HabitsClient } from "./HabitsClient";
+import type { Habit } from "../../models";
+
+const DAILY = { frequency: "daily", frequencyValue: 0 } as const;
 
 const habitRow = (id: number, extra: Record<string, unknown> = {}) => ({
   id,
@@ -89,7 +92,11 @@ describe("HabitsClient", () => {
   it("creates a daily build habit starting today and returns its id", async () => {
     const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, [42]));
 
-    const id = await createClient(fetchFn).createHabit({ name: "Read", color: "#e74c3c" });
+    const id = await createClient(fetchFn).createHabit({
+      name: "Read",
+      color: "#e74c3c",
+      ...DAILY,
+    });
 
     expect(id).toBe(42);
     const [url, init] = fetchFn.mock.calls[0];
@@ -108,11 +115,74 @@ describe("HabitsClient", () => {
     ]);
   });
 
+  it("sends frequency, time and goal when creating", async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, [7]));
+
+    await createClient(fetchFn).createHabit({
+      name: "Run",
+      color: "#2ecc71",
+      frequency: "week",
+      frequencyValue: 3,
+      time: "07:30",
+      goal: 100,
+    });
+
+    expect(JSON.parse(String(fetchFn.mock.calls[0][1]?.body))[0]).toMatchObject({
+      frequency: "week",
+      frequencyValue: 3,
+      time: "07:30",
+      goal: 100,
+    });
+  });
+
+  it("replaces the row with PATCH /habits/batch, keeping what the dialog does not edit", async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, [habitRow(5)]));
+    const habit: Habit = {
+      id: 5,
+      clientId: "c-5",
+      name: "Old",
+      color: "#3498db",
+      icon: "book",
+      kind: "quit",
+      frequency: "daily",
+      frequencyValue: 0,
+      goal: 10,
+      startDate: "2026-01-01",
+      time: "08:00",
+      categoryId: 3,
+      createdAt: "2026-01-01T00:00:00.000000Z",
+      updatedAt: "2026-01-01T00:00:00.000000Z",
+    };
+
+    await createClient(fetchFn).updateHabit({
+      habit,
+      fields: { name: "New", color: "#e74c3c", frequency: "weekdays", frequencyValue: 31 },
+    });
+
+    const [url, init] = fetchFn.mock.calls[0];
+    expect(String(url)).toBe("http://api.test/habits/batch");
+    expect(init?.method).toBe("PATCH");
+    expect(JSON.parse(String(init?.body))).toEqual([
+      {
+        id: 5,
+        clientId: "c-5",
+        name: "New",
+        color: "#e74c3c",
+        icon: "book",
+        kind: "quit",
+        frequency: "weekdays",
+        frequencyValue: 31,
+        startDate: "2026-01-01",
+        categoryId: 3,
+      },
+    ]);
+  });
+
   it("rejects when the server returns no id", async () => {
     const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, []));
 
     await expect(
-      createClient(fetchFn).createHabit({ name: "Read", color: "#e74c3c" })
+      createClient(fetchFn).createHabit({ name: "Read", color: "#e74c3c", ...DAILY })
     ).rejects.toThrow();
   });
 

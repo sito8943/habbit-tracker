@@ -1,14 +1,30 @@
 import { faRotateLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button } from "../../../shared/components/Button";
-import { DayStrip, HabitForm, HabitList, ProgressSummary, SelectedHabitCard } from "../components";
+import {
+  DayStrip,
+  HabitDialog,
+  HabitList,
+  NewHabitFab,
+  ProgressSummary,
+  SelectedHabitCard,
+} from "../components";
 import { useTodayView } from "../hooks";
 import { TODAY_TEXT } from "./constants";
 import "./styles.css";
 
 /** Today: the week strip and progress on top, habits on the left, the picked habit on the right */
 const Home = () => {
-  const { greeting, dateLabel, isToday, backToToday, isEmpty } = useTodayView();
+  const {
+    greeting,
+    dateLabel,
+    isToday,
+    backToToday,
+    isEmpty,
+    newHabitOpen,
+    openNewHabit,
+    closeNewHabit,
+  } = useTodayView();
 
   return (
     <div className="today">
@@ -34,7 +50,6 @@ const Home = () => {
         <div className="today__main">
           {isEmpty ? null : <ProgressSummary />}
           <HabitList />
-          <HabitForm />
         </div>
         {isEmpty ? null : (
           <div className="today__side">
@@ -42,6 +57,8 @@ const Home = () => {
           </div>
         )}
       </div>
+      <NewHabitFab onClick={openNewHabit} />
+      <HabitDialog open={newHabitOpen} onClose={closeNewHabit} />
     </div>
   );
 };

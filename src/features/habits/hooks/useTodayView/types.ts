@@ -4,6 +4,9 @@ export type UseTodayViewResult = {
   dateLabel: string;
   isToday: boolean;
   backToToday: () => void;
+  newHabitOpen: boolean;
+  openNewHabit: () => void;
+  closeNewHabit: () => void;
   isLoading: boolean;
   isEmpty: boolean;
 };

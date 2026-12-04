@@ -9,6 +9,14 @@
 }
 
 .habit-list__empty {
+  @apply flex flex-col gap-1;
+}
+
+.habit-list__empty-title {
+  @apply m-0 text-base text-on-surface;
+}
+
+.habit-list__empty-hint {
   @apply m-0 text-sm text-on-surface-variant;
 }
 

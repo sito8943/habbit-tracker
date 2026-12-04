@@ -1,0 +1,33 @@
+@reference "../../../../index.css";
+
+.habit-frequency-field {
+  @apply m-0 flex min-w-0 flex-col gap-3 border-0 p-0;
+}
+
+.habit-frequency-field__legend {
+  @apply mb-1.5 p-0 text-xs font-medium text-on-surface-variant;
+}
+
+.habit-frequency-field__chips {
+  @apply flex flex-wrap gap-2;
+}
+
+.habit-frequency-field__chip {
+  @apply h-9 cursor-pointer rounded-full border border-solid border-outline bg-transparent px-4 text-sm font-medium text-on-surface transition-colors duration-200 ease-out;
+
+  &:hover {
+    @apply border-on-surface-variant bg-surface-variant;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  &[aria-pressed="true"] {
+    @apply border-primary bg-primary-container text-on-primary-container;
+  }
+}
+
+.habit-frequency-field__count {
+  @apply max-w-60;
+}

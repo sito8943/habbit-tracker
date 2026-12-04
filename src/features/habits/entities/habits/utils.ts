@@ -6,16 +6,14 @@ import {
   readOptionalString,
   readString,
 } from "../../../../shared/lib/api";
-import {
-  DEFAULT_HABIT_FREQUENCY,
-  DEFAULT_HABIT_FREQUENCY_VALUE,
-  DEFAULT_HABIT_KIND,
-  HABIT_FREQUENCIES,
-  HABIT_KINDS,
-  type Habit,
-} from "../../models";
+import { DEFAULT_HABIT_KIND, HABIT_FREQUENCIES, HABIT_KINDS, type Habit } from "../../models";
 import { today } from "../../utils/habits";
-import type { CreateHabitInput, HabitCreatePayload } from "./types";
+import type {
+  CreateHabitInput,
+  HabitCreatePayload,
+  HabitUpdatePayload,
+  UpdateHabitInput,
+} from "./types";
 
 const LABEL = "habit";
 
@@ -49,9 +47,9 @@ export const parseHabit = (value: unknown): Habit => {
 export const isLiveHabit = (habit: Habit): boolean => habit.deletedAt === undefined;
 
 /**
- * @param input - fields from the quick-add form
+ * @param input - fields from the new habit dialog
  * @param clientId - new UUID for idempotent replays
- * @returns create body with the defaults for a daily "build" habit starting today
+ * @returns create body for a "build" habit starting today
  */
 export const buildCreateHabitPayload = (
   input: CreateHabitInput,
@@ -61,7 +59,31 @@ export const buildCreateHabitPayload = (
   name: input.name,
   color: input.color,
   kind: DEFAULT_HABIT_KIND,
-  frequency: DEFAULT_HABIT_FREQUENCY,
-  frequencyValue: DEFAULT_HABIT_FREQUENCY_VALUE,
+  frequency: input.frequency,
+  frequencyValue: input.frequencyValue,
+  goal: input.goal,
+  time: input.time,
   startDate: today(),
+});
+
+/**
+ * @returns the habit with the new field values; kind, icon, category and start date stay as they
+ * were (PATCH replaces the whole row, so a cleared time or goal is simply left out)
+ */
+export const buildUpdateHabitPayload = ({
+  habit,
+  fields,
+}: UpdateHabitInput): HabitUpdatePayload => ({
+  id: habit.id,
+  clientId: habit.clientId,
+  name: fields.name,
+  color: fields.color,
+  icon: habit.icon,
+  kind: habit.kind,
+  frequency: fields.frequency,
+  frequencyValue: fields.frequencyValue,
+  goal: fields.goal,
+  startDate: habit.startDate,
+  time: fields.time,
+  categoryId: habit.categoryId,
 });

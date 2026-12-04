@@ -18,7 +18,7 @@ export type HabitFrequency = (typeof HabitFrequency)[keyof typeof HabitFrequency
 export const HABIT_KINDS = Object.values(HabitKind);
 export const HABIT_FREQUENCIES = Object.values(HabitFrequency);
 
-/** Defaults for habits created from the quick-add form */
+/** Defaults for habits created from the new habit dialog */
 export const DEFAULT_HABIT_KIND = HabitKind.Build;
 export const DEFAULT_HABIT_FREQUENCY = HabitFrequency.Daily;
 export const DEFAULT_HABIT_FREQUENCY_VALUE = 0;

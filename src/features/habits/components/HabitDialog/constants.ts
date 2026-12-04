@@ -1,0 +1,16 @@
+export const HABIT_DIALOG_TEXT = {
+  titleNew: "New habit",
+  titleEdit: "Edit habit",
+  close: "Close",
+  name: "Name",
+  namePlaceholder: "e.g. Read 20 minutes",
+  time: "Time (optional)",
+  timeHint: "Orders your list. No reminders.",
+  goal: "Goal (optional)",
+  goalPlaceholder: "e.g. 100 times",
+  goalHint: "A total to reach.",
+  save: "Save habit",
+  saving: "Saving...",
+  cancel: "Cancel",
+  later: "You can change it later.",
+} as const;
