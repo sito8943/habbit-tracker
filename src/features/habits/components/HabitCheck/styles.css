@@ -7,8 +7,10 @@
   @apply flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-solid bg-transparent p-0 text-transparent transition-colors duration-200 ease-out;
   border-color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
 
-  &:hover:enabled {
+  /* Tick preview on hover, mixed toward the text color for >= 3:1 on the tint */
+  &:hover:enabled:not([aria-checked="true"]) {
     background-color: color-mix(in srgb, var(--habit-color) 16%, transparent);
+    color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
   }
 
   &:focus-visible {

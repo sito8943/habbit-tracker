@@ -8,12 +8,17 @@
   @apply flex flex-wrap items-center gap-4;
 }
 
+.habit-detail__identity {
+  @apply grid min-w-0 flex-1 basis-60 grid-cols-[auto_minmax(0,1fr)] gap-4;
+}
+
+/* As tall as the titles block, square */
 .habit-detail__tile {
-  @apply size-14 text-2xl;
+  @apply aspect-square h-0 min-h-full w-auto text-3xl;
 }
 
 .habit-detail__titles {
-  @apply flex min-w-0 flex-1 basis-60 flex-col gap-1.5;
+  @apply flex min-w-0 flex-1 flex-col justify-center gap-1.5;
 }
 
 .habit-detail__name {

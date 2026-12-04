@@ -41,10 +41,12 @@ const HabitDetail = () => {
           icon={<FontAwesomeIcon icon={faArrowLeft} />}
           aria-label={HABIT_DETAIL_VIEW_TEXT.back}
         />
-        <HabitTile className="habit-detail__tile" />
-        <div className="habit-detail__titles">
-          <h1 className="habit-detail__name">{habit.name}</h1>
-          <p className="habit-detail__subtitle">{habit.subtitle}</p>
+        <div className="habit-detail__identity">
+          <HabitTile className="habit-detail__tile" />
+          <div className="habit-detail__titles">
+            <h1 className="habit-detail__name">{habit.name}</h1>
+            <p className="habit-detail__subtitle">{habit.subtitle}</p>
+          </div>
         </div>
         <Button
           variant="outlined"
