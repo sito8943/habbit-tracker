@@ -1,7 +1,7 @@
 import type { Habit } from "../../models";
 import type { GuestStore } from "../guest";
-import type { CreateHabitInput, HabitsClientContract } from "./types";
-import { buildCreateHabitPayload } from "./utils";
+import type { CreateHabitInput, HabitsClientContract, UpdateHabitInput } from "./types";
+import { buildCreateHabitPayload, buildUpdateHabitPayload } from "./utils";
 
 /**
  * Habits for guest mode, kept in browser storage instead of servers/habits
@@ -32,6 +32,22 @@ export class GuestHabitsClient implements HabitsClientContract {
       };
     });
     return Promise.resolve(id);
+  }
+
+  updateHabit(input: UpdateHabitInput): Promise<void> {
+    const payload = buildUpdateHabitPayload(input);
+    this.store.update((data) => ({
+      data: {
+        ...data,
+        habits: data.habits.map((habit) =>
+          habit.id === payload.id
+            ? { ...habit, ...payload, updatedAt: new Date().toISOString() }
+            : habit
+        ),
+      },
+      result: undefined,
+    }));
+    return Promise.resolve();
   }
 
   deleteHabits(ids: number[]): Promise<void> {

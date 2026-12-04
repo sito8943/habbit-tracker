@@ -2,8 +2,8 @@ import type { HttpClient } from "../../../../shared/lib/http";
 import { fetchAllPages, parseIdList } from "../../../../shared/lib/api";
 import type { Habit } from "../../models";
 import { HABITS_BATCH_PATH, HABITS_PATH } from "./constants";
-import type { CreateHabitInput, HabitsClientContract } from "./types";
-import { buildCreateHabitPayload, isLiveHabit, parseHabit } from "./utils";
+import type { CreateHabitInput, HabitsClientContract, UpdateHabitInput } from "./types";
+import { buildCreateHabitPayload, buildUpdateHabitPayload, isLiveHabit, parseHabit } from "./utils";
 
 export class HabitsClient implements HabitsClientContract {
   private readonly http: HttpClient;
@@ -23,6 +23,10 @@ export class HabitsClient implements HabitsClientContract {
     const [id] = ids;
     if (id === undefined) throw new Error("The server did not return the new habit id");
     return id;
+  }
+
+  async updateHabit(input: UpdateHabitInput): Promise<void> {
+    await this.http.patch<unknown>(HABITS_BATCH_PATH, [buildUpdateHabitPayload(input)]);
   }
 
   async deleteHabits(ids: number[]): Promise<void> {
