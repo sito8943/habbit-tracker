@@ -1,0 +1,91 @@
+@reference "../../../../index.css";
+
+.month-grid {
+  @apply flex flex-col gap-5;
+}
+
+.month-grid__days {
+  @apply grid grid-cols-7 gap-1 sm:gap-2;
+}
+
+.month-grid__weekday {
+  @apply pb-1 text-center text-xs font-semibold tracking-wide text-on-surface-variant uppercase sm:text-left;
+}
+
+/* Same states as the week strip on Today: fill = how much got done, selected wins */
+.month-grid__day {
+  @apply flex h-14 min-w-0 cursor-pointer flex-col items-center justify-between rounded-md border border-solid border-outline-variant bg-surface px-1 py-2 text-on-surface shadow-1 transition-colors duration-200 ease-out motion-reduce:transition-none sm:h-21 sm:items-start sm:rounded-lg sm:px-3 sm:py-2.5;
+
+  &:hover:enabled {
+    @apply border-outline;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  &:disabled {
+    @apply cursor-default bg-transparent text-on-surface-variant shadow-none;
+  }
+}
+
+.month-grid__day[data-fill="partial"] {
+  @apply bg-primary-container text-on-primary-container;
+}
+
+.month-grid__day[data-fill="full"] {
+  @apply border-primary bg-primary text-on-primary;
+}
+
+.month-grid__day--today {
+  @apply border-2 border-status-today;
+}
+
+.month-grid__day--selected {
+  @apply border-tertiary bg-tertiary text-on-tertiary;
+
+  &[data-fill="partial"],
+  &[data-fill="full"] {
+    @apply border-tertiary bg-tertiary text-on-tertiary;
+  }
+}
+
+.month-grid__day--today.month-grid__day--selected {
+  @apply border-status-today;
+}
+
+.month-grid__num {
+  @apply text-base leading-6 font-semibold;
+}
+
+.month-grid__ratio {
+  @apply hidden text-xs leading-4 font-medium sm:block;
+}
+
+.month-grid__legend {
+  @apply m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0;
+}
+
+.month-grid__legend-item {
+  @apply flex items-center gap-2 text-xs leading-4 text-on-surface-variant;
+}
+
+.month-grid__swatch {
+  @apply size-3 rounded-full;
+}
+
+.month-grid__swatch--full {
+  @apply bg-primary;
+}
+
+.month-grid__swatch--partial {
+  @apply bg-primary-container ring-1 ring-primary ring-inset;
+}
+
+.month-grid__swatch--selected {
+  @apply bg-tertiary;
+}
+
+.month-grid__swatch--today {
+  @apply ring-3 ring-status-today ring-inset;
+}

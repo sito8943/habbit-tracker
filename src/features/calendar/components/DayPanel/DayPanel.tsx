@@ -1,0 +1,52 @@
+import { Notice } from "../../../../shared/components/Notice";
+import { HabitCheck, HabitTile } from "../../../habits/components";
+import { useDayPanel } from "../../hooks";
+import { DAY_PANEL_TEXT } from "./constants";
+import "./styles.css";
+
+/** The selected day: how much got done, and its habits to check or uncheck */
+const DayPanel = () => {
+  const { weekday, dateLabel, done, total, summary, habits, isPast, error, isSyncing, onToggle } =
+    useDayPanel();
+
+  return (
+    <aside className="day-panel" aria-label={DAY_PANEL_TEXT.ariaLabel}>
+      <div className="day-panel__titles">
+        <span className="day-panel__weekday">{weekday}</span>
+        <h2 className="day-panel__date">{dateLabel}</h2>
+      </div>
+      <div className="day-panel__stat">
+        <span className="day-panel__count">
+          {done}/{total}
+        </span>
+        <span className="day-panel__summary">{summary}</span>
+      </div>
+      {error ? (
+        <Notice role="alert" tone="error">
+          {error.message}
+        </Notice>
+      ) : null}
+      {habits.length > 0 ? (
+        <ul className="day-panel__habits" aria-label={DAY_PANEL_TEXT.habitsLabel}>
+          {habits.map((habit) => (
+            <li key={habit.id} className="day-panel__habit" style={habit.style}>
+              <HabitTile />
+              <span className="day-panel__name">{habit.name}</span>
+              <HabitCheck
+                checked={habit.logged}
+                label={habit.checkLabel}
+                disabled={isSyncing}
+                onToggle={() => onToggle(habit.id)}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {isPast && habits.length > 0 ? (
+        <p className="day-panel__note">{DAY_PANEL_TEXT.pastNote}</p>
+      ) : null}
+    </aside>
+  );
+};
+
+export default DayPanel;

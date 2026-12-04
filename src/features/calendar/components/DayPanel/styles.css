@@ -1,0 +1,46 @@
+@reference "../../../../index.css";
+
+.day-panel {
+  @apply flex flex-col gap-4;
+}
+
+.day-panel__titles {
+  @apply flex flex-col gap-1;
+}
+
+.day-panel__weekday {
+  @apply text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+.day-panel__date {
+  @apply m-0 text-4xl leading-none;
+}
+
+.day-panel__stat {
+  @apply flex items-center gap-4 rounded-md bg-surface-variant p-4;
+}
+
+.day-panel__count {
+  @apply font-display text-4xl leading-none text-tertiary;
+}
+
+.day-panel__summary {
+  @apply text-sm leading-5 text-on-surface-variant;
+}
+
+.day-panel__habits {
+  @apply m-0 flex list-none flex-col gap-2 p-0;
+}
+
+/* --habit-color is set per row */
+.day-panel__habit {
+  @apply flex items-center gap-3.5 rounded-lg border border-solid border-outline-variant bg-surface py-2.5 pr-3 pl-3 shadow-1;
+}
+
+.day-panel__name {
+  @apply min-w-0 flex-1 truncate text-base leading-6 font-medium text-on-surface;
+}
+
+.day-panel__note {
+  @apply m-0 text-xs leading-4 text-on-surface-variant;
+}

@@ -1,9 +1,26 @@
 @reference "../../../index.css";
 
+/* Two columns from lg, like Today; the day panel stacks under the month below that */
 .calendar-view {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-8 lg:flex-row lg:items-start;
+}
+
+.calendar-view__month {
+  @apply flex min-w-0 flex-1 flex-col gap-5;
+}
+
+.calendar-view__header {
+  @apply flex flex-wrap items-center gap-2;
 }
 
 .calendar-view__title {
-  @apply m-0 text-6xl leading-none;
+  @apply m-0 min-w-0 flex-1 basis-60 text-6xl leading-none capitalize;
+}
+
+.calendar-view__today {
+  @apply gap-2;
+}
+
+.calendar-view__side {
+  @apply lg:sticky lg:top-8 lg:w-90 lg:shrink-0;
 }

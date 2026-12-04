@@ -1,4 +1,10 @@
-export const MONTH_LABEL_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
+export const DAY_LABEL_FORMAT: Intl.DateTimeFormatOptions = {
+  weekday: "long",
+  day: "numeric",
   month: "long",
-  year: "numeric",
 };
+
+export const CALENDAR_DAY_TEXT = {
+  progress: (done: number, total: number) => `${done} of ${total} done`,
+  upcoming: "upcoming",
+} as const;
