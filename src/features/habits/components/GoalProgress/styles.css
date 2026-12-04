@@ -1,0 +1,31 @@
+@reference "../../../../index.css";
+
+.goal-progress {
+  @apply flex flex-col gap-2.5 rounded-md bg-surface-variant p-4;
+}
+
+.goal-progress__head {
+  @apply flex items-baseline justify-between gap-3;
+}
+
+.goal-progress__title {
+  @apply text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+.goal-progress__count {
+  @apply text-sm;
+}
+
+.goal-progress__track {
+  @apply block h-2 overflow-hidden rounded-full bg-heat-0;
+}
+
+.goal-progress__fill {
+  @apply block h-full rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none;
+  width: var(--goal-fill);
+  background-color: color-mix(in srgb, var(--habit-color) 75%, var(--color-on-surface));
+}
+
+.goal-progress__hint {
+  @apply text-xs text-on-surface-variant;
+}

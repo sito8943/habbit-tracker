@@ -1,0 +1,45 @@
+@reference "../../../../index.css";
+
+/* Panel: radius 16, padding 24 (padding >= radius) */
+.weekly-activity {
+  @apply flex flex-col gap-4 rounded-lg bg-surface-variant p-6;
+}
+
+.weekly-activity__title {
+  @apply m-0 font-sans text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+.weekly-activity__bars {
+  @apply m-0 flex h-40 list-none items-stretch gap-4 p-0;
+}
+
+.weekly-activity__day {
+  @apply flex flex-1 flex-col items-center gap-2;
+}
+
+.weekly-activity__count {
+  @apply text-xs text-on-surface-variant;
+}
+
+/* The bar grows from the bottom of its track; an empty weekday keeps a sliver */
+.weekly-activity__track {
+  @apply flex w-full max-w-10 flex-1 items-end;
+}
+
+.weekly-activity__bar {
+  @apply block min-h-2 w-full rounded-full transition-[height] duration-300 ease-out motion-reduce:transition-none;
+  height: var(--bar-fill);
+  background-color: color-mix(in srgb, var(--habit-color) 75%, var(--color-on-surface));
+}
+
+.weekly-activity__day--today .weekly-activity__bar {
+  @apply bg-status-today;
+}
+
+.weekly-activity__label {
+  @apply text-xs font-medium text-on-surface-variant;
+}
+
+.weekly-activity__day--today .weekly-activity__label {
+  @apply text-status-today-text;
+}

@@ -6,6 +6,7 @@ import { AppRoute } from "./shared/utils/routes";
 
 const View = lazy(() => import("./shared/layouts/View"));
 const Home = lazy(() => import("./features/habits/views/Home"));
+const HabitDetail = lazy(() => import("./features/habits/views/HabitDetail/HabitDetail"));
 const Calendar = lazy(() => import("./features/calendar/views/Calendar"));
 const AuthLayout = lazy(() => import("./features/auth/layouts/AuthLayout/AuthLayout"));
 const SignIn = lazy(() => import("./features/auth/views/SignIn/SignIn"));
@@ -31,6 +32,7 @@ const App = () => {
             <Route path={AppRoute.Home} element={<View />}>
               <Route index element={<Home />} />
               <Route path={AppRoute.Calendar} element={<Calendar />} />
+              <Route path={AppRoute.HabitDetail} element={<HabitDetail />} />
             </Route>
           </Route>
 

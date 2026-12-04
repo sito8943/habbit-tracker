@@ -1,6 +1,9 @@
-import { faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faChartColumn, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Button as SitoButton } from "@sito/ui";
+import { Link } from "react-router";
 import { Button } from "../../../../shared/components/Button";
+import { getHabitRoute } from "../../../../shared/utils/routes";
 import { useSelectedHabit } from "../../hooks";
 import { HabitTile } from "../HabitTile";
 import { SELECTED_HABIT_CARD_TEXT } from "./constants";
@@ -46,6 +49,16 @@ const SelectedHabitCard = () => {
         </Button>
         <p className="selected-habit__hint">{habit.actionHint}</p>
       </div>
+      <SitoButton
+        as={Link}
+        to={getHabitRoute(habit.id)}
+        variant="outlined"
+        color="primary"
+        className="selected-habit__details"
+      >
+        <FontAwesomeIcon icon={faChartColumn} />
+        {SELECTED_HABIT_CARD_TEXT.openDetails}
+      </SitoButton>
       <Button
         variant="text"
         color="error"

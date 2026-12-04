@@ -1,0 +1,86 @@
+@reference "../../../../index.css";
+
+.habit-detail {
+  @apply flex flex-col gap-7;
+}
+
+.habit-detail__header {
+  @apply flex flex-wrap items-center gap-4;
+}
+
+.habit-detail__tile {
+  @apply size-14 text-2xl;
+}
+
+.habit-detail__titles {
+  @apply flex min-w-0 flex-1 basis-60 flex-col gap-1.5;
+}
+
+.habit-detail__name {
+  @apply m-0 truncate text-5xl leading-none;
+}
+
+.habit-detail__subtitle {
+  @apply m-0 text-sm leading-5 text-on-surface-variant;
+}
+
+.habit-detail__delete {
+  @apply gap-2;
+}
+
+/* Two columns from lg; the side column stacks under the history below that */
+.habit-detail__columns {
+  @apply flex flex-col gap-8 lg:flex-row lg:items-start;
+}
+
+.habit-detail__main {
+  @apply flex min-w-0 flex-1 flex-col gap-8;
+}
+
+.habit-detail__history {
+  @apply flex flex-col gap-3;
+}
+
+.habit-detail__history-head {
+  @apply flex flex-wrap items-baseline justify-between gap-3;
+}
+
+.habit-detail__label {
+  @apply m-0 font-sans text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+.habit-detail__completed {
+  @apply text-sm leading-5 text-on-surface-variant;
+}
+
+.habit-detail__side {
+  @apply flex flex-col gap-6 lg:sticky lg:top-8 lg:w-90 lg:shrink-0;
+}
+
+.habit-detail__stats {
+  @apply m-0 grid grid-cols-2 gap-3;
+}
+
+.habit-detail__stat {
+  @apply flex flex-col gap-1 rounded-md bg-surface-variant p-4;
+}
+
+.habit-detail__stat-value {
+  @apply m-0 font-display text-4xl leading-none text-tertiary;
+}
+
+.habit-detail__stat-caption {
+  @apply m-0 text-xs text-on-surface-variant;
+}
+
+.habit-detail__cta {
+  @apply flex flex-col gap-2;
+}
+
+.habit-detail__action {
+  @apply w-full justify-center;
+}
+
+.habit-detail__hint {
+  @apply m-0 text-center text-xs text-on-surface-variant;
+}

@@ -40,15 +40,15 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   );
 
   const deleteHabit = useCallback(
-    (id: number) => {
-      removeHabit(id);
+    (id: number, onDeleted?: () => void) => {
+      removeHabit(id, { onSuccess: onDeleted });
     },
     [removeHabit]
   );
 
   const toggleLog = useCallback(
-    (habitId: number) => {
-      toggleHabitLog({ habitId, date: selectedDate });
+    (habitId: number, date: string = selectedDate) => {
+      toggleHabitLog({ habitId, date });
     },
     [selectedDate, toggleHabitLog]
   );

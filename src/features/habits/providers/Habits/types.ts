@@ -8,8 +8,10 @@ export type HabitsContextType = {
   /** Habit shown in the side card; the first habit when none was picked */
   selectedHabitId: number | null;
   addHabit: (name: string, color: string) => void;
-  deleteHabit: (id: number) => void;
-  toggleLog: (habitId: number) => void;
+  /** @param onDeleted - runs once the server confirmed the delete */
+  deleteHabit: (id: number, onDeleted?: () => void) => void;
+  /** @param date - `YYYY-MM-DD`, the selected day by default */
+  toggleLog: (habitId: number, date?: string) => void;
   selectDate: (date: string) => void;
   selectHabit: (id: number) => void;
   isLoading: boolean;

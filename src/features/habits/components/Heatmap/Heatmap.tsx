@@ -3,10 +3,10 @@ import { HEATMAP_TEXT, LEGEND_LEVELS } from "./constants";
 import type { HeatmapProps } from "./types";
 import "./styles.css";
 
-/** Weeks as columns (Monday on top), one cell per day, darker = more habits done */
-const Heatmap = ({ cells }: HeatmapProps) => (
+/** Weeks as columns (Monday on top), one cell per day, darker = more done */
+const Heatmap = ({ cells, ariaLabel = HEATMAP_TEXT.ariaLabel }: HeatmapProps) => (
   <div className="heatmap">
-    <div className="heatmap__grid" role="img" aria-label={HEATMAP_TEXT.ariaLabel}>
+    <div className="heatmap__grid" role="img" aria-label={ariaLabel}>
       {cells.map((cell) => (
         <span
           key={cell.date}
