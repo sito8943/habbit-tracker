@@ -14,6 +14,11 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 - `@apply` uses tokens (`bg-primary`, `bg-surface`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
 - Env: `VITE_AUTH_URL` (sito-auth, default http://localhost:8081), `VITE_API_URL` (habits API, default http://localhost:8085) in `.env` (see `.env.example`); never commit `.env`.
 
+## Context (always)
+
+- Design artifacts (`read_artifact`, `read_file`, `list_files` on claude.ai designs) are read only by a subagent that returns a short spec (layout, tokens, texts, states); never in the main session.
+- Implementation, exploration (`cat` of folders) and test/build runs go to subagents (`Agent`, model `sonnet`); the main session plans, reviews diffs and decides.
+
 ## On-demand docs
 
 - `../ARCHITECTURE_RULES.md`: MUST read before any code change that adds/moves files, features, providers or routes.
