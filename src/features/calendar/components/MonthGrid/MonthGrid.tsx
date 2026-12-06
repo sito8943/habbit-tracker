@@ -1,20 +1,21 @@
 import clsx from "clsx";
-import { WEEKDAY_SHORT_NAMES } from "../../../habits/utils/constants";
+import { useTranslation } from "react-i18next";
+import { WEEKDAYS } from "../../../habits/utils/constants";
 import { useCalendarMonth } from "../../hooks";
-import { MONTH_GRID_TEXT } from "./constants";
 import type { MonthGridProps } from "./types";
 import "./styles.css";
 
 /** One month, Monday first: each past day shows how many habits got done; pick one to log it */
 const MonthGrid = ({ year, month }: MonthGridProps) => {
+  const { t } = useTranslation(["calendar", "habits"]);
   const { leadingBlanks, days, onPick } = useCalendarMonth({ year, month });
 
   return (
     <div className="month-grid">
-      <div className="month-grid__days" role="group" aria-label={MONTH_GRID_TEXT.ariaLabel}>
-        {WEEKDAY_SHORT_NAMES.map((weekday) => (
+      <div className="month-grid__days" role="group" aria-label={t("grid.ariaLabel")}>
+        {WEEKDAYS.map((weekday) => (
           <span key={weekday} className="month-grid__weekday" aria-hidden="true">
-            {weekday}
+            {t(`habits:weekdays.short.${weekday}`)}
           </span>
         ))}
         {Array.from({ length: leadingBlanks }, (_, index) => (
@@ -47,19 +48,19 @@ const MonthGrid = ({ year, month }: MonthGridProps) => {
       <ul className="month-grid__legend">
         <li className="month-grid__legend-item">
           <span className="month-grid__swatch month-grid__swatch--full" />
-          {MONTH_GRID_TEXT.legend.allDone}
+          {t("grid.legend.allDone")}
         </li>
         <li className="month-grid__legend-item">
           <span className="month-grid__swatch month-grid__swatch--partial" />
-          {MONTH_GRID_TEXT.legend.someDone}
+          {t("grid.legend.someDone")}
         </li>
         <li className="month-grid__legend-item">
           <span className="month-grid__swatch month-grid__swatch--selected" />
-          {MONTH_GRID_TEXT.legend.selected}
+          {t("grid.legend.selected")}
         </li>
         <li className="month-grid__legend-item">
           <span className="month-grid__swatch month-grid__swatch--today" />
-          {MONTH_GRID_TEXT.legend.today}
+          {t("grid.legend.today")}
         </li>
       </ul>
     </div>

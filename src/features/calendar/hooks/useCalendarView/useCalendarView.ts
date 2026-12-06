@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useHabitsContext } from "../../../habits/providers/Habits";
 import { today } from "../../../habits/utils/habits";
 import { MONTH_LABEL_FORMAT } from "./constants";
@@ -7,6 +8,7 @@ import { getMonthOf, shiftMonth } from "./utils";
 
 /** Which month the grid shows; starts on the month of the selected day */
 export const useCalendarView = (): UseCalendarViewResult => {
+  const { i18n } = useTranslation();
   const { selectedDate, selectDate } = useHabitsContext();
   const [visible, setVisible] = useState(() => getMonthOf(selectedDate));
   const current = getMonthOf(today());
@@ -22,7 +24,7 @@ export const useCalendarView = (): UseCalendarViewResult => {
   return {
     ...visible,
     monthLabel: new Date(visible.year, visible.month, 1).toLocaleDateString(
-      undefined,
+      i18n.resolvedLanguage,
       MONTH_LABEL_FORMAT
     ),
     isCurrentMonth: visible.year === current.year && visible.month === current.month,

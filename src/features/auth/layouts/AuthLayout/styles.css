@@ -5,5 +5,5 @@
 }
 
 .auth-layout__header {
-  @apply absolute inset-x-0 top-0 z-10 flex items-center justify-end p-3;
+  @apply absolute inset-x-0 top-0 z-10 flex items-center justify-end gap-1 p-3;
 }

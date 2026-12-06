@@ -1,28 +1,29 @@
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../../shared/components";
 import { AppRoute } from "../../../../shared/utils/routes";
 import { AuthField, AuthForm, AuthLink } from "../../components";
-import { RECOVERY_TEXT } from "./constants";
 import { useRecovery } from "./useRecovery";
 
 const Recovery = () => {
+  const { t } = useTranslation("auth");
   const { email, emailError, formError, isSent, isSubmitting, handleChange, handleSubmit } =
     useRecovery();
 
   return (
     <AuthForm
-      title={RECOVERY_TEXT.title}
+      title={t("recovery.title")}
       onSubmit={(event) => void handleSubmit(event)}
       error={formError}
-      success={isSent ? RECOVERY_TEXT.sent : null}
+      success={isSent ? t("recovery.sent") : null}
       actions={
         <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
-          {isSubmitting ? RECOVERY_TEXT.submitting : RECOVERY_TEXT.submit}
+          {isSubmitting ? t("recovery.submitting") : t("recovery.submit")}
         </Button>
       }
       footer={
         <p>
-          {RECOVERY_TEXT.backQuestion}{" "}
-          <AuthLink to={AppRoute.Auth}>{RECOVERY_TEXT.backLink}</AuthLink>
+          {t("recovery.backQuestion")}{" "}
+          <AuthLink to={AppRoute.Auth}>{t("recovery.backLink")}</AuthLink>
         </p>
       }
     >
@@ -30,7 +31,7 @@ const Recovery = () => {
         name="email"
         type="email"
         autoComplete="email"
-        label={RECOVERY_TEXT.email}
+        label={t("fields.email")}
         value={email}
         onChange={handleChange}
         error={emailError}

@@ -1,0 +1,30 @@
+{
+  "sidebar": {
+    "ariaLabel": "Primary navigation",
+    "home": "Focus Habit, go to Today",
+    "heading": "Habits",
+    "sections": {
+      "today": "Today",
+      "calendar": "Calendar"
+    }
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "language": {
+    "switchTo": "Switch to {{language}}"
+  },
+  "account": {
+    "ariaLabel": "Account",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "splash": {
+    "loading": "Loading Focus Habit"
+  },
+  "layout": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  }
+}

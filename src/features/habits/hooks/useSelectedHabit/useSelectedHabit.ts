@@ -1,14 +1,15 @@
 import { useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useHabitsContext } from "../../providers/Habits";
 import { getFrequencyLabel } from "../../utils/frequency";
 import { getBestStreak, getStreak, isLogged, today } from "../../utils/habits";
 import { createHabitStyle } from "../useHabitList";
-import { SELECTED_HABIT_TEXT } from "./constants";
 import type { SelectedHabitViewModel, UseSelectedHabitResult } from "./types";
 import { getActionText } from "./utils";
 
 /** The habit shown in the side card of Today, with its streaks and main action */
 export const useSelectedHabit = (): UseSelectedHabitResult => {
+  const { t } = useTranslation("habits");
   const {
     habits,
     logs,
@@ -26,23 +27,18 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
     const streak = getStreak(logs, found.id);
     const bestStreak = getBestStreak(logs, found.id);
     const logged = isLogged(logs, found.id, selectedDate);
-    const action = getActionText({
-      logged,
-      isToday: selectedDate === today(),
-    });
+    const action = getActionText({ logged, isToday: selectedDate === today() }, t);
     return {
       id: found.id,
       name: found.name,
-      frequencyLabel: getFrequencyLabel(found),
+      frequencyLabel: getFrequencyLabel(found, t),
       streak,
-      streakUnit: SELECTED_HABIT_TEXT.days(streak),
       bestStreak,
-      bestStreakUnit: SELECTED_HABIT_TEXT.days(bestStreak),
       logged,
       actionLabel: action,
       style: createHabitStyle(found.color),
     };
-  }, [habits, logs, selectedDate, selectedHabitId]);
+  }, [habits, logs, selectedDate, selectedHabitId, t]);
 
   const onToggle = useCallback(() => {
     if (selectedHabitId !== null) toggleLog(selectedHabitId);

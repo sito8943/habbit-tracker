@@ -2,12 +2,12 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Dialog } from "@sito/ui";
 import { useId } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../../shared/components/Button";
 import { HABIT_NAME_MAX_LENGTH, useHabitDialog } from "../../hooks";
 import { HabitColorField } from "../HabitColorField";
 import { HabitField } from "../HabitField";
 import { HabitFrequencyField } from "../HabitFrequencyField";
-import { HABIT_DIALOG_TEXT } from "./constants";
 import type { HabitDialogProps } from "./types";
 import { getActiveCount } from "./utils";
 import "./styles.css";
@@ -29,6 +29,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
     onGoalChange,
     onSubmit,
   } = useHabitDialog({ open, habit, onClose });
+  const { t } = useTranslation("habits");
   const fieldId = useId();
 
   return (
@@ -38,15 +39,15 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
       onSubmit={onSubmit}
       initialFocus="first-input"
       className="habit-dialog"
-      title={isEdit ? HABIT_DIALOG_TEXT.titleEdit : HABIT_DIALOG_TEXT.titleNew}
-      closeLabel={HABIT_DIALOG_TEXT.close}
+      title={isEdit ? t("dialog.titleEdit") : t("dialog.titleNew")}
+      closeLabel={t("actions.close")}
       closeIcon={<FontAwesomeIcon icon={faXmark} />}
     >
       <div className="habit-dialog__sections">
         <HabitField
           id={`${fieldId}-name`}
-          label={HABIT_DIALOG_TEXT.name}
-          placeholder={HABIT_DIALOG_TEXT.namePlaceholder}
+          label={t("dialog.name")}
+          placeholder={t("dialog.namePlaceholder")}
           maxLength={HABIT_NAME_MAX_LENGTH}
           autoComplete="off"
           required
@@ -66,8 +67,8 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
           <HabitField
             id={`${fieldId}-time`}
             type="time"
-            label={HABIT_DIALOG_TEXT.time}
-            hint={HABIT_DIALOG_TEXT.timeHint}
+            label={t("dialog.time")}
+            hint={t("dialog.timeHint")}
             value={values.time}
             onValueChange={onTimeChange}
           />
@@ -77,9 +78,9 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
             inputMode="numeric"
             min={1}
             step={1}
-            label={HABIT_DIALOG_TEXT.goal}
-            hint={HABIT_DIALOG_TEXT.goalHint}
-            placeholder={HABIT_DIALOG_TEXT.goalPlaceholder}
+            label={t("dialog.goal")}
+            hint={t("dialog.goalHint")}
+            placeholder={t("dialog.goalPlaceholder")}
             value={values.goal}
             onValueChange={onGoalChange}
           />
@@ -93,13 +94,13 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
       <div className="habit-dialog__footer">
         <div className="habit-dialog__actions">
           <Button type="submit" variant="filled" color="primary" disabled={!canSave || isSaving}>
-            {isSaving ? HABIT_DIALOG_TEXT.saving : HABIT_DIALOG_TEXT.save}
+            {isSaving ? t("dialog.saving") : t("dialog.save")}
           </Button>
           <Button variant="outlined" color="primary" disabled={isSaving} onClick={onClose}>
-            {HABIT_DIALOG_TEXT.cancel}
+            {t("actions.cancel")}
           </Button>
         </div>
-        <p className="habit-dialog__later">{HABIT_DIALOG_TEXT.later}</p>
+        <p className="habit-dialog__later">{t("dialog.later")}</p>
       </div>
     </Dialog>
   );

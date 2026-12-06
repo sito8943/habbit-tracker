@@ -1,7 +1,12 @@
-import { AFTERNOON_HOUR, EVENING_HOUR, GREETING } from "./constants";
+import type { TFunction } from "i18next";
+import { AFTERNOON_HOUR, EVENING_HOUR } from "./constants";
 
-export const getGreeting = (hour: number): string => {
-  if (hour >= EVENING_HOUR) return GREETING.evening;
-  if (hour >= AFTERNOON_HOUR) return GREETING.afternoon;
-  return GREETING.morning;
+/**
+ * @param hour - local hour, 0..23
+ * @param t - `habits` translator
+ */
+export const getGreeting = (hour: number, t: TFunction<"habits">): string => {
+  if (hour >= EVENING_HOUR) return t("today.greeting.evening");
+  if (hour >= AFTERNOON_HOUR) return t("today.greeting.afternoon");
+  return t("today.greeting.morning");
 };

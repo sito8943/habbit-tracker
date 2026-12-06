@@ -1,5 +1,6 @@
 import { faRotateLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../shared/components/Button";
 import {
   DayStrip,
@@ -10,11 +11,11 @@ import {
   SelectedHabitCard,
 } from "../components";
 import { useTodayView } from "../hooks";
-import { TODAY_TEXT } from "./constants";
 import "./styles.css";
 
 /** Today: the week strip and progress on top, habits on the left, the picked habit on the right */
 const Home = () => {
+  const { t } = useTranslation("habits");
   const {
     greeting,
     dateLabel,
@@ -41,7 +42,7 @@ const Home = () => {
             onClick={backToToday}
           >
             <FontAwesomeIcon icon={faRotateLeft} />
-            {TODAY_TEXT.backToToday}
+            {t("today.backToToday")}
           </Button>
         )}
         <DayStrip />

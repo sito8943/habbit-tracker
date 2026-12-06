@@ -1,11 +1,12 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { AppRoute } from "../../../../shared/utils/routes";
 import { useAccount } from "../../providers/AccountProvider";
-import { SIGN_OUT_LABEL } from "./constants";
 import "./styles.css";
 
 const SignOut = () => {
+  const { t } = useTranslation("auth");
   const { signOut } = useAccount();
   const navigate = useNavigate();
 
@@ -19,7 +20,7 @@ const SignOut = () => {
     };
   }, [signOut, navigate]);
 
-  return <p className="sign-out__label">{SIGN_OUT_LABEL}</p>;
+  return <p className="sign-out__label">{t("signOut.signingOut")}</p>;
 };
 
 export default SignOut;

@@ -1,14 +1,15 @@
+import type { TFunction } from "i18next";
 import type { Habit } from "../../models";
 import { getFrequencyLabel } from "../../utils/frequency";
-import { WEEKDAY_SHORT_NAMES } from "../../utils/constants";
+import { WEEKDAYS } from "../../utils/constants";
 import { addDays, getWeekDays, parseDate } from "../../utils/habits";
 import type { HeatCell } from "../useProgressSummary";
-import { HABIT_DETAIL_TEXT, LOGGED_HEAT_LEVEL } from "./constants";
+import { HABIT_SUBTITLE_SEPARATOR, LOGGED_HEAT_LEVEL } from "./constants";
 import type { HabitGoalProgress, WeekdayBar } from "./types";
 
 /** "Every day · 08:00"; the time is left out when the habit has none */
-export const getHabitSubtitle = (habit: Habit): string =>
-  [getFrequencyLabel(habit), habit.time].filter(Boolean).join(HABIT_DETAIL_TEXT.separator);
+export const getHabitSubtitle = (habit: Habit, t: TFunction<"habits">): string =>
+  [getFrequencyLabel(habit, t), habit.time].filter(Boolean).join(HABIT_SUBTITLE_SEPARATOR);
 
 /**
  * @param logged - days done, `YYYY-MM-DD`
@@ -40,21 +41,24 @@ const getWeekdayIndex = (day: string): number => (parseDate(day).getDay() + 6) %
  * Days done per weekday over the last `weeks` weeks (the current week included)
  * @param logged - days done, `YYYY-MM-DD`
  * @param todayDate - `YYYY-MM-DD`
+ * @param weeks - weeks counted
+ * @param t - `habits` translator, for the weekday names
  */
 export const getWeekdayBars = (
   logged: Set<string>,
   todayDate: string,
-  weeks: number
+  weeks: number,
+  t: TFunction<"habits">
 ): WeekdayBar[] => {
   const from = addDays(getWeekDays(todayDate)[0], -7 * (weeks - 1));
-  const counts = WEEKDAY_SHORT_NAMES.map(() => 0);
+  const counts = WEEKDAYS.map(() => 0);
   for (const day of logged) {
     if (day >= from && day <= todayDate) counts[getWeekdayIndex(day)]++;
   }
   const busiest = Math.max(...counts);
   const todayIndex = getWeekdayIndex(todayDate);
-  return WEEKDAY_SHORT_NAMES.map((label, index) => ({
-    label,
+  return WEEKDAYS.map((day, index) => ({
+    label: t(`weekdays.short.${day}`),
     count: counts[index],
     percent: busiest === 0 ? 0 : Math.round((counts[index] / busiest) * 100),
     isToday: index === todayIndex,

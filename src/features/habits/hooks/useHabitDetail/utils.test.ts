@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import i18n from "../../../../i18n";
 import type { Habit } from "../../models";
 import { buildHabitHeat, getGoalProgress, getHabitSubtitle, getWeekdayBars } from "./utils";
+
+const t = i18n.getFixedT("en", "habits");
 
 // 2026-12-03 is a Thursday
 const TODAY = "2026-12-03";
@@ -27,7 +30,8 @@ describe("getWeekdayBars", () => {
     const bars = getWeekdayBars(
       new Set(["2026-12-01", "2026-11-24", "2026-11-26", "2026-01-06"]),
       TODAY,
-      2
+      2,
+      t
     );
 
     expect(bars.map((b) => b.count)).toEqual([0, 2, 0, 1, 0, 0, 0]);
@@ -36,7 +40,7 @@ describe("getWeekdayBars", () => {
   });
 
   it("keeps every bar at 0 with no days done", () => {
-    expect(getWeekdayBars(new Set(), TODAY, 12).every((b) => b.percent === 0)).toBe(true);
+    expect(getWeekdayBars(new Set(), TODAY, 12, t).every((b) => b.percent === 0)).toBe(true);
   });
 });
 
@@ -56,10 +60,10 @@ describe("getHabitSubtitle", () => {
   const base = { frequency: "daily", frequencyValue: 0 } as Habit;
 
   it("joins frequency and time", () => {
-    expect(getHabitSubtitle({ ...base, time: "08:00" })).toBe("Every day · 08:00");
+    expect(getHabitSubtitle({ ...base, time: "08:00" }, t)).toBe("Every day · 08:00");
   });
 
   it("leaves the time out when there is none", () => {
-    expect(getHabitSubtitle(base)).toBe("Every day");
+    expect(getHabitSubtitle(base, t)).toBe("Every day");
   });
 });

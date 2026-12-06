@@ -1,9 +1,9 @@
 import { useId } from "react";
+import { useTranslation } from "react-i18next";
 import { COUNTED_FREQUENCY_LIMITS, isCountedFrequency } from "../../hooks";
-import { HabitFrequency } from "../../models";
+import { HABIT_FREQUENCIES, HabitFrequency } from "../../models";
 import { HabitField } from "../HabitField";
 import { WeekdayToggles } from "../WeekdayToggles";
-import { COUNT_FIELD_TEXT, FREQUENCY_OPTIONS, HABIT_FREQUENCY_FIELD_TEXT } from "./constants";
 import type { HabitFrequencyFieldProps } from "./types";
 import "./styles.css";
 
@@ -16,21 +16,22 @@ const HabitFrequencyField = ({
   onWeekdayToggle,
   onCountChange,
 }: HabitFrequencyFieldProps) => {
+  const { t } = useTranslation("habits");
   const countId = useId();
 
   return (
     <fieldset className="habit-frequency-field">
-      <legend className="habit-frequency-field__legend">{HABIT_FREQUENCY_FIELD_TEXT.legend}</legend>
+      <legend className="habit-frequency-field__legend">{t("frequencyField.legend")}</legend>
       <div className="habit-frequency-field__chips">
-        {FREQUENCY_OPTIONS.map((option) => (
+        {HABIT_FREQUENCIES.map((option) => (
           <button
-            key={option.value}
+            key={option}
             type="button"
-            aria-pressed={option.value === frequency}
+            aria-pressed={option === frequency}
             className={"habit-frequency-field__chip"}
-            onClick={() => onFrequencySelect(option.value)}
+            onClick={() => onFrequencySelect(option)}
           >
-            {option.label}
+            {t(`frequencyField.options.${option}`)}
           </button>
         ))}
       </div>
@@ -43,8 +44,8 @@ const HabitFrequencyField = ({
             id={countId}
             type="number"
             inputMode="numeric"
-            label={COUNT_FIELD_TEXT[frequency].label}
-            hint={COUNT_FIELD_TEXT[frequency].hint}
+            label={t(`frequencyField.count.${frequency}.label`)}
+            hint={t(`frequencyField.count.${frequency}.hint`, COUNTED_FREQUENCY_LIMITS[frequency])}
             min={COUNTED_FREQUENCY_LIMITS[frequency].min}
             max={COUNTED_FREQUENCY_LIMITS[frequency].max}
             step={1}

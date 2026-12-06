@@ -1,16 +1,17 @@
+import { useTranslation } from "react-i18next";
 import { Notice } from "../../../../shared/components/Notice";
 import { HabitCheck, HabitTile } from "../../../habits/components";
 import { useDayPanel } from "../../hooks";
-import { DAY_PANEL_TEXT } from "./constants";
 import "./styles.css";
 
 /** The selected day: how much got done, and its habits to check or uncheck */
 const DayPanel = () => {
+  const { t } = useTranslation("calendar");
   const { weekday, dateLabel, done, total, summary, habits, isPast, error, isSyncing, onToggle } =
     useDayPanel();
 
   return (
-    <aside className="day-panel" aria-label={DAY_PANEL_TEXT.ariaLabel}>
+    <aside className="day-panel" aria-label={t("panel.ariaLabel")}>
       <div className="day-panel__titles">
         <span className="day-panel__weekday">{weekday}</span>
         <h2 className="day-panel__date">{dateLabel}</h2>
@@ -27,7 +28,7 @@ const DayPanel = () => {
         </Notice>
       ) : null}
       {habits.length > 0 ? (
-        <ul className="day-panel__habits" aria-label={DAY_PANEL_TEXT.habitsLabel}>
+        <ul className="day-panel__habits" aria-label={t("panel.habitsLabel")}>
           {habits.map((habit) => (
             <li key={habit.id} className="day-panel__habit" style={habit.style}>
               <HabitTile />
@@ -43,7 +44,7 @@ const DayPanel = () => {
         </ul>
       ) : null}
       {isPast && habits.length > 0 ? (
-        <p className="day-panel__note">{DAY_PANEL_TEXT.pastNote}</p>
+        <p className="day-panel__note">{t("panel.pastNote")}</p>
       ) : null}
     </aside>
   );

@@ -1,6 +1,6 @@
+import { useTranslation } from "react-i18next";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { isHttpError } from "../../../../shared/lib/http";
-import { AUTH_ERROR_MESSAGES } from "../../constants";
 import { useAccount } from "../../providers/AccountProvider";
 import { getAuthErrorMessage } from "../../utils";
 import { SIGN_IN_INITIAL_VALUES } from "./constants";
@@ -8,6 +8,7 @@ import type { SignInFormErrors, SignInFormValues } from "./types";
 import { validateSignIn } from "./utils";
 
 export const useSignIn = () => {
+  const { t } = useTranslation("auth");
   const { hasAccess, signIn, continueAsGuest } = useAccount();
   const [values, setValues] = useState<SignInFormValues>(SIGN_IN_INITIAL_VALUES);
   const [errors, setErrors] = useState<SignInFormErrors>({});
@@ -21,7 +22,7 @@ export const useSignIn = () => {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nextErrors = validateSignIn(values);
+    const nextErrors = validateSignIn(values, t);
     setErrors(nextErrors);
     setFormError(null);
     if (Object.keys(nextErrors).length > 0) return;
@@ -31,11 +32,11 @@ export const useSignIn = () => {
       await signIn(values.email.trim(), values.password, values.rememberMe);
     } catch (error) {
       if (isHttpError(error, 401)) {
-        setErrors({ password: AUTH_ERROR_MESSAGES.invalidCredentials });
+        setErrors({ password: t("errors.invalidCredentials") });
       } else if (isHttpError(error, 404)) {
-        setErrors({ email: AUTH_ERROR_MESSAGES.userNotFound });
+        setErrors({ email: t("errors.userNotFound") });
       } else {
-        setFormError(getAuthErrorMessage(error));
+        setFormError(getAuthErrorMessage(error, t));
       }
       setIsSubmitting(false);
     }

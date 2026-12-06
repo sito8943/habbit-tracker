@@ -1,0 +1,167 @@
+{
+  "weekdays": {
+    "short": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "toggle": {
+      "mon": "Mo",
+      "tue": "Tu",
+      "wed": "We",
+      "thu": "Th",
+      "fri": "Fr",
+      "sat": "Sa",
+      "sun": "Su"
+    },
+    "long": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    }
+  },
+  "frequency": {
+    "daily": "Every day",
+    "weekdaysNone": "No days chosen",
+    "interval_one": "Every day",
+    "interval_other": "Every {{count}} days",
+    "week_one": "Once a week",
+    "week_other": "{{count}} times a week",
+    "month_one": "Once a month",
+    "month_other": "{{count}} times a month"
+  },
+  "streak_one": "{{count}}-day streak",
+  "streak_other": "{{count}}-day streak",
+  "actions": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "deleting": "Deleting...",
+    "markToday": "Mark today as done",
+    "markDay": "Mark as done",
+    "undoToday": "Undo today",
+    "undoDay": "Undo"
+  },
+  "colors": {
+    "legend": "Colour",
+    "names": {
+      "red": "Red",
+      "blue": "Blue",
+      "green": "Green",
+      "orange": "Orange",
+      "purple": "Purple",
+      "teal": "Teal"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "backToToday": "Back to today",
+    "dayStrip": "Days of the week"
+  },
+  "list": {
+    "ariaLabel": "Habits",
+    "empty": "No habits yet.",
+    "emptyHint": "Takes less than a minute. You can change it later.",
+    "noStreak": "No streak yet",
+    "markDone": "Mark {{name}} as done"
+  },
+  "fab": {
+    "label": "New habit"
+  },
+  "progress": {
+    "done_one": "{{done}}/{{count}} done",
+    "done_other": "{{done}}/{{count}} done"
+  },
+  "selected": {
+    "ariaLabel": "Selected habit",
+    "streakLabel_one": "Streak (day)",
+    "streakLabel_other": "Streak (days)",
+    "bestStreak": "Best streak",
+    "openDetails": "Open details",
+    "delete": "Delete habit"
+  },
+  "deleteDialog": {
+    "title": "Delete “{{name}}”?",
+    "body": "Its history will be deleted too. This can't be undone.",
+    "confirm": "Delete habit"
+  },
+  "dialog": {
+    "titleNew": "New habit",
+    "titleEdit": "Edit habit",
+    "name": "Name",
+    "namePlaceholder": "e.g. Read 20 minutes",
+    "time": "Time (optional)",
+    "timeHint": "Orders your list. No reminders.",
+    "goal": "Goal (optional)",
+    "goalPlaceholder": "e.g. 100 times",
+    "goalHint": "A total to reach.",
+    "save": "Save habit",
+    "saving": "Saving...",
+    "later": "You can change it later."
+  },
+  "frequencyField": {
+    "legend": "Frequency",
+    "options": {
+      "daily": "Every day",
+      "weekdays": "Some weekdays",
+      "interval": "Every few days",
+      "week": "Times per week",
+      "month": "Times per month"
+    },
+    "count": {
+      "interval": { "label": "Repeat every N days", "hint": "From {{min}} to {{max}} days." },
+      "week": { "label": "Times per week", "hint": "From {{min}} to {{max}}." },
+      "month": { "label": "Times per month", "hint": "From {{min}} to {{max}}." }
+    }
+  },
+  "weekdayToggles": {
+    "ariaLabel": "Days of the week",
+    "required": "Pick at least one day."
+  },
+  "goal": {
+    "title": "Goal",
+    "count": "{{done}}/{{total}} times",
+    "reached": "Goal reached.",
+    "remaining_one": "{{count}} to go.",
+    "remaining_other": "{{count}} to go.",
+    "ariaLabel": "Goal progress"
+  },
+  "heatmap": {
+    "ariaLabel": "Share of habits done each day over the last 26 weeks",
+    "compactAriaLabel": "Share of habits done each day",
+    "less": "Less",
+    "more": "More"
+  },
+  "weekly": {
+    "title_one": "Weekly activity · {{count}} week",
+    "title_other": "Weekly activity · {{count}} weeks",
+    "barLabel_one": "{{weekday}}: {{count}} time",
+    "barLabel_other": "{{weekday}}: {{count}} times"
+  },
+  "detail": {
+    "back": "Back to Today",
+    "edit": "Edit",
+    "delete": "Delete",
+    "history": "Last 6 months",
+    "heatAriaLabel": "Days this habit was done over the last 6 months",
+    "stats": "Streaks",
+    "streak": "Streak",
+    "streakUnit_one": "day",
+    "streakUnit_other": "days",
+    "bestStreak": "Best streak",
+    "bestStreakCaption": "All-time record",
+    "completedDays_one": "{{count}} day completed",
+    "completedDays_other": "{{count}} days completed"
+  }
+}

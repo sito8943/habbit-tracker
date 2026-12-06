@@ -1,7 +1,8 @@
+import type { TFunction } from "i18next";
 import { getDayFill } from "../../../habits/hooks";
 import type { Habit, LogEntry } from "../../../habits/models";
 import { formatDate, getActiveHabits, isLogged } from "../../../habits/utils/habits";
-import { CALENDAR_DAY_TEXT, DAY_LABEL_FORMAT } from "./constants";
+import { DAY_LABEL_FORMAT } from "./constants";
 import type { CalendarDay } from "./types";
 
 /** @returns empty cells before day 1 of the month, weeks starting on Monday */
@@ -13,18 +14,21 @@ type DayContext = {
   logs: LogEntry[];
   todayDate: string;
   selectedDate: string;
+  /** Active language, for the date */
+  language: string | undefined;
+  t: TFunction<"calendar">;
 };
 
 export const toCalendarDay = (
   day: Date,
-  { habits, logs, todayDate, selectedDate }: DayContext
+  { habits, logs, todayDate, selectedDate, language, t }: DayContext
 ): CalendarDay => {
   const date = formatDate(day);
   const isFuture = date > todayDate;
   const active = getActiveHabits(habits, date);
   const done = isFuture ? 0 : active.filter((habit) => isLogged(logs, habit.id, date)).length;
   const total = active.length;
-  const progress = isFuture ? CALENDAR_DAY_TEXT.upcoming : CALENDAR_DAY_TEXT.progress(done, total);
+  const dayLabel = day.toLocaleDateString(language, DAY_LABEL_FORMAT);
   return {
     date,
     dayOfMonth: day.getDate(),
@@ -34,6 +38,8 @@ export const toCalendarDay = (
     isToday: date === todayDate,
     isSelected: date === selectedDate,
     isFuture,
-    label: `${day.toLocaleDateString(undefined, DAY_LABEL_FORMAT)}, ${progress}`,
+    label: isFuture
+      ? t("day.labelUpcoming", { date: dayLabel })
+      : t("day.label", { date: dayLabel, done, total }),
   };
 };

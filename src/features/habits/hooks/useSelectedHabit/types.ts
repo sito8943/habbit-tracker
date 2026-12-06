@@ -5,9 +5,7 @@ export type SelectedHabitViewModel = {
   name: string;
   frequencyLabel: string;
   streak: number;
-  streakUnit: string;
   bestStreak: number;
-  bestStreakUnit: string;
   logged: boolean;
   actionLabel: string;
   style: CSSProperties;

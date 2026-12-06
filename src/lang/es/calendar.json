@@ -1,0 +1,32 @@
+{
+  "view": {
+    "today": "Hoy",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "monthLabel": "Mes"
+  },
+  "grid": {
+    "ariaLabel": "Días del mes",
+    "legend": {
+      "allDone": "Todo hecho",
+      "someDone": "Algo hecho",
+      "selected": "Seleccionado",
+      "today": "Hoy"
+    }
+  },
+  "day": {
+    "label": "{{date}}, {{done}} de {{total}} hechos",
+    "labelUpcoming": "{{date}}, próximo"
+  },
+  "panel": {
+    "ariaLabel": "Día seleccionado",
+    "habitsLabel": "Hábitos del día",
+    "pastNote": "Los cambios en días pasados actualizan tus rachas.",
+    "summary": {
+      "noHabits": "Sin hábitos este día",
+      "allDone": "Todos los hábitos hechos",
+      "noneDone": "Nada registrado",
+      "someDone": "Hábitos hechos"
+    }
+  }
+}

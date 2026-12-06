@@ -1,29 +1,41 @@
+import type { TFunction } from "i18next";
 import { HabitFrequency, type Habit } from "../models";
-import { FREQUENCY_TEXT, WEEKDAY_SHORT_NAMES } from "./constants";
+import { WEEKDAYS } from "./constants";
 
 /**
  * @param mask - weekday bitmask, Monday = bit 0
- * @returns the chosen weekdays, Monday first
+ * @param t - `habits` translator
+ * @returns the short names of the chosen weekdays, Monday first
  */
-export function getWeekdaysFromMask(mask: number): string[] {
-  return WEEKDAY_SHORT_NAMES.filter((_, index) => (mask & (1 << index)) !== 0);
+export function getWeekdaysFromMask(mask: number, t: TFunction<"habits">): string[] {
+  return WEEKDAYS.filter((_, index) => (mask & (1 << index)) !== 0).map((day) =>
+    t(`weekdays.short.${day}`)
+  );
 }
 
-/** How often the habit repeats, in words ("Every day", "Mon, Wed, Fri", "3 times a week") */
-export function getFrequencyLabel(habit: Pick<Habit, "frequency" | "frequencyValue">): string {
+/**
+ * How often the habit repeats, in words ("Every day", "Mon, Wed, Fri", "3 times a week")
+ * @param t - `habits` translator
+ */
+export function getFrequencyLabel(
+  habit: Pick<Habit, "frequency" | "frequencyValue">,
+  t: TFunction<"habits">
+): string {
   switch (habit.frequency) {
     case HabitFrequency.Weekdays: {
-      const days = getWeekdaysFromMask(habit.frequencyValue);
-      if (days.length === 7) return FREQUENCY_TEXT.daily;
-      return days.length > 0 ? days.join(", ") : FREQUENCY_TEXT.weekdaysNone;
+      const days = getWeekdaysFromMask(habit.frequencyValue, t);
+      if (days.length === 7) return t("frequency.daily");
+      return days.length > 0 ? days.join(", ") : t("frequency.weekdaysNone");
     }
     case HabitFrequency.Interval:
-      return FREQUENCY_TEXT.interval(habit.frequencyValue);
+      return habit.frequencyValue <= 1
+        ? t("frequency.daily")
+        : t("frequency.interval", { count: habit.frequencyValue });
     case HabitFrequency.Week:
-      return FREQUENCY_TEXT.week(habit.frequencyValue);
+      return t("frequency.week", { count: habit.frequencyValue });
     case HabitFrequency.Month:
-      return FREQUENCY_TEXT.month(habit.frequencyValue);
+      return t("frequency.month", { count: habit.frequencyValue });
     default:
-      return FREQUENCY_TEXT.daily;
+      return t("frequency.daily");
   }
 }

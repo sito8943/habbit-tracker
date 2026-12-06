@@ -1,28 +1,29 @@
 import { faFire } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
+import { useTranslation } from "react-i18next";
 import { useHabitList } from "../../hooks";
 import { Notice } from "../../../../shared/components/Notice";
 import { HabitCheck } from "../HabitCheck";
 import { HabitTile } from "../HabitTile";
-import { HABIT_LIST_TEXT } from "./constants";
 import "./styles.css";
 
 /** Habits of the selected day: pick one to see it in the side card, check it to log the day */
 const HabitList = () => {
+  const { t } = useTranslation("habits");
   const { items, isEmpty, error, isSyncing, onToggle, onSelect } = useHabitList();
 
   if (isEmpty) {
     return (
       <div className="habit-list__empty">
-        <p className="habit-list__empty-title">{HABIT_LIST_TEXT.empty}</p>
-        <p className="habit-list__empty-hint">{HABIT_LIST_TEXT.emptyHint}</p>
+        <p className="habit-list__empty-title">{t("list.empty")}</p>
+        <p className="habit-list__empty-hint">{t("list.emptyHint")}</p>
       </div>
     );
   }
 
   return (
-    <section className="habit-list" aria-label={HABIT_LIST_TEXT.ariaLabel}>
+    <section className="habit-list" aria-label={t("list.ariaLabel")}>
       {error ? (
         <Notice role="alert" tone="error">
           {error.message}
