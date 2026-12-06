@@ -2,7 +2,7 @@
 
 /* Card: radius 20, padding 24 (padding >= radius); inner panels radius 12 */
 .selected-habit {
-  @apply flex flex-col gap-5 rounded-xl border border-solid border-outline-variant bg-surface p-6 shadow-1;
+  @apply flex flex-col gap-4 rounded-xl border border-solid border-outline-variant bg-surface p-6 shadow-1;
 }
 
 .selected-habit__head {
@@ -22,26 +22,22 @@
 }
 
 .selected-habit__stats {
-  @apply m-0 grid grid-cols-2 gap-3;
+  @apply m-0 flex flex-wrap gap-x-6 gap-y-2;
 }
 
 .selected-habit__stat {
-  @apply flex flex-col gap-1 rounded-md bg-surface-variant p-4;
+  @apply flex flex-row-reverse items-baseline justify-end gap-2;
+}
+
+.selected-habit__stat-value {
+  @apply m-0 font-display text-2xl leading-none text-tertiary;
 }
 
 .selected-habit__stat-label {
   @apply text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
 }
 
-.selected-habit__stat-value {
-  @apply m-0 font-display text-4xl leading-none text-tertiary;
-}
-
-.selected-habit__stat-caption {
-  @apply m-0 text-xs text-on-surface-variant;
-}
-
-.selected-habit__cta {
+.selected-habit__actions {
   @apply flex flex-col gap-2;
 }
 
@@ -49,14 +45,10 @@
   @apply w-full justify-center;
 }
 
-.selected-habit__hint {
-  @apply m-0 text-center text-xs text-on-surface-variant;
-}
-
 .selected-habit__details {
   @apply w-full justify-center gap-2;
 }
 
 .selected-habit__delete {
-  @apply gap-2 self-start;
+  @apply shrink-0;
 }

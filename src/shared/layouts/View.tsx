@@ -3,7 +3,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
 import { useCallback, useRef, useState } from "react";
 import { Outlet } from "react-router";
-import { GuestBanner } from "../../features/auth/components";
 import { Sidebar } from "../components";
 import { APP_NAME } from "../components/Logo/constants";
 import { useOutsidePointer } from "../hooks/useOutsidePointer";
@@ -43,7 +42,6 @@ const View = () => {
         <Sidebar onNavigate={close} />
       </aside>
       <main className="view__main">
-        <GuestBanner />
         <Outlet />
       </main>
     </div>

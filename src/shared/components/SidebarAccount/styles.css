@@ -24,3 +24,8 @@
     @apply text-on-surface;
   }
 }
+
+/* The theme tooltip sits at the sidebar's right edge: anchor it to the right so it never widens the sidebar */
+.sidebar-account .sito-ui-tooltip__content {
+  @apply right-0 left-auto transform-none;
+}

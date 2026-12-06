@@ -5,16 +5,18 @@ import {
   getActiveHabits,
   getCompletion,
   getPerfectDaysStreak,
-  getWeekDays,
   isLogged,
   today,
 } from "../../utils/habits";
-import { HEATMAP_WEEKS } from "./constants";
+import { HEATMAP_MAX_DAYS, HEATMAP_ROWS } from "./constants";
 import type { HeatCell, UseProgressSummaryResult } from "./types";
 import { getHeatLevel } from "./utils";
 
-/** Progress of the selected day, the perfect-days streak and the last 26 weeks */
-export const useProgressSummary = (): UseProgressSummaryResult => {
+/**
+ * Progress of the selected day, the perfect-days streak and the last `columns * 4` days
+ * (capped at 371), oldest first, ending today
+ */
+export const useProgressSummary = (columns: number): UseProgressSummaryResult => {
   const { habits, logs, selectedDate } = useHabitsContext();
   const [expanded, setExpanded] = useState(true);
 
@@ -31,8 +33,9 @@ export const useProgressSummary = (): UseProgressSummaryResult => {
   const heat = useMemo<HeatCell[]>(() => {
     if (!expanded) return [];
     const todayDate = today();
-    const firstDay = addDays(getWeekDays(todayDate)[0], -7 * (HEATMAP_WEEKS - 1));
-    return Array.from({ length: HEATMAP_WEEKS * 7 }, (_, index) => {
+    const days = Math.min(columns * HEATMAP_ROWS, HEATMAP_MAX_DAYS);
+    const firstDay = addDays(todayDate, -(days - 1));
+    return Array.from({ length: days }, (_, index) => {
       const date = addDays(firstDay, index);
       const isFuture = date > todayDate;
       return {
@@ -42,7 +45,7 @@ export const useProgressSummary = (): UseProgressSummaryResult => {
         isFuture,
       };
     });
-  }, [expanded, habits, logs]);
+  }, [expanded, columns, habits, logs]);
 
   return {
     doneCount,

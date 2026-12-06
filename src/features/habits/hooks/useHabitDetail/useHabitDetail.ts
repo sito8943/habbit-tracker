@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import { AppRoute, RouteParam } from "../../../../shared/utils/routes";
 import { useHabitsContext } from "../../providers/Habits";
 import { getBestStreak, getLoggedDays, getStreak, today } from "../../utils/habits";
-import { createHabitStyle, getStreakLabel } from "../useHabitList";
+import { createHabitStyle } from "../useHabitList";
 import { getActionText, SELECTED_HABIT_TEXT } from "../useSelectedHabit";
 import { HABIT_DETAIL_TEXT, HABIT_HEAT_WEEKS, WEEKLY_ACTIVITY_WEEKS } from "./constants";
 import type { HabitDetailViewModel, UseHabitDetailResult } from "./types";
@@ -33,8 +33,6 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     const action = getActionText({
       logged: loggedToday,
       isToday: true,
-      streak,
-      streakLabel: getStreakLabel(streak),
     });
     return {
       id: found.id,
@@ -49,8 +47,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
       bestStreak,
       goal: getGoalProgress(found.goal, logged.size),
       loggedToday,
-      actionLabel: action.label,
-      actionHint: action.hint,
+      actionLabel: action,
     };
   }, [found, logs]);
 

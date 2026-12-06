@@ -1,0 +1,33 @@
+@reference "../../../../index.css";
+
+.compact-heatmap {
+  @apply flex flex-col gap-1.5;
+
+  --heatmap-columns: 26;
+}
+
+.compact-heatmap__months,
+.compact-heatmap__grid {
+  @apply grid gap-x-0.75;
+  grid-template-columns: repeat(var(--heatmap-columns), calc(var(--spacing) * 3.5));
+}
+
+.compact-heatmap__grid {
+  @apply grid-flow-col grid-rows-4 gap-y-0.75;
+
+  .heatmap__cell {
+    @apply size-3.5;
+  }
+}
+
+.compact-heatmap__month {
+  @apply row-start-1 h-4 text-xs leading-4 whitespace-nowrap text-on-surface-variant;
+}
+
+.compact-heatmap__legend {
+  @apply flex items-center gap-1 self-end text-xs text-on-surface-variant;
+
+  .heatmap__cell {
+    @apply size-2.75;
+  }
+}

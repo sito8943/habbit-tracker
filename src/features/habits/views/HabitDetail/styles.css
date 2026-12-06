@@ -90,7 +90,3 @@
 .habit-detail__action {
   @apply w-full justify-center;
 }
-
-.habit-detail__hint {
-  @apply m-0 text-center text-xs text-on-surface-variant;
-}

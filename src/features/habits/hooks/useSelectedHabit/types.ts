@@ -10,7 +10,6 @@ export type SelectedHabitViewModel = {
   bestStreakUnit: string;
   logged: boolean;
   actionLabel: string;
-  actionHint: string;
   style: CSSProperties;
 };
 
