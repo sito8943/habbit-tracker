@@ -1,4 +1,5 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import type { ParseKeys } from "i18next";
 
 export type SidebarProps = {
   /** Called when a link is followed: closes the mobile drawer */
@@ -8,7 +9,7 @@ export type SidebarProps = {
 /** A sidebar row: `labelKey` is a `common` translation key */
 export type SidebarItem = {
   id: string;
-  labelKey: string;
+  labelKey: ParseKeys<"common">;
   icon: IconDefinition;
   route: string;
   end?: boolean;
