@@ -1,7 +1,7 @@
 @reference "../../../index.css";
 
 .notice {
-  @apply rounded-sm border border-solid px-2 py-1 text-sm;
+  @apply rounded-xl border border-solid px-2 py-1 text-sm;
 }
 
 .notice--neutral {

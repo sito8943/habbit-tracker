@@ -2,7 +2,7 @@
 
 /* Icon mixed toward the text color so it keeps >= 3:1 on the tinted tile in both themes */
 .habit-tile {
-  @apply flex size-10 shrink-0 items-center justify-center rounded-md text-lg;
+  @apply flex size-10 shrink-0 items-center justify-center rounded-xl text-lg;
   background-color: color-mix(in srgb, var(--habit-color) 18%, var(--color-surface));
   color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
 }

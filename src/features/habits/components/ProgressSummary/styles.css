@@ -1,7 +1,7 @@
 @reference "../../../../index.css";
 
 .progress-summary {
-  @apply flex min-w-0 flex-col rounded-lg border border-solid border-outline-variant bg-surface px-4 py-3 text-on-surface shadow-1 transition-colors duration-200 ease-out;
+  @apply flex min-w-0 flex-col rounded-xl border border-solid border-outline-variant bg-surface px-4 py-3 text-on-surface shadow-1 transition-colors duration-200 ease-out;
 
   &:hover {
     @apply border-outline;
@@ -9,7 +9,7 @@
 }
 
 .progress-summary__bar {
-  @apply flex w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-2 rounded-md border-0 bg-transparent p-0 text-left text-on-surface;
+  @apply flex w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-2 rounded-lg border-0 bg-transparent p-0 text-left text-on-surface;
 
   &:focus:not(:focus-visible) {
     @apply outline-none;
@@ -63,10 +63,10 @@
 }
 
 .progress-summary__track {
-  @apply block h-1.5 w-full overflow-hidden rounded-full bg-surface-container-high;
+  @apply block h-1.5 w-full overflow-hidden rounded-xs bg-surface-container-high;
 }
 
 /* Width comes from --progress (0%..100%), set on the track */
 .progress-summary__fill {
-  @apply block h-full w-(--progress) rounded-full bg-primary transition-[width] duration-300 ease-out;
+  @apply block h-full w-(--progress) rounded-xs bg-primary transition-[width] duration-300 ease-out;
 }

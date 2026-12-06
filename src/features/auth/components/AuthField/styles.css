@@ -9,7 +9,7 @@
 }
 
 .auth-field__input {
-  @apply block h-14 w-full appearance-none rounded-md border-2 border-solid border-outline bg-transparent px-4 pt-5 pb-1.5 text-base text-on-surface outline-none;
+  @apply block h-14 w-full appearance-none rounded-lg border-2 border-solid border-outline bg-transparent px-4 pt-5 pb-1.5 text-base text-on-surface outline-none;
   transition: border-color var(--sito-ui-motion-duration-normal)
     var(--sito-ui-motion-easing-standard);
 

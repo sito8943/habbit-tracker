@@ -1,7 +1,7 @@
 @reference "../../../../index.css";
 
 .goal-progress {
-  @apply flex flex-col gap-2.5 rounded-md bg-surface-variant p-4;
+  @apply flex flex-col gap-2.5 rounded-xl bg-surface-variant p-4;
 }
 
 .goal-progress__head {
@@ -17,11 +17,11 @@
 }
 
 .goal-progress__track {
-  @apply block h-2 overflow-hidden rounded-full bg-heat-0;
+  @apply block h-2 overflow-hidden rounded-xs bg-heat-0;
 }
 
 .goal-progress__fill {
-  @apply block h-full rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none;
+  @apply block h-full rounded-xs transition-[width] duration-300 ease-out motion-reduce:transition-none;
   width: var(--goal-fill);
   background-color: color-mix(in srgb, var(--habit-color) 75%, var(--color-on-surface));
 }

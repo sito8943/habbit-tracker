@@ -1,8 +1,8 @@
 @reference "../../../../index.css";
 
-/* Card: radius 20, padding 24 (padding >= radius); inner panels radius 12 */
+/* Card: radius 16, padding 24 (padding >= radius); inner panels radius 12 */
 .selected-habit {
-  @apply flex flex-col gap-4 rounded-xl border border-solid border-outline-variant bg-surface p-6 shadow-1;
+  @apply flex flex-col gap-4 rounded-2xl border border-solid border-outline-variant bg-surface p-6 shadow-1;
 }
 
 .selected-habit__head {

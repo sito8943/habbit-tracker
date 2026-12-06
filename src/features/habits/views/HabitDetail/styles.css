@@ -72,7 +72,7 @@
 }
 
 .habit-detail__stat {
-  @apply flex flex-col gap-1 rounded-md bg-surface-variant p-4;
+  @apply flex flex-col gap-1 rounded-xl bg-surface-variant p-4;
 }
 
 .habit-detail__stat-value {
