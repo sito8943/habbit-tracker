@@ -100,7 +100,6 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
             {t("actions.cancel")}
           </Button>
         </div>
-        <p className="habit-dialog__later">{t("dialog.later")}</p>
       </div>
     </Dialog>
   );

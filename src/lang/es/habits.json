@@ -107,8 +107,7 @@
     "goalPlaceholder": "p. ej. 100 veces",
     "goalHint": "Un total que alcanzar.",
     "save": "Guardar hábito",
-    "saving": "Guardando...",
-    "later": "Podrás cambiarlo más tarde."
+    "saving": "Guardando..."
   },
   "frequencyField": {
     "legend": "Frecuencia",

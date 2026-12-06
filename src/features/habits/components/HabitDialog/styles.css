@@ -29,7 +29,3 @@
 .habit-dialog__actions {
   @apply flex flex-wrap justify-end gap-2;
 }
-
-.habit-dialog__later {
-  @apply m-0 text-right text-xs text-on-surface-variant;
-}
