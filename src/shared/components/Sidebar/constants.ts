@@ -1,16 +1,47 @@
-import { faCalendarDays, faCircleCheck } from "@fortawesome/free-solid-svg-icons";
+import {
+  faArrowRightFromBracket,
+  faArrowRightToBracket,
+  faCalendarDays,
+  faCircleCheck,
+  faGear,
+} from "@fortawesome/free-solid-svg-icons";
 import { AppRoute } from "../../utils/routes";
+import type { SidebarItem } from "./types";
 
-/** Highlight run of the section links (`fluidItem`) */
-export const SECTIONS_RUN = "sections";
-
-/** Translation keys (`common`) of the section labels */
-export const SECTION_LINKS = [
-  { labelKey: "sidebar.sections.today", to: AppRoute.Home, icon: faCircleCheck, end: true },
+export const SIDEBAR_ITEMS: SidebarItem[] = [
   {
-    labelKey: "sidebar.sections.calendar",
-    to: AppRoute.Calendar,
-    icon: faCalendarDays,
-    end: false,
+    id: "today",
+    labelKey: "sidebar.sections.today",
+    icon: faCircleCheck,
+    route: AppRoute.Home,
+    end: true,
   },
-] as const;
+  {
+    id: "calendar",
+    labelKey: "sidebar.sections.calendar",
+    icon: faCalendarDays,
+    route: AppRoute.Calendar,
+  },
+];
+
+export const SETTINGS_ITEM: SidebarItem = {
+  id: "settings",
+  labelKey: "sidebar.settings",
+  icon: faGear,
+  route: AppRoute.Settings,
+};
+
+export const SIGN_OUT_ITEM: SidebarItem = {
+  id: "sign-out",
+  labelKey: "account.signOut",
+  icon: faArrowRightFromBracket,
+  route: AppRoute.SignOut,
+};
+
+/** A guest leaves guest mode through the same route (the habits stay in this browser) */
+export const SIGN_IN_ITEM: SidebarItem = {
+  id: "sign-in",
+  labelKey: "account.signIn",
+  icon: faArrowRightToBracket,
+  route: AppRoute.SignOut,
+};

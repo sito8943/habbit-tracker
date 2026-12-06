@@ -5,7 +5,7 @@
   @apply min-h-dvh overflow-x-clip bg-background md:grid;
 
   @variant md {
-    grid-template-columns: var(--spacing-sidebar) minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
   }
 }
 
@@ -23,7 +23,7 @@
  * invisible too, so Tab skips its links; visibility flips after the slide.
  */
 .view__drawer {
-  @apply invisible fixed inset-y-0 left-0 z-40 w-72 -translate-x-full border-0 border-r border-solid border-outline-variant bg-surface shadow-8 transition-[transform,visibility] duration-300 ease-out data-[open=true]:visible data-[open=true]:translate-x-0 motion-reduce:transition-none md:visible md:sticky md:top-0 md:z-auto md:h-dvh md:w-auto md:max-w-none md:translate-x-0 md:bg-background md:shadow-none;
+  @apply invisible fixed inset-y-0 left-0 z-40 w-72 -translate-x-full border-0 border-r border-solid border-outline-variant bg-surface shadow-8 transition-[transform,visibility,width] duration-200 ease-out data-[open=true]:visible data-[open=true]:translate-x-0 motion-reduce:transition-none md:visible md:sticky md:top-0 md:z-auto md:h-dvh md:w-64 md:max-w-none md:translate-x-0 md:bg-background md:shadow-none md:data-[collapsed=true]:w-16;
 }
 
 .view__close {

@@ -1,12 +1,15 @@
 @reference "../../../index.css";
 
-/* relative + isolate: the gliding highlight sits behind the links, inside the column */
 .sidebar {
-  @apply relative isolate flex h-full flex-col gap-6 overflow-y-auto px-4 pt-7 pb-5;
+  @apply flex h-full flex-col gap-6 overflow-x-hidden overflow-y-auto px-4 pt-7 pb-5 transition-[padding] duration-200 ease-out motion-reduce:transition-none;
+}
+
+.sidebar__header {
+  @apply flex items-center justify-between gap-2;
 }
 
 .sidebar__brand {
-  @apply flex items-center gap-3 self-start rounded-sm px-2 text-tertiary no-underline;
+  @apply flex min-w-0 items-center gap-3 rounded-sm px-2 text-tertiary no-underline;
 
   &:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
@@ -14,26 +17,76 @@
 }
 
 .sidebar__mark {
-  @apply h-9 w-auto;
+  @apply h-9 w-auto shrink-0;
 }
 
 .sidebar__name {
-  @apply font-display text-3xl leading-none;
+  @apply truncate font-display text-3xl leading-none;
+}
+
+/* The collapse toggle only exists beside the desktop column */
+.sidebar__toggle {
+  @apply hidden shrink-0 md:inline-flex;
 }
 
 .sidebar__nav {
-  @apply flex flex-col gap-0.5;
+  @apply flex flex-col gap-1;
 }
 
-.sidebar__heading {
-  @apply m-0 px-4 pb-1 font-sans text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+.sidebar__footer {
+  @apply mt-auto flex flex-col gap-1 border-0 border-t border-solid border-outline-variant pt-4;
 }
 
-/* The open section: color and background (aria-current from NavLink). Hover: the highlight. */
+/* Active: primary-container background and a bar on the sidebar's left padding edge (aria-current from NavLink) */
 .sidebar__link {
-  @apply flex min-h-11 items-center gap-3 rounded-md px-4 text-sm font-medium text-on-surface-variant no-underline transition-colors duration-200 ease-out aria-[current=page]:bg-primary-container aria-[current=page]:text-on-primary-container data-hovered:text-on-surface;
+  @apply relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface-variant no-underline transition-colors duration-200 ease-out hover:bg-surface-variant hover:text-on-surface aria-[current=page]:bg-primary-container aria-[current=page]:text-on-primary-container motion-reduce:transition-none;
+
+  &::before {
+    content: "";
+    @apply absolute top-1/2 -left-4 h-6 w-1 -translate-y-1/2 rounded-r bg-primary opacity-0 transition-opacity duration-200 ease-out;
+  }
+
+  &[aria-current="page"]::before {
+    @apply opacity-100;
+  }
 
   &:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+.sidebar__icon {
+  @apply shrink-0;
+}
+
+.sidebar__label {
+  @apply truncate;
+}
+
+/* Collapsed (md+): icons only. Labels stay readable by screen readers (sr-only). */
+@variant md {
+  .sidebar[data-collapsed="true"] {
+    @apply px-2;
+
+    .sidebar__header {
+      @apply flex-col;
+    }
+
+    .sidebar__brand {
+      @apply px-0;
+    }
+
+    .sidebar__name,
+    .sidebar__label {
+      @apply sr-only;
+    }
+
+    .sidebar__link {
+      @apply justify-center;
+
+      &::before {
+        @apply -left-2;
+      }
+    }
   }
 }
