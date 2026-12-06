@@ -2,7 +2,7 @@ import { faChartColumn, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button as SitoButton } from "@sito/ui";
 import { Link } from "react-router";
-import { Button } from "../../../../shared/components/Button";
+import { Button, IconButton } from "../../../../shared/components/Button";
 import { getHabitRoute } from "../../../../shared/utils/routes";
 import { useSelectedHabit } from "../../hooks";
 import { HabitTile } from "../HabitTile";
@@ -22,22 +22,31 @@ const SelectedHabitCard = () => {
           <h2 className="selected-habit__name">{habit.name}</h2>
           <p className="selected-habit__frequency">{habit.frequencyLabel}</p>
         </div>
+        <IconButton
+          color="error"
+          className="selected-habit__delete"
+          aria-label={
+            isDeletingHabit ? SELECTED_HABIT_CARD_TEXT.deleting : SELECTED_HABIT_CARD_TEXT.delete
+          }
+          disabled={isSyncing}
+          onClick={onDelete}
+        >
+          <FontAwesomeIcon icon={faTrash} />
+        </IconButton>
       </div>
       <dl className="selected-habit__stats">
         <div className="selected-habit__stat">
-          <dt className="selected-habit__stat-label">{SELECTED_HABIT_CARD_TEXT.streak}</dt>
+          <dt className="selected-habit__stat-label">
+            {SELECTED_HABIT_CARD_TEXT.streak} ({habit.streakUnit})
+          </dt>
           <dd className="selected-habit__stat-value">{habit.streak}</dd>
-          <dd className="selected-habit__stat-caption">{habit.streakUnit}</dd>
         </div>
         <div className="selected-habit__stat">
           <dt className="selected-habit__stat-label">{SELECTED_HABIT_CARD_TEXT.bestStreak}</dt>
           <dd className="selected-habit__stat-value">{habit.bestStreak}</dd>
-          <dd className="selected-habit__stat-caption">
-            {SELECTED_HABIT_CARD_TEXT.bestStreakCaption}
-          </dd>
         </div>
       </dl>
-      <div className="selected-habit__cta">
+      <div className="selected-habit__actions">
         <Button
           variant={habit.logged ? "outlined" : "filled"}
           color={habit.logged ? "secondary" : "primary"}
@@ -47,28 +56,17 @@ const SelectedHabitCard = () => {
         >
           {habit.actionLabel}
         </Button>
-        <p className="selected-habit__hint">{habit.actionHint}</p>
+        <SitoButton
+          as={Link}
+          to={getHabitRoute(habit.id)}
+          variant="outlined"
+          color="primary"
+          className="selected-habit__details"
+        >
+          <FontAwesomeIcon icon={faChartColumn} />
+          {SELECTED_HABIT_CARD_TEXT.openDetails}
+        </SitoButton>
       </div>
-      <SitoButton
-        as={Link}
-        to={getHabitRoute(habit.id)}
-        variant="outlined"
-        color="primary"
-        className="selected-habit__details"
-      >
-        <FontAwesomeIcon icon={faChartColumn} />
-        {SELECTED_HABIT_CARD_TEXT.openDetails}
-      </SitoButton>
-      <Button
-        variant="text"
-        color="error"
-        className="selected-habit__delete"
-        disabled={isSyncing}
-        onClick={onDelete}
-      >
-        <FontAwesomeIcon icon={faTrash} />
-        {isDeletingHabit ? SELECTED_HABIT_CARD_TEXT.deleting : SELECTED_HABIT_CARD_TEXT.delete}
-      </Button>
     </aside>
   );
 };

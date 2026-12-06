@@ -1,11 +1,11 @@
 @reference "../../../index.css";
 
 .today {
-  @apply flex flex-col gap-6 pb-16;
+  @apply flex flex-col gap-6 pb-28;
 }
 
 .today__header {
-  @apply flex flex-wrap items-end gap-4;
+  @apply flex flex-col items-start gap-4 xl:flex-row xl:items-end xl:justify-between;
 }
 
 .today__titles {
@@ -13,7 +13,7 @@
 }
 
 .today__title {
-  @apply m-0 text-6xl leading-none;
+  @apply m-0 text-5xl leading-none;
 }
 
 .today__date {

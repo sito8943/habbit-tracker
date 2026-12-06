@@ -17,6 +17,6 @@ export type UseProgressSummaryResult = {
   streak: number;
   expanded: boolean;
   toggleExpanded: () => void;
-  /** Columns are weeks (Monday first), oldest first */
+  /** Consecutive days, oldest first, the last one is today */
   heat: HeatCell[];
 };

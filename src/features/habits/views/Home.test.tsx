@@ -33,6 +33,9 @@ describe("Home view", () => {
 
     expect(await screen.findByText("1/2 done", {}, { timeout: 10_000 })).toBeInTheDocument();
     expect(screen.getByText("50%")).toBeInTheDocument();
+    // The heatmap lives inside the summary card: 26 columns x 4 rows in jsdom
+    const card = screen.getByRole("button", { name: /1\/2 done/ }).closest(".progress-summary");
+    expect(card?.querySelectorAll(".compact-heatmap__grid .heatmap__cell")).toHaveLength(104);
     expect(screen.getByRole("checkbox", { name: "Mark Read as done" })).toBeChecked();
     expect(screen.getByRole("checkbox", { name: "Mark Workout as done" })).not.toBeChecked();
     expect(screen.getByRole("button", { name: "New habit" })).toBeInTheDocument();

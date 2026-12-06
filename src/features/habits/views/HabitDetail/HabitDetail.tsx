@@ -83,7 +83,11 @@ const HabitDetail = () => {
               </h2>
               <span className="habit-detail__completed">{habit.completedLabel}</span>
             </div>
-            <Heatmap cells={habit.heat} ariaLabel={HABIT_DETAIL_VIEW_TEXT.heatAriaLabel} />
+            <Heatmap
+              cells={habit.heat}
+              ariaLabel={HABIT_DETAIL_VIEW_TEXT.heatAriaLabel}
+              isCompact={true}
+            />
           </section>
           <WeeklyActivity bars={habit.bars} weeks={WEEKLY_ACTIVITY_WEEKS} />
         </div>
@@ -113,7 +117,6 @@ const HabitDetail = () => {
             >
               {habit.actionLabel}
             </Button>
-            <p className="habit-detail__hint">{habit.actionHint}</p>
           </div>
         </aside>
       </div>

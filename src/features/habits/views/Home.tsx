@@ -44,8 +44,8 @@ const Home = () => {
             {TODAY_TEXT.backToToday}
           </Button>
         )}
+        <DayStrip />
       </header>
-      <DayStrip />
       <div className="today__columns">
         <div className="today__main">
           {isEmpty ? null : <ProgressSummary />}

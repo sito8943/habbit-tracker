@@ -37,7 +37,6 @@ export type HabitDetailViewModel = {
   goal: HabitGoalProgress | null;
   loggedToday: boolean;
   actionLabel: string;
-  actionHint: string;
 };
 
 export type UseHabitDetailResult = {

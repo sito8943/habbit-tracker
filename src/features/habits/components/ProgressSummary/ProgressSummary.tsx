@@ -1,16 +1,17 @@
 import { faChevronDown, faFire } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useId } from "react";
-import { useProgressSummary } from "../../hooks";
-import { Heatmap } from "../Heatmap";
+import { useHeatmapColumns, useProgressSummary } from "../../hooks";
+import { CompactHeatmap } from "../CompactHeatmap";
 import { PROGRESS_TEXT } from "./constants";
 import { getProgressStyle } from "./utils";
 import "./styles.css";
 
-/** Done count of the selected day; opens the 26-week heatmap */
+/** Done count of the selected day; opens the day heatmap */
 const ProgressSummary = () => {
+  const { ref, columns } = useHeatmapColumns<HTMLDivElement>();
   const { doneCount, total, percent, streak, expanded, toggleExpanded, heat } =
-    useProgressSummary();
+    useProgressSummary(columns);
   const heatmapId = useId();
 
   return (
@@ -24,6 +25,7 @@ const ProgressSummary = () => {
       >
         <span className="progress-summary__count">{PROGRESS_TEXT.done(doneCount, total)}</span>
         <span className="progress-summary__percent">{PROGRESS_TEXT.percent(percent)}</span>
+        <span className="progress-summary__spacer" />
         {streak > 0 ? (
           <span className="progress-summary__streak">
             <FontAwesomeIcon icon={faFire} />
@@ -35,8 +37,16 @@ const ProgressSummary = () => {
           <span className="progress-summary__fill" />
         </span>
       </button>
-      <div id={heatmapId} hidden={!expanded}>
-        {expanded ? <Heatmap cells={heat} /> : null}
+      <div
+        id={heatmapId}
+        className="progress-summary__collapse"
+        data-expanded={expanded}
+        inert={!expanded}
+        aria-hidden={!expanded}
+      >
+        <div ref={ref} className="progress-summary__heatmap">
+          <CompactHeatmap cells={heat} columns={columns} />
+        </div>
       </div>
     </div>
   );

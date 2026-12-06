@@ -29,6 +29,10 @@
   }
 }
 
+.heatmap__cell--compact {
+  @apply rounded-full;
+}
+
 .heatmap__cell--today {
   @apply outline-2 outline-offset-1 outline-status-today outline-solid;
 }

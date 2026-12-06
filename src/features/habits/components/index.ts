@@ -1,3 +1,4 @@
+export { CompactHeatmap } from "./CompactHeatmap";
 export { DayStrip } from "./DayStrip";
 export { DeleteHabitDialog } from "./DeleteHabitDialog";
 export { GoalProgress } from "./GoalProgress";
