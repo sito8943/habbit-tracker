@@ -9,14 +9,13 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 - Styling: Tailwind through semantic classes (`className="habit-card"`), styles in a `styles.css` next to the component with `@reference "<path>/index.css";` + `@apply`. No utility lists inline in JSX. BEM names prefixed by the component (`habit-card__title`, `habit-card--done`).
 - Don't add `*.module.css` files.
 - Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off (styles are written without it).
-- Tokens are the FocusHabit design system roles (https://claude.ai/artifact/JeGmkQgD4axPYpVW8GKxxz): `background`, `surface`, `on-surface-variant`, `primary`, `tertiary`, `outline`… with a dark theme (system, or `data-theme` on `<html>`). Keep contrast ≥ 4.5:1 text, ≥ 3:1 borders/icons.
+- Tokens are the FocusHabit design system roles: `background`, `surface`, `on-surface-variant`, `primary`, `tertiary`, `outline`… with a dark theme (system, or `data-theme` on `<html>`). Keep contrast ≥ 4.5:1 text, ≥ 3:1 borders/icons.
 - Primitives come from `@sito/ui` (exact version; CSS in the `sito-ui` layer, themed in `src/index.css`): Button, IconButton, Dialog, Toast… Don't hand-roll them.
 - `@apply` uses tokens (`bg-primary`, `bg-surface`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
 - Env: `VITE_AUTH_URL` (sito-auth, default http://localhost:8081), `VITE_API_URL` (habits API, default http://localhost:8085) in `.env` (see `.env.example`); never commit `.env`.
 
 ## Context (always)
 
-- Design artifacts (`read_artifact`, `read_file`, `list_files` on claude.ai designs) are read only by a subagent that returns a short spec (layout, tokens, texts, states); never in the main session.
 - Implementation, exploration (`cat` of folders) and test/build runs go to subagents (`Agent`, model `sonnet`); the main session plans, reviews diffs and decides.
 
 ## On-demand docs
