@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { useTheme, type ThemeMode } from "../../../../shared/providers/Theme";
+import type { ThemeMode } from "@sito/app-core";
+import { useTheme } from "@sito/app-core/react";
 import { OptionGroup } from "../OptionGroup";
 import { SettingsSection } from "../SettingsSection";
 

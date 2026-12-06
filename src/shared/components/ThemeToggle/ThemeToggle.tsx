@@ -2,7 +2,7 @@ import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton, Tooltip } from "@sito/ui";
 import { useTranslation } from "react-i18next";
-import { useTheme } from "../../providers/Theme";
+import { useTheme } from "@sito/app-core/react";
 import type { ThemeToggleProps } from "./types";
 
 const ThemeToggle = ({ tooltipSide = "bottom" }: ThemeToggleProps) => {
