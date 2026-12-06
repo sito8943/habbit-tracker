@@ -1,9 +1,4 @@
-import type {
-  HttpClient,
-  RefreshedTokens,
-  SessionListener,
-  SessionManager,
-} from "../../../../shared/lib/http";
+import type { HttpClient, RefreshedTokens, SessionListener, SessionManager } from "@sito/app-core";
 
 import type { AuthUser } from "../../models";
 

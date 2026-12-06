@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { isHttpError } from "../../../../shared/lib/http";
+import { isHttpError } from "@sito/app-core";
 import { useApiManager } from "../../../../shared/providers/Api";
 import type { Account } from "../../models";
 import { AccountContext } from "./AccountContext";

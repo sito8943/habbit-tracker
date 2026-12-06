@@ -1,6 +1,7 @@
 import { env } from "../../../../config/env";
+import { SESSION_STORAGE_KEY } from "../../../../features/auth/constants";
 import { UserApiClient } from "../../../../features/auth/services";
-import { HttpClient, SessionManager } from "../../http";
+import { HttpClient, SessionManager } from "@sito/app-core";
 import type { ApiManagerOptions } from "./types";
 
 /**
@@ -17,7 +18,7 @@ export class ApiManager {
   constructor(options: ApiManagerOptions = {}) {
     const { authUrl = env.authUrl, apiUrl = env.apiUrl, fetchFn } = options;
 
-    this.session = new SessionManager();
+    this.session = new SessionManager({ storageKey: SESSION_STORAGE_KEY });
     const authHttp = new HttpClient({ baseUrl: authUrl, session: this.session, fetchFn });
     this.http = new HttpClient({ baseUrl: apiUrl, session: this.session, fetchFn });
     this.user = new UserApiClient(authHttp, this.session);

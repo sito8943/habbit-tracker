@@ -1,7 +1,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
-import { isHttpError } from "../../../../shared/lib/http";
+import { isHttpError } from "@sito/app-core";
 import { useApiManager } from "../../../../shared/providers/Api";
 import { AppRoute } from "../../../../shared/utils/routes";
 import { getAuthErrorMessage } from "../../utils";

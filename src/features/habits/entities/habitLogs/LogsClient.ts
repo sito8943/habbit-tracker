@@ -1,4 +1,4 @@
-import type { HttpClient } from "../../../../shared/lib/http";
+import type { HttpClient } from "@sito/app-core";
 import { fetchAllPages, parseIdList } from "../../../../shared/lib/api";
 import type { LogEntry } from "../../models";
 import { LOGS_BATCH_PATH, LOGS_PATH } from "./constants";
