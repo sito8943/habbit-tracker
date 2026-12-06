@@ -25,6 +25,7 @@
     "@fortawesome/free-solid-svg-icons": "^7.0.0",
     "@fortawesome/react-fontawesome": "0.2.3",
     "@sito/app-core": "0.1.0-alpha.1",
+    "@sito/feature-usage": "0.1.0-alpha.4",
     "@sito/ui": "0.12.0",
     "@tanstack/react-query": "^5.90.21",
     "clsx": "^2.1.1",

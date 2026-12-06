@@ -1,6 +1,6 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
-import { createQueryClient } from "../lib/query/queryClient";
+import { createQueryClient } from "@sito/app-core/react";
 import { AccountProvider } from "../../features/auth/providers/AccountProvider";
 import { HabitsProvider } from "../../features/habits/providers/Habits";
 import { ApiProvider } from "./Api";
