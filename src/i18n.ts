@@ -22,7 +22,7 @@ export default createI18n({
     en: { common: enCommon, auth: enAuth, habits: enHabits, calendar: enCalendar },
     es: { common: esCommon, auth: esAuth, habits: esHabits, calendar: esCalendar },
   },
-  namespaces: [...namespaces],
+  namespaces,
   defaultNS: DEFAULT_NAMESPACE,
   fallbackLng: FALLBACK_LANGUAGE,
   supportedLngs: Object.values(Language),
