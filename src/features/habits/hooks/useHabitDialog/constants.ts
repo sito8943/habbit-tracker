@@ -2,7 +2,9 @@ import { HabitFrequency } from "../../models";
 
 /** Frequencies that take a number */
 export type CountedFrequency =
-  typeof HabitFrequency.Interval | typeof HabitFrequency.Week | typeof HabitFrequency.Month;
+  | typeof HabitFrequency.Interval
+  | typeof HabitFrequency.Week
+  | typeof HabitFrequency.Month;
 
 /** Allowed range and starting value of each counted frequency (every 1 day is "Every day") */
 export const COUNTED_FREQUENCY_LIMITS: Record<
