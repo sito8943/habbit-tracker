@@ -9,7 +9,7 @@
 }
 
 .sidebar__brand {
-  @apply flex min-w-0 items-center gap-3 rounded-sm px-2 text-tertiary no-underline;
+  @apply flex min-w-0 items-center gap-3 rounded-lg px-2 text-tertiary no-underline;
 
   &:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;

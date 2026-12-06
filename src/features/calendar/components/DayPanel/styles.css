@@ -17,7 +17,7 @@
 }
 
 .day-panel__stat {
-  @apply flex items-center gap-4 rounded-md bg-surface-variant p-4;
+  @apply flex items-center gap-4 rounded-xl bg-surface-variant p-4;
 }
 
 .day-panel__count {
@@ -34,7 +34,7 @@
 
 /* --habit-color is set per row */
 .day-panel__habit {
-  @apply flex items-center gap-3.5 rounded-lg border border-solid border-outline-variant bg-surface py-2.5 pr-3 pl-3 shadow-1;
+  @apply flex items-center gap-3.5 rounded-xl border border-solid border-outline-variant bg-surface py-2.5 pr-3 pl-3 shadow-1;
 }
 
 .day-panel__name {

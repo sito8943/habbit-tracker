@@ -2,7 +2,7 @@
 
 /* Panel: radius 16, padding 24 (padding >= radius) */
 .weekly-activity {
-  @apply flex flex-col gap-4 rounded-lg bg-surface-variant p-6;
+  @apply flex flex-col gap-4 rounded-2xl bg-surface-variant p-6;
 }
 
 .weekly-activity__title {
@@ -27,7 +27,7 @@
 }
 
 .weekly-activity__bar {
-  @apply block min-h-2 w-full rounded-full transition-[height] duration-300 ease-out motion-reduce:transition-none;
+  @apply block min-h-2 w-full rounded-sm transition-[height] duration-300 ease-out motion-reduce:transition-none;
   height: var(--bar-fill);
   background-color: color-mix(in srgb, var(--habit-color) 75%, var(--color-on-surface));
 }
