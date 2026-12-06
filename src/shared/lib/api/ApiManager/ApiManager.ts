@@ -1,6 +1,6 @@
 import { env } from "../../../../config/env";
 import { SESSION_STORAGE_KEY } from "../../../../features/auth/constants";
-import { UserApiClient } from "../../../../features/auth/services";
+import { UserApiClient } from "@sito/app-core";
 import { HttpClient, SessionManager } from "@sito/app-core";
 import type { ApiManagerOptions } from "./types";
 

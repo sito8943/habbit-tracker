@@ -1,3 +1,3 @@
 export { AccountProvider } from "./AccountProvider";
-export { useAccount } from "./useAccount";
-export type { AccountContextValue, AccountProviderProps } from "./types";
+export { useAccount } from "@sito/app-core/react";
+export type { AccountContextValue } from "@sito/app-core/react";
