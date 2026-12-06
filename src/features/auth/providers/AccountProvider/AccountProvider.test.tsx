@@ -5,8 +5,8 @@ import { ApiManager } from "../../../../shared/lib/api";
 import { ApiProvider } from "../../../../shared/providers/Api";
 import { TEST_ACCOUNT } from "../../../../test/renderWithProviders";
 import { AccountProvider } from "./AccountProvider";
-import { useAccount } from "./useAccount";
-import type { AccountContextValue } from "./types";
+import { useAccount } from "./index";
+import type { AccountContextValue } from "./index";
 
 describe("AccountProvider", () => {
   it("clears the query cache on sign-out", async () => {

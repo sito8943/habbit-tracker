@@ -1,3 +1,4 @@
+import { createI18n } from "@sito/app-core";
 import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
@@ -14,32 +15,16 @@ import esCalendar from "./lang/es/calendar.json";
 import esCommon from "./lang/es/common.json";
 import esHabits from "./lang/es/habits.json";
 
-void i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources: {
-      en: { common: enCommon, auth: enAuth, habits: enHabits, calendar: enCalendar },
-      es: { common: esCommon, auth: esAuth, habits: esHabits, calendar: esCalendar },
-    },
-    ns: namespaces,
-    defaultNS: DEFAULT_NAMESPACE,
-    fallbackLng: FALLBACK_LANGUAGE,
-    supportedLngs: Object.values(Language),
-    load: "languageOnly",
-    interpolation: { escapeValue: false },
-    detection: {
-      order: ["localStorage", "navigator"],
-      lookupLocalStorage: LANGUAGE_STORAGE_KEY,
-      caches: ["localStorage"],
-    },
-  });
-
-/** Screen readers and the browser spell checker read the page language */
-const setDocumentLanguage = (language: string) => {
-  document.documentElement.lang = language;
-};
-i18n.on("languageChanged", setDocumentLanguage);
-if (i18n.resolvedLanguage) setDocumentLanguage(i18n.resolvedLanguage);
-
-export default i18n;
+export default createI18n({
+  i18n,
+  use: [LanguageDetector, initReactI18next],
+  resources: {
+    en: { common: enCommon, auth: enAuth, habits: enHabits, calendar: enCalendar },
+    es: { common: esCommon, auth: esAuth, habits: esHabits, calendar: esCalendar },
+  },
+  namespaces,
+  defaultNS: DEFAULT_NAMESPACE,
+  fallbackLng: FALLBACK_LANGUAGE,
+  supportedLngs: Object.values(Language),
+  detection: { order: ["localStorage", "navigator"], storageKey: LANGUAGE_STORAGE_KEY },
+});

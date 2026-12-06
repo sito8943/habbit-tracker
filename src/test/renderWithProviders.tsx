@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { render, type RenderOptions } from "@testing-library/react";
 import type { ReactElement } from "react";
-import type { Account } from "../features/auth/models";
+import type { Account } from "@sito/app-core";
 import { AppProviders } from "../providers";
 import type { ApiManager } from "../shared/lib/api";
 

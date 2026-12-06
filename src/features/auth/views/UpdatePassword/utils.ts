@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { AuthRouteQueryParam } from "../../../../shared/utils/routes";
 
-import { RECOVERY_TOKEN_TYPE, type ResetPasswordRequest } from "../../services";
+import { RECOVERY_TOKEN_TYPE, type ResetPasswordRequest } from "@sito/app-core";
 
 import { MIN_PASSWORD_LENGTH } from "../../constants";
 import { ACCESS_TOKEN_PARAMS } from "./constants";

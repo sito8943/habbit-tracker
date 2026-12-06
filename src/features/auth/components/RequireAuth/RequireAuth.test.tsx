@@ -6,7 +6,7 @@ import { ApiManager } from "../../../../shared/lib/api";
 import { ApiProvider } from "../../../../shared/providers/Api";
 import { TEST_ACCOUNT, createTestQueryClient } from "../../../../test/renderWithProviders";
 import { AccountProvider } from "../../providers/AccountProvider";
-import type { Account } from "../../models";
+import type { Account } from "@sito/app-core";
 import RequireAuth from "./RequireAuth";
 
 const renderGuard = (initialAccount?: Account) =>

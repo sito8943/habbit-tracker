@@ -1,11 +1,11 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
-import { createQueryClient } from "../lib/query/queryClient";
+import { createQueryClient, ThemeProvider } from "@sito/app-core/react";
 import { AccountProvider } from "../../features/auth/providers/AccountProvider";
 import { HabitsProvider } from "../../features/habits/providers/Habits";
 import { ApiProvider } from "./Api";
 import { SidebarProvider } from "./Sidebar";
-import { ThemeProvider } from "./Theme";
+import { THEME_STORAGE_KEY } from "./constants";
 import type { AppProvidersProps } from "./types";
 
 export const AppProviders = ({
@@ -17,7 +17,7 @@ export const AppProviders = ({
   const [resolvedQueryClient] = useState(() => queryClient ?? createQueryClient());
 
   return (
-    <ThemeProvider>
+    <ThemeProvider storageKey={THEME_STORAGE_KEY} attribute="data-theme">
       <QueryClientProvider client={resolvedQueryClient}>
         <ApiProvider manager={apiManager}>
           <AccountProvider initialAccount={initialAccount}>

@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { isHttpError, NETWORK_ERROR_STATUS } from "../../shared/lib/http";
+import { isHttpError, NETWORK_ERROR_STATUS } from "@sito/app-core";
 
 /**
  * @param error - caught value

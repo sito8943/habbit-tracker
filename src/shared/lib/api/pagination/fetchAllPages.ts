@@ -1,4 +1,4 @@
-import type { HttpClient } from "../../http";
+import type { HttpClient } from "@sito/app-core";
 import { MAX_PAGE_SIZE, MAX_PAGES } from "./constants";
 import type { FetchAllPagesOptions } from "./types";
 import { parsePage } from "./utils";

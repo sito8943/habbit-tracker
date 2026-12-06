@@ -1,4 +1,4 @@
-import type { QueryParams } from "../../http";
+import type { QueryParams } from "@sito/app-core";
 
 export interface Page<T> {
   items: T[];

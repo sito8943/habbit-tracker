@@ -1,4 +1,4 @@
-import type { HttpClient } from "../../../../shared/lib/http";
+import type { HttpClient } from "@sito/app-core";
 import { fetchAllPages, parseIdList } from "../../../../shared/lib/api";
 import type { Habit } from "../../models";
 import { HABITS_BATCH_PATH, HABITS_PATH } from "./constants";

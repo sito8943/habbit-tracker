@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import type { Account } from "../../features/auth/models";
+import type { Account } from "@sito/app-core";
 import type { ApiManager } from "../lib/api";
 
 export type AppProvidersProps = {
