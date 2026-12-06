@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { createHabitStyle, HABIT_LIST_TEXT } from "../../../habits/hooks";
+import { useTranslation } from "react-i18next";
+import { createHabitStyle } from "../../../habits/hooks";
 import { useHabitsContext } from "../../../habits/providers/Habits";
 import { getActiveHabits, isLogged, parseDate, today } from "../../../habits/utils/habits";
 import { DATE_FORMAT, WEEKDAY_FORMAT } from "./constants";
@@ -8,6 +9,9 @@ import { getDaySummary } from "./utils";
 
 /** The selected day: its habits, which ones got done, and the toggle to log them */
 export const useDayPanel = (): UseDayPanelResult => {
+  const { t, i18n } = useTranslation("calendar");
+  const { t: tHabits } = useTranslation("habits");
+  const language = i18n.resolvedLanguage;
   const { habits, logs, selectedDate, toggleLog, error, isSyncing } = useHabitsContext();
 
   const items = useMemo(
@@ -16,21 +20,21 @@ export const useDayPanel = (): UseDayPanelResult => {
         id: habit.id,
         name: habit.name,
         logged: isLogged(logs, habit.id, selectedDate),
-        checkLabel: HABIT_LIST_TEXT.markDone(habit.name),
+        checkLabel: tHabits("list.markDone", { name: habit.name }),
         style: createHabitStyle(habit.color),
       })),
-    [habits, logs, selectedDate]
+    [habits, logs, selectedDate, tHabits]
   );
 
   const date = parseDate(selectedDate);
   const done = items.filter((habit) => habit.logged).length;
 
   return {
-    weekday: date.toLocaleDateString(undefined, WEEKDAY_FORMAT),
-    dateLabel: date.toLocaleDateString(undefined, DATE_FORMAT),
+    weekday: date.toLocaleDateString(language, WEEKDAY_FORMAT),
+    dateLabel: date.toLocaleDateString(language, DATE_FORMAT),
     done,
     total: items.length,
-    summary: getDaySummary(done, items.length),
+    summary: getDaySummary(done, items.length, t),
     habits: items,
     isPast: selectedDate < today(),
     error,

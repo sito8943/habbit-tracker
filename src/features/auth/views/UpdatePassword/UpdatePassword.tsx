@@ -1,35 +1,36 @@
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../../shared/components";
 import { AppRoute } from "../../../../shared/utils/routes";
 import { AuthForm, AuthLink, PasswordField } from "../../components";
-import { UPDATE_PASSWORD_TEXT } from "./constants";
 import { useUpdatePassword } from "./useUpdatePassword";
 
 const UpdatePassword = () => {
+  const { t } = useTranslation("auth");
   const { values, errors, formError, isDone, isSubmitting, handleChange, handleSubmit } =
     useUpdatePassword();
 
   return (
     <AuthForm
-      title={UPDATE_PASSWORD_TEXT.title}
+      title={t("updatePassword.title")}
       onSubmit={(event) => void handleSubmit(event)}
       error={formError}
-      success={isDone ? UPDATE_PASSWORD_TEXT.sent : null}
+      success={isDone ? t("updatePassword.sent") : null}
       actions={
         <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
-          {isSubmitting ? UPDATE_PASSWORD_TEXT.submitting : UPDATE_PASSWORD_TEXT.submit}
+          {isSubmitting ? t("updatePassword.submitting") : t("updatePassword.submit")}
         </Button>
       }
       footer={
         <p>
-          {UPDATE_PASSWORD_TEXT.backQuestion}{" "}
-          <AuthLink to={AppRoute.Auth}>{UPDATE_PASSWORD_TEXT.backLink}</AuthLink>
+          {t("updatePassword.backQuestion")}{" "}
+          <AuthLink to={AppRoute.Auth}>{t("updatePassword.backLink")}</AuthLink>
         </p>
       }
     >
       <PasswordField
         name="password"
         autoComplete="new-password"
-        label={UPDATE_PASSWORD_TEXT.password}
+        label={t("updatePassword.password")}
         value={values.password}
         onChange={handleChange}
         error={errors.password}
@@ -38,7 +39,7 @@ const UpdatePassword = () => {
       <PasswordField
         name="confirmPassword"
         autoComplete="new-password"
-        label={UPDATE_PASSWORD_TEXT.confirmPassword}
+        label={t("fields.confirmPassword")}
         value={values.confirmPassword}
         onChange={handleChange}
         error={errors.confirmPassword}

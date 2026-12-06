@@ -1,20 +1,21 @@
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useId } from "react";
+import { useTranslation } from "react-i18next";
 import { createHabitStyle } from "../../hooks";
 import { HABIT_COLORS } from "../../utils/constants";
-import { HABIT_COLOR_FIELD_TEXT } from "./constants";
 import type { HabitColorFieldProps } from "./types";
 import "./styles.css";
 
 /** Swatches to pick the habit colour (a radio group) */
 const HabitColorField = ({ value, onSelect }: HabitColorFieldProps) => {
+  const { t } = useTranslation("habits");
   const legendId = useId();
 
   return (
     <fieldset className="habit-color-field">
       <legend id={legendId} className="habit-color-field__legend">
-        {HABIT_COLOR_FIELD_TEXT.legend}
+        {t("colors.legend")}
       </legend>
       <div role="radiogroup" aria-labelledby={legendId} className="habit-color-field__swatches">
         {HABIT_COLORS.map((color) => {
@@ -25,7 +26,7 @@ const HabitColorField = ({ value, onSelect }: HabitColorFieldProps) => {
               type="button"
               role="radio"
               aria-checked={checked}
-              aria-label={color.name}
+              aria-label={t(`colors.names.${color.key}`)}
               className="habit-color-field__swatch"
               style={createHabitStyle(color.value)}
               onClick={() => onSelect(color.value)}

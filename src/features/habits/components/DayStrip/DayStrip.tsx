@@ -1,14 +1,15 @@
 import clsx from "clsx";
+import { useTranslation } from "react-i18next";
 import { useDayStrip } from "../../hooks";
-import { DAY_STRIP_TEXT } from "./constants";
 import "./styles.css";
 
 /** Week of the selected day; picking a day shows and logs that day */
 const DayStrip = () => {
+  const { t } = useTranslation("habits");
   const { days, onPick } = useDayStrip();
 
   return (
-    <nav className="day-strip" aria-label={DAY_STRIP_TEXT.ariaLabel}>
+    <nav className="day-strip" aria-label={t("today.dayStrip")}>
       {days.map((day) => (
         <button
           key={day.date}

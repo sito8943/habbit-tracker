@@ -1,12 +1,13 @@
 import { faArrowRightFromBracket, faArrowRightToBracket } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button, IconButton, Tooltip } from "@sito/ui";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useAccount } from "../../../features/auth/providers/AccountProvider";
 import { AppRoute } from "../../utils/routes";
 import { Avatar } from "../Avatar";
+import { LanguageToggle } from "../LanguageToggle";
 import { ThemeToggle } from "../ThemeToggle";
-import { SIDEBAR_ACCOUNT_TEXT } from "./constants";
 import type { SidebarAccountProps } from "./types";
 import "./styles.css";
 
@@ -16,11 +17,12 @@ import "./styles.css";
  * this browser) beside the theme switch.
  */
 const SidebarAccount = ({ onNavigate }: SidebarAccountProps) => {
+  const { t } = useTranslation();
   const { account, isGuest } = useAccount();
 
   if (isGuest) {
     return (
-      <section className="sidebar-account" aria-label={SIDEBAR_ACCOUNT_TEXT.ariaLabel}>
+      <section className="sidebar-account" aria-label={t("account.ariaLabel")}>
         <Button
           as={Link}
           to={AppRoute.SignOut}
@@ -30,8 +32,9 @@ const SidebarAccount = ({ onNavigate }: SidebarAccountProps) => {
           className="sidebar-account__sign-in"
         >
           <FontAwesomeIcon icon={faArrowRightToBracket} fixedWidth />
-          {SIDEBAR_ACCOUNT_TEXT.signIn}
+          {t("account.signIn")}
         </Button>
+        <LanguageToggle tooltipSide="top" />
         <ThemeToggle tooltipSide="top" />
       </section>
     );
@@ -40,20 +43,21 @@ const SidebarAccount = ({ onNavigate }: SidebarAccountProps) => {
   const name = account.user?.email ?? "";
 
   return (
-    <section className="sidebar-account" aria-label={SIDEBAR_ACCOUNT_TEXT.ariaLabel}>
+    <section className="sidebar-account" aria-label={t("account.ariaLabel")}>
       <div className="sidebar-account__main">
         <Avatar name={name} />
         <span className="sidebar-account__name">{name}</span>
       </div>
+      <LanguageToggle tooltipSide="top" />
       <ThemeToggle tooltipSide="top" />
-      <Tooltip label={SIDEBAR_ACCOUNT_TEXT.signOut} side="top" align="end">
+      <Tooltip label={t("account.signOut")} side="top" align="end">
         <IconButton
           as={Link}
           to={AppRoute.SignOut}
           onClick={onNavigate}
           className="sidebar-account__action"
           icon={<FontAwesomeIcon icon={faArrowRightFromBracket} />}
-          aria-label={SIDEBAR_ACCOUNT_TEXT.signOut}
+          aria-label={t("account.signOut")}
         />
       </Tooltip>
     </section>

@@ -1,16 +1,18 @@
 import { useCallback, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { AppRoute, RouteParam } from "../../../../shared/utils/routes";
 import { useHabitsContext } from "../../providers/Habits";
 import { getBestStreak, getLoggedDays, getStreak, today } from "../../utils/habits";
 import { createHabitStyle } from "../useHabitList";
-import { getActionText, SELECTED_HABIT_TEXT } from "../useSelectedHabit";
-import { HABIT_DETAIL_TEXT, HABIT_HEAT_WEEKS, WEEKLY_ACTIVITY_WEEKS } from "./constants";
+import { getActionText } from "../useSelectedHabit";
+import { HABIT_HEAT_WEEKS, WEEKLY_ACTIVITY_WEEKS } from "./constants";
 import type { HabitDetailViewModel, UseHabitDetailResult } from "./types";
 import { buildHabitHeat, getGoalProgress, getHabitSubtitle, getWeekdayBars } from "./utils";
 
 /** The habit from the route, its history and stats, plus today's action and delete */
 export const useHabitDetail = (): UseHabitDetailResult => {
+  const { t } = useTranslation("habits");
   const params = useParams();
   const habitId = Number(params[RouteParam.HabitId]);
   const navigate = useNavigate();
@@ -30,26 +32,23 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     const streak = getStreak(logs, found.id, todayDate);
     const bestStreak = getBestStreak(logs, found.id);
     const loggedToday = logged.has(todayDate);
-    const action = getActionText({
-      logged: loggedToday,
-      isToday: true,
-    });
+    const action = getActionText({ logged: loggedToday, isToday: true }, t);
     return {
       id: found.id,
       name: found.name,
-      subtitle: getHabitSubtitle(found),
+      subtitle: getHabitSubtitle(found, t),
       style: createHabitStyle(found.color),
       heat,
-      completedLabel: HABIT_DETAIL_TEXT.completedDays(completed),
-      bars: getWeekdayBars(logged, todayDate, WEEKLY_ACTIVITY_WEEKS),
+      completedLabel: t("detail.completedDays", { count: completed }),
+      bars: getWeekdayBars(logged, todayDate, WEEKLY_ACTIVITY_WEEKS, t),
       streak,
-      streakUnit: SELECTED_HABIT_TEXT.days(streak),
+      streakUnit: t("detail.streakUnit", { count: streak }),
       bestStreak,
       goal: getGoalProgress(found.goal, logged.size),
       loggedToday,
       actionLabel: action,
     };
-  }, [found, logs]);
+  }, [found, logs, t]);
 
   const onToggleToday = useCallback(() => {
     if (found) toggleLog(found.id, today());

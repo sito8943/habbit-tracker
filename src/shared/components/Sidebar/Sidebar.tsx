@@ -1,11 +1,12 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router";
 import { FLUID_HIGHLIGHT_CLASS, fluidItem, useFluidHover } from "../../hooks/useFluidHover";
 import { AppRoute } from "../../utils/routes";
 import { APP_NAME } from "../Logo/constants";
 import { LogoMark } from "../LogoMark";
 import { SidebarAccount } from "../SidebarAccount";
-import { SECTION_LINKS, SECTIONS_RUN, SIDEBAR_TEXT } from "./constants";
+import { SECTION_LINKS, SECTIONS_RUN } from "./constants";
 import type { SidebarProps } from "./types";
 import "./styles.css";
 
@@ -14,6 +15,7 @@ import "./styles.css";
  * on hover (`useFluidHover`). `onNavigate` closes the mobile drawer.
  */
 const Sidebar = ({ onNavigate }: SidebarProps) => {
+  const { t } = useTranslation();
   const fluid = useFluidHover<HTMLDivElement>();
 
   return (
@@ -23,14 +25,14 @@ const Sidebar = ({ onNavigate }: SidebarProps) => {
         to={AppRoute.Home}
         onClick={onNavigate}
         className="sidebar__brand"
-        aria-label={SIDEBAR_TEXT.home}
+        aria-label={t("sidebar.home")}
       >
         <LogoMark className="sidebar__mark" />
         <span className="sidebar__name">{APP_NAME}</span>
       </Link>
-      <nav className="sidebar__nav" aria-label={SIDEBAR_TEXT.ariaLabel}>
-        <h2 className="sidebar__heading">{SIDEBAR_TEXT.heading}</h2>
-        {SECTION_LINKS.map(({ label, to, icon, end }) => (
+      <nav className="sidebar__nav" aria-label={t("sidebar.ariaLabel")}>
+        <h2 className="sidebar__heading">{t("sidebar.heading")}</h2>
+        {SECTION_LINKS.map(({ labelKey, to, icon, end }) => (
           <NavLink
             key={to}
             to={to}
@@ -40,7 +42,7 @@ const Sidebar = ({ onNavigate }: SidebarProps) => {
             className="sidebar__link"
           >
             <FontAwesomeIcon icon={icon} fixedWidth />
-            {label}
+            {t(labelKey)}
           </NavLink>
         ))}
       </nav>

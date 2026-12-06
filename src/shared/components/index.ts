@@ -1,5 +1,6 @@
 export * from "./Avatar";
 export * from "./Button";
+export * from "./LanguageToggle";
 export * from "./Logo";
 export * from "./LogoMark";
 export * from "./Sidebar";

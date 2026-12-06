@@ -1,0 +1,30 @@
+{
+  "sidebar": {
+    "ariaLabel": "Navegación principal",
+    "home": "Focus Habit, ir a Hoy",
+    "heading": "Hábitos",
+    "sections": {
+      "today": "Hoy",
+      "calendar": "Calendario"
+    }
+  },
+  "theme": {
+    "toDark": "Cambiar al tema oscuro",
+    "toLight": "Cambiar al tema claro"
+  },
+  "language": {
+    "switchTo": "Cambiar a {{language}}"
+  },
+  "account": {
+    "ariaLabel": "Cuenta",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión"
+  },
+  "splash": {
+    "loading": "Cargando Focus Habit"
+  },
+  "layout": {
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  }
+}

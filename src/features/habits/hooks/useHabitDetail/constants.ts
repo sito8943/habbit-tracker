@@ -9,7 +9,5 @@ export const WEEKLY_ACTIVITY_WEEKS = 12;
 /** A single habit is either done or not on a day: done days use the darkest heat token */
 export const LOGGED_HEAT_LEVEL: HeatLevel = 4;
 
-export const HABIT_DETAIL_TEXT = {
-  completedDays: (count: number) => (count === 1 ? "1 day completed" : `${count} days completed`),
-  separator: " · ",
-} as const;
+/** Joins the frequency and the time in the subtitle */
+export const HABIT_SUBTITLE_SEPARATOR = " · ";

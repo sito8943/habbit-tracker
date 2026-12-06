@@ -1,6 +1,7 @@
 import { faArrowLeft, faPen, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
+import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router";
 import { Button } from "../../../../shared/components/Button";
 import { AppRoute } from "../../../../shared/utils/routes";
@@ -13,11 +14,11 @@ import {
   WeeklyActivity,
 } from "../../components";
 import { useHabitDetail, WEEKLY_ACTIVITY_WEEKS } from "../../hooks";
-import { HABIT_DETAIL_VIEW_TEXT } from "./constants";
 import "./styles.css";
 
 /** One habit: its last 6 months, weekly activity, streaks, goal and today's action */
 const HabitDetail = () => {
+  const { t } = useTranslation("habits");
   const {
     habit,
     source,
@@ -44,7 +45,7 @@ const HabitDetail = () => {
           as={Link}
           to={AppRoute.Home}
           icon={<FontAwesomeIcon icon={faArrowLeft} />}
-          aria-label={HABIT_DETAIL_VIEW_TEXT.back}
+          aria-label={t("detail.back")}
         />
         <div className="habit-detail__identity">
           <HabitTile className="habit-detail__tile" />
@@ -61,7 +62,7 @@ const HabitDetail = () => {
             onClick={openEdit}
           >
             <FontAwesomeIcon icon={faPen} />
-            {HABIT_DETAIL_VIEW_TEXT.edit}
+            {t("detail.edit")}
           </Button>
           <Button
             variant="outlined"
@@ -70,7 +71,7 @@ const HabitDetail = () => {
             onClick={askDelete}
           >
             <FontAwesomeIcon icon={faTrash} />
-            {HABIT_DETAIL_VIEW_TEXT.delete}
+            {t("detail.delete")}
           </Button>
         </div>
       </header>
@@ -79,31 +80,25 @@ const HabitDetail = () => {
           <section className="habit-detail__history" aria-labelledby="habit-detail-history">
             <div className="habit-detail__history-head">
               <h2 id="habit-detail-history" className="habit-detail__label">
-                {HABIT_DETAIL_VIEW_TEXT.history}
+                {t("detail.history")}
               </h2>
               <span className="habit-detail__completed">{habit.completedLabel}</span>
             </div>
-            <Heatmap
-              cells={habit.heat}
-              ariaLabel={HABIT_DETAIL_VIEW_TEXT.heatAriaLabel}
-              isCompact={true}
-            />
+            <Heatmap cells={habit.heat} ariaLabel={t("detail.heatAriaLabel")} isCompact={true} />
           </section>
           <WeeklyActivity bars={habit.bars} weeks={WEEKLY_ACTIVITY_WEEKS} />
         </div>
         <aside className="habit-detail__side">
-          <dl className="habit-detail__stats" aria-label={HABIT_DETAIL_VIEW_TEXT.stats}>
+          <dl className="habit-detail__stats" aria-label={t("detail.stats")}>
             <div className="habit-detail__stat">
-              <dt className="habit-detail__label">{HABIT_DETAIL_VIEW_TEXT.streak}</dt>
+              <dt className="habit-detail__label">{t("detail.streak")}</dt>
               <dd className="habit-detail__stat-value">{habit.streak}</dd>
               <dd className="habit-detail__stat-caption">{habit.streakUnit}</dd>
             </div>
             <div className="habit-detail__stat">
-              <dt className="habit-detail__label">{HABIT_DETAIL_VIEW_TEXT.bestStreak}</dt>
+              <dt className="habit-detail__label">{t("detail.bestStreak")}</dt>
               <dd className="habit-detail__stat-value">{habit.bestStreak}</dd>
-              <dd className="habit-detail__stat-caption">
-                {HABIT_DETAIL_VIEW_TEXT.bestStreakCaption}
-              </dd>
+              <dd className="habit-detail__stat-caption">{t("detail.bestStreakCaption")}</dd>
             </div>
           </dl>
           {habit.goal ? <GoalProgress goal={habit.goal} /> : null}

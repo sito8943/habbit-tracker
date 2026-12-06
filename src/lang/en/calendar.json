@@ -1,0 +1,32 @@
+{
+  "view": {
+    "today": "Today",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "monthLabel": "Month"
+  },
+  "grid": {
+    "ariaLabel": "Days of the month",
+    "legend": {
+      "allDone": "All done",
+      "someDone": "Some done",
+      "selected": "Selected",
+      "today": "Today"
+    }
+  },
+  "day": {
+    "label": "{{date}}, {{done}} of {{total}} done",
+    "labelUpcoming": "{{date}}, upcoming"
+  },
+  "panel": {
+    "ariaLabel": "Selected day",
+    "habitsLabel": "Habits of the day",
+    "pastNote": "Changes to past days update your streaks.",
+    "summary": {
+      "noHabits": "No habits on this day",
+      "allDone": "Every habit done",
+      "noneDone": "Nothing logged",
+      "someDone": "Habits done"
+    }
+  }
+}

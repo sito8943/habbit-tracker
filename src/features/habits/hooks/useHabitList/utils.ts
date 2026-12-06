@@ -1,21 +1,22 @@
+import type { TFunction } from "i18next";
 import type { CSSProperties } from "react";
 import type { Habit, LogEntry } from "../../models";
 import { getStreak, isLogged } from "../../utils/habits";
-import { HABIT_LIST_TEXT } from "./constants";
 import type { HabitListItemViewModel } from "./types";
 
 /** Habit color as a CSS variable, so styles.css decides where it goes */
 export const createHabitStyle = (habitColor: string): CSSProperties =>
   ({ "--habit-color": habitColor }) as CSSProperties;
 
-export const getStreakLabel = (streak: number): string =>
-  streak > 0 ? HABIT_LIST_TEXT.streak(streak) : HABIT_LIST_TEXT.noStreak;
+export const getStreakLabel = (streak: number, t: TFunction<"habits">): string =>
+  streak > 0 ? t("streak", { count: streak }) : t("list.noStreak");
 
 export const mapHabitToListItem = (
   habit: Habit,
   logs: LogEntry[],
   selectedDate: string,
-  selectedHabitId: number | null
+  selectedHabitId: number | null,
+  t: TFunction<"habits">
 ): HabitListItemViewModel => {
   const streak = getStreak(logs, habit.id);
   return {
@@ -23,10 +24,10 @@ export const mapHabitToListItem = (
     name: habit.name,
     time: habit.time,
     streak,
-    streakLabel: getStreakLabel(streak),
+    streakLabel: getStreakLabel(streak, t),
     logged: isLogged(logs, habit.id, selectedDate),
     selected: habit.id === selectedHabitId,
-    checkLabel: HABIT_LIST_TEXT.markDone(habit.name),
+    checkLabel: t("list.markDone", { name: habit.name }),
     style: createHabitStyle(habit.color),
   };
 };

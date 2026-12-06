@@ -1,8 +1,9 @@
+import type { TFunction } from "i18next";
 import { AuthRouteQueryParam } from "../../../../shared/utils/routes";
 
 import { RECOVERY_TOKEN_TYPE, type ResetPasswordRequest } from "../../services";
 
-import { AUTH_ERROR_MESSAGES, MIN_PASSWORD_LENGTH } from "../../constants";
+import { MIN_PASSWORD_LENGTH } from "../../constants";
 import { ACCESS_TOKEN_PARAMS } from "./constants";
 import type { UpdatePasswordFormErrors, UpdatePasswordFormValues } from "./types";
 
@@ -59,17 +60,17 @@ export const getResetPasswordRequest = (
 
 /**
  * @param values - form values
+ * @param t - `auth` translator
  * @returns field errors; empty when the form is valid
  */
-export const validateUpdatePassword = ({
-  password,
-  confirmPassword,
-}: UpdatePasswordFormValues): UpdatePasswordFormErrors => {
+export const validateUpdatePassword = (
+  { password, confirmPassword }: UpdatePasswordFormValues,
+  t: TFunction<"auth">
+): UpdatePasswordFormErrors => {
   const errors: UpdatePasswordFormErrors = {};
-  if (!password) errors.password = AUTH_ERROR_MESSAGES.passwordRequired;
+  if (!password) errors.password = t("errors.passwordRequired");
   else if (password.length < MIN_PASSWORD_LENGTH)
-    errors.password = AUTH_ERROR_MESSAGES.passwordTooShort;
-  if (confirmPassword !== password)
-    errors.confirmPassword = AUTH_ERROR_MESSAGES.passwordsDoNotMatch;
+    errors.password = t("errors.passwordTooShort", { count: MIN_PASSWORD_LENGTH });
+  if (confirmPassword !== password) errors.confirmPassword = t("errors.passwordsDoNotMatch");
   return errors;
 };

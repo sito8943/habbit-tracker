@@ -1,12 +1,13 @@
+import { useTranslation } from "react-i18next";
 import { Navigate } from "react-router";
 import { Button } from "../../../../shared/components";
 import { AppRoute } from "../../../../shared/utils/routes";
 import { AuthField, AuthForm, AuthLink, PasswordField } from "../../components";
-import { SIGN_IN_TEXT } from "./constants";
 import { useSignIn } from "./useSignIn";
 import "./styles.css";
 
 const SignIn = () => {
+  const { t } = useTranslation("auth");
   const {
     values,
     errors,
@@ -24,23 +25,23 @@ const SignIn = () => {
 
   return (
     <AuthForm
-      title={SIGN_IN_TEXT.title}
+      title={t("signIn.title")}
       onSubmit={(event) => void handleSubmit(event)}
       error={formError}
       actions={
         <div className="sign-in__cta">
           <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
-            {isSubmitting ? SIGN_IN_TEXT.submitting : SIGN_IN_TEXT.submit}
+            {isSubmitting ? t("signIn.submitting") : t("signIn.submit")}
           </Button>
           <Button variant="outlined" disabled={isSubmitting} onClick={continueAsGuest}>
-            {SIGN_IN_TEXT.guest}
+            {t("signIn.guest")}
           </Button>
         </div>
       }
       footer={
         <p>
-          {SIGN_IN_TEXT.recoveryQuestion}{" "}
-          <AuthLink to={AppRoute.Recovery}>{SIGN_IN_TEXT.recoveryLink}</AuthLink>
+          {t("signIn.recoveryQuestion")}{" "}
+          <AuthLink to={AppRoute.Recovery}>{t("signIn.recoveryLink")}</AuthLink>
         </p>
       }
     >
@@ -48,7 +49,7 @@ const SignIn = () => {
         name="email"
         type="email"
         autoComplete="email"
-        label={SIGN_IN_TEXT.email}
+        label={t("fields.email")}
         value={values.email}
         onChange={handleChange}
         error={errors.email}
@@ -57,7 +58,7 @@ const SignIn = () => {
       <PasswordField
         name="password"
         autoComplete="current-password"
-        label={SIGN_IN_TEXT.password}
+        label={t("fields.password")}
         value={values.password}
         onChange={handleChange}
         error={errors.password}
@@ -71,7 +72,7 @@ const SignIn = () => {
           onChange={handleChange}
           disabled={isSubmitting}
         />
-        {SIGN_IN_TEXT.rememberMe}
+        {t("signIn.rememberMe")}
       </label>
     </AuthForm>
   );

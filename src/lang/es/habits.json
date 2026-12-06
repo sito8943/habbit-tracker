@@ -1,0 +1,166 @@
+{
+  "weekdays": {
+    "short": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "toggle": {
+      "mon": "Lu",
+      "tue": "Ma",
+      "wed": "Mi",
+      "thu": "Ju",
+      "fri": "Vi",
+      "sat": "Sá",
+      "sun": "Do"
+    },
+    "long": {
+      "mon": "Lunes",
+      "tue": "Martes",
+      "wed": "Miércoles",
+      "thu": "Jueves",
+      "fri": "Viernes",
+      "sat": "Sábado",
+      "sun": "Domingo"
+    }
+  },
+  "frequency": {
+    "daily": "Todos los días",
+    "weekdaysNone": "Ningún día elegido",
+    "interval_one": "Todos los días",
+    "interval_other": "Cada {{count}} días",
+    "week_one": "Una vez por semana",
+    "week_other": "{{count}} veces por semana",
+    "month_one": "Una vez al mes",
+    "month_other": "{{count}} veces al mes"
+  },
+  "streak_one": "Racha de {{count}} día",
+  "streak_other": "Racha de {{count}} días",
+  "actions": {
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "deleting": "Eliminando...",
+    "markToday": "Marcar hoy como hecho",
+    "markDay": "Marcar como hecho",
+    "undoToday": "Deshacer hoy",
+    "undoDay": "Deshacer"
+  },
+  "colors": {
+    "legend": "Color",
+    "names": {
+      "red": "Rojo",
+      "blue": "Azul",
+      "green": "Verde",
+      "orange": "Naranja",
+      "purple": "Morado",
+      "teal": "Turquesa"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "backToToday": "Volver a hoy",
+    "dayStrip": "Días de la semana"
+  },
+  "list": {
+    "ariaLabel": "Hábitos",
+    "empty": "Aún no tienes hábitos.",
+    "emptyHint": "Te lleva menos de un minuto. Podrás cambiarlo más tarde.",
+    "noStreak": "Aún sin racha",
+    "markDone": "Marcar {{name}} como hecho"
+  },
+  "fab": {
+    "label": "Nuevo hábito"
+  },
+  "progress": {
+    "done_one": "{{done}}/{{count}} hecho",
+    "done_other": "{{done}}/{{count}} hechos"
+  },
+  "selected": {
+    "ariaLabel": "Hábito seleccionado",
+    "streakLabel_one": "Racha (día)",
+    "streakLabel_other": "Racha (días)",
+    "bestStreak": "Mejor racha",
+    "openDetails": "Ver detalles",
+    "delete": "Eliminar hábito"
+  },
+  "deleteDialog": {
+    "title": "¿Eliminar «{{name}}»?",
+    "body": "Su historial también se eliminará. No se puede deshacer.",
+    "confirm": "Eliminar hábito"
+  },
+  "dialog": {
+    "titleNew": "Nuevo hábito",
+    "titleEdit": "Editar hábito",
+    "name": "Nombre",
+    "namePlaceholder": "p. ej. Leer 20 minutos",
+    "time": "Hora (opcional)",
+    "timeHint": "Ordena tu lista. Sin recordatorios.",
+    "goal": "Meta (opcional)",
+    "goalPlaceholder": "p. ej. 100 veces",
+    "goalHint": "Un total que alcanzar.",
+    "save": "Guardar hábito",
+    "saving": "Guardando..."
+  },
+  "frequencyField": {
+    "legend": "Frecuencia",
+    "options": {
+      "daily": "Todos los días",
+      "weekdays": "Algunos días de la semana",
+      "interval": "Cada pocos días",
+      "week": "Veces por semana",
+      "month": "Veces al mes"
+    },
+    "count": {
+      "interval": { "label": "Repetir cada N días", "hint": "De {{min}} a {{max}} días." },
+      "week": { "label": "Veces por semana", "hint": "De {{min}} a {{max}}." },
+      "month": { "label": "Veces al mes", "hint": "De {{min}} a {{max}}." }
+    }
+  },
+  "weekdayToggles": {
+    "ariaLabel": "Días de la semana",
+    "required": "Elige al menos un día."
+  },
+  "goal": {
+    "title": "Meta",
+    "count": "{{done}}/{{total}} veces",
+    "reached": "Meta alcanzada.",
+    "remaining_one": "Falta {{count}}.",
+    "remaining_other": "Faltan {{count}}.",
+    "ariaLabel": "Progreso de la meta"
+  },
+  "heatmap": {
+    "ariaLabel": "Proporción de hábitos hechos cada día en las últimas 26 semanas",
+    "compactAriaLabel": "Proporción de hábitos hechos cada día",
+    "less": "Menos",
+    "more": "Más"
+  },
+  "weekly": {
+    "title_one": "Actividad semanal · {{count}} semana",
+    "title_other": "Actividad semanal · {{count}} semanas",
+    "barLabel_one": "{{weekday}}: {{count}} vez",
+    "barLabel_other": "{{weekday}}: {{count}} veces"
+  },
+  "detail": {
+    "back": "Volver a Hoy",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "history": "Últimos 6 meses",
+    "heatAriaLabel": "Días en que se hizo este hábito en los últimos 6 meses",
+    "stats": "Rachas",
+    "streak": "Racha",
+    "streakUnit_one": "día",
+    "streakUnit_other": "días",
+    "bestStreak": "Mejor racha",
+    "bestStreakCaption": "Récord histórico",
+    "completedDays_one": "{{count}} día completado",
+    "completedDays_other": "{{count}} días completados"
+  }
+}

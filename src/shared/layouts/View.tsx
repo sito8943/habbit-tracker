@@ -2,11 +2,11 @@ import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
 import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router";
 import { Sidebar } from "../components";
 import { APP_NAME } from "../components/Logo/constants";
 import { useOutsidePointer } from "../hooks/useOutsidePointer";
-import { VIEW_TEXT } from "./constants";
 import "./styles.css";
 
 /**
@@ -15,6 +15,7 @@ import "./styles.css";
  * on (no scrim to tap first).
  */
 const View = () => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const drawerRef = useRef<HTMLElement>(null);
@@ -26,7 +27,7 @@ const View = () => {
         <IconButton
           icon={<FontAwesomeIcon icon={faBars} />}
           onClick={() => setOpen(true)}
-          aria-label={VIEW_TEXT.openMenu}
+          aria-label={t("layout.openMenu")}
           aria-expanded={open}
         />
         <span className="view__brand">{APP_NAME}</span>
@@ -36,7 +37,7 @@ const View = () => {
           <IconButton
             icon={<FontAwesomeIcon icon={faXmark} />}
             onClick={close}
-            aria-label={VIEW_TEXT.closeMenu}
+            aria-label={t("layout.closeMenu")}
           />
         </div>
         <Sidebar onNavigate={close} />

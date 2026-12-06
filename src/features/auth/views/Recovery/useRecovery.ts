@@ -1,10 +1,11 @@
+import { useTranslation } from "react-i18next";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { AppRoute, getAbsoluteRoute } from "../../../../shared/utils/routes";
-import { AUTH_ERROR_MESSAGES } from "../../constants";
 import { useApiManager } from "../../../../shared/providers/Api";
 import { getAuthErrorMessage } from "../../utils";
 
 export const useRecovery = () => {
+  const { t } = useTranslation("auth");
   const { user } = useApiManager();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>();
@@ -19,7 +20,7 @@ export const useRecovery = () => {
     setFormError(null);
     setIsSent(false);
     if (!email.trim()) {
-      setEmailError(AUTH_ERROR_MESSAGES.emailRequired);
+      setEmailError(t("errors.emailRequired"));
       return;
     }
     setEmailError(undefined);
@@ -29,7 +30,7 @@ export const useRecovery = () => {
       await user.forgotPassword(email.trim(), getAbsoluteRoute(AppRoute.UpdatePassword));
       setIsSent(true);
     } catch (error) {
-      setFormError(getAuthErrorMessage(error));
+      setFormError(getAuthErrorMessage(error, t));
     } finally {
       setIsSubmitting(false);
     }

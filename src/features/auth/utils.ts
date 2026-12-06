@@ -1,12 +1,13 @@
+import type { TFunction } from "i18next";
 import { isHttpError, NETWORK_ERROR_STATUS } from "../../shared/lib/http";
-import { AUTH_ERROR_MESSAGES } from "./constants";
 
 /**
  * @param error - caught value
- * @returns a readable message for the user
+ * @param t - `auth` translator
+ * @returns a readable message for the user (server messages pass through)
  */
-export const getAuthErrorMessage = (error: unknown): string => {
-  if (isHttpError(error, NETWORK_ERROR_STATUS)) return AUTH_ERROR_MESSAGES.network;
+export const getAuthErrorMessage = (error: unknown, t: TFunction<"auth">): string => {
+  if (isHttpError(error, NETWORK_ERROR_STATUS)) return t("errors.network");
   if (isHttpError(error) && error.message) return error.message;
-  return AUTH_ERROR_MESSAGES.unknown;
+  return t("errors.unknown");
 };

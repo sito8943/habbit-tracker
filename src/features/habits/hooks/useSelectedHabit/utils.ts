@@ -1,12 +1,15 @@
-import { SELECTED_HABIT_TEXT } from "./constants";
+import type { TFunction } from "i18next";
 
 type ActionTextInput = {
   logged: boolean;
   isToday: boolean;
 };
 
-/** @returns the toggle button label for the selected day */
-export const getActionText = ({ logged, isToday }: ActionTextInput) => {
-  if (logged) return isToday ? SELECTED_HABIT_TEXT.undoToday : SELECTED_HABIT_TEXT.undoDay;
-  return isToday ? SELECTED_HABIT_TEXT.markToday : SELECTED_HABIT_TEXT.markDay;
+/**
+ * @param t - `habits` translator
+ * @returns the toggle button label for the selected day
+ */
+export const getActionText = ({ logged, isToday }: ActionTextInput, t: TFunction<"habits">) => {
+  if (logged) return isToday ? t("actions.undoToday") : t("actions.undoDay");
+  return isToday ? t("actions.markToday") : t("actions.markDay");
 };

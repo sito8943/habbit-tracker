@@ -9,14 +9,3 @@ export const ACCESS_TOKEN_PARAMS: readonly string[] = [
   AuthRouteQueryParam.AccessTokenLegacy,
   AuthRouteQueryParam.Token,
 ];
-
-export const UPDATE_PASSWORD_TEXT = {
-  title: "New password",
-  password: "New password",
-  confirmPassword: "Confirm password",
-  submit: "Update password",
-  submitting: "Updating...",
-  sent: "Password updated. Redirecting...",
-  backQuestion: "Changed your mind?",
-  backLink: "Back to sign in",
-} as const;
