@@ -1,52 +1,62 @@
+import { faAnglesLeft, faAnglesRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { IconButton } from "@sito/ui";
 import { useTranslation } from "react-i18next";
-import { Link, NavLink } from "react-router";
-import { FLUID_HIGHLIGHT_CLASS, fluidItem, useFluidHover } from "../../hooks/useFluidHover";
+import { Link } from "react-router";
+import { useAccount } from "../../../features/auth/providers/AccountProvider";
+import { useSidebar } from "../../providers/Sidebar";
 import { AppRoute } from "../../utils/routes";
 import { APP_NAME } from "../Logo/constants";
 import { LogoMark } from "../LogoMark";
-import { SidebarAccount } from "../SidebarAccount";
-import { SECTION_LINKS, SECTIONS_RUN } from "./constants";
+import { SIDEBAR_ITEMS } from "./constants";
+import SidebarNavItem from "./SidebarNavItem";
 import type { SidebarProps } from "./types";
+import { getFooterItems } from "./utils";
 import "./styles.css";
 
 /**
- * Brand, the sections and, at the bottom, the account. One highlight glides between the links
- * on hover (`useFluidHover`). `onNavigate` closes the mobile drawer.
+ * Brand and collapse toggle, the sections and, pushed down, Settings and Sign out (Sign in for a
+ * guest). Collapsing (md+) leaves icons only; the mobile drawer always shows labels.
+ * `onNavigate` closes the mobile drawer.
  */
 const Sidebar = ({ onNavigate }: SidebarProps) => {
   const { t } = useTranslation();
-  const fluid = useFluidHover<HTMLDivElement>();
+  const { isGuest } = useAccount();
+  const { collapsed, toggle } = useSidebar();
+  const toggleLabel = collapsed ? t("sidebar.expand") : t("sidebar.collapse");
 
   return (
-    <div ref={fluid.containerRef} {...fluid.handlers} className="sidebar">
-      <div ref={fluid.highlightRef} aria-hidden="true" className={FLUID_HIGHLIGHT_CLASS} />
-      <Link
-        to={AppRoute.Home}
-        onClick={onNavigate}
-        className="sidebar__brand"
-        aria-label={t("sidebar.home")}
-      >
-        <LogoMark className="sidebar__mark" />
-        <span className="sidebar__name">{APP_NAME}</span>
-      </Link>
+    <div className="sidebar" data-collapsed={collapsed}>
+      <div className="sidebar__header">
+        <Link
+          to={AppRoute.Home}
+          onClick={onNavigate}
+          className="sidebar__brand"
+          aria-label={t("sidebar.home")}
+        >
+          <LogoMark className="sidebar__mark" />
+          <span className="sidebar__name">{APP_NAME}</span>
+        </Link>
+        <IconButton
+          className="sidebar__toggle"
+          color="secondary"
+          onClick={toggle}
+          aria-label={toggleLabel}
+          aria-expanded={!collapsed}
+          icon={<FontAwesomeIcon icon={collapsed ? faAnglesRight : faAnglesLeft} />}
+          iconKey={collapsed ? "expand" : "collapse"}
+        />
+      </div>
       <nav className="sidebar__nav" aria-label={t("sidebar.ariaLabel")}>
-        <h2 className="sidebar__heading">{t("sidebar.heading")}</h2>
-        {SECTION_LINKS.map(({ labelKey, to, icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            onClick={onNavigate}
-            {...fluidItem(SECTIONS_RUN)}
-            className="sidebar__link"
-          >
-            <FontAwesomeIcon icon={icon} fixedWidth />
-            {t(labelKey)}
-          </NavLink>
+        {SIDEBAR_ITEMS.map((item) => (
+          <SidebarNavItem key={item.id} item={item} collapsed={collapsed} onNavigate={onNavigate} />
         ))}
       </nav>
-      <SidebarAccount onNavigate={onNavigate} />
+      <nav className="sidebar__footer" aria-label={t("sidebar.footerAriaLabel")}>
+        {getFooterItems(isGuest).map((item) => (
+          <SidebarNavItem key={item.id} item={item} collapsed={collapsed} onNavigate={onNavigate} />
+        ))}
+      </nav>
     </div>
   );
 };

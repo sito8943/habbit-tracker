@@ -4,7 +4,6 @@ export * from "./LanguageToggle";
 export * from "./Logo";
 export * from "./LogoMark";
 export * from "./Sidebar";
-export * from "./SidebarAccount";
 export * from "./Notice";
 export * from "./ThemeToggle";
 export * from "./SplashScreen";

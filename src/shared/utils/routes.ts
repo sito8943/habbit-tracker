@@ -1,6 +1,7 @@
 export const AppRoute = {
   Home: "/",
   Calendar: "/calendar",
+  Settings: "/settings",
   HabitDetail: "/habits/:habitId",
   Auth: "/auth",
   Recovery: "/auth/recovery",

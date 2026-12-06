@@ -7,6 +7,7 @@ import { Outlet } from "react-router";
 import { Sidebar } from "../components";
 import { APP_NAME } from "../components/Logo/constants";
 import { useOutsidePointer } from "../hooks/useOutsidePointer";
+import { useSidebar } from "../providers/Sidebar";
 import "./styles.css";
 
 /**
@@ -18,6 +19,7 @@ const View = () => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  const { collapsed } = useSidebar();
   const drawerRef = useRef<HTMLElement>(null);
   useOutsidePointer(drawerRef, open, close);
 
@@ -32,7 +34,7 @@ const View = () => {
         />
         <span className="view__brand">{APP_NAME}</span>
       </div>
-      <aside ref={drawerRef} className="view__drawer" data-open={open}>
+      <aside ref={drawerRef} className="view__drawer" data-open={open} data-collapsed={collapsed}>
         <div className="view__close">
           <IconButton
             icon={<FontAwesomeIcon icon={faXmark} />}

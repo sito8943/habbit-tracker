@@ -2,11 +2,14 @@
   "sidebar": {
     "ariaLabel": "Navegación principal",
     "home": "Focus Habit, ir a Hoy",
-    "heading": "Hábitos",
     "sections": {
       "today": "Hoy",
       "calendar": "Calendario"
-    }
+    },
+    "footerAriaLabel": "Navegación de cuenta",
+    "settings": "Ajustes",
+    "expand": "Expandir barra lateral",
+    "collapse": "Contraer barra lateral"
   },
   "theme": {
     "toDark": "Cambiar al tema oscuro",
@@ -26,5 +29,24 @@
   "layout": {
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "account": {
+      "title": "Cuenta",
+      "guest": "Modo invitado: tus hábitos se quedan en este navegador.",
+      "signIn": "Iniciar sesión"
+    },
+    "appearance": {
+      "title": "Apariencia",
+      "label": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Sistema"
+    },
+    "language": {
+      "title": "Idioma",
+      "label": "Idioma"
+    }
   }
 }

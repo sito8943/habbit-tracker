@@ -1,7 +1,8 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { vi } from "vitest";
 import { renderWithProviders } from "../../../test/renderWithProviders";
+import { SIDEBAR_STORAGE_KEY } from "../../providers/Sidebar/constants";
 import Sidebar from "./Sidebar";
 
 const renderSidebar = (
@@ -16,20 +17,41 @@ const renderSidebar = (
   );
 
 describe("Sidebar", () => {
-  it("links the sections, marks the current one and shows the account", () => {
+  beforeEach(() => localStorage.removeItem(SIDEBAR_STORAGE_KEY));
+
+  it("links the sections and marks the current one", () => {
     renderSidebar();
 
     expect(screen.getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Calendar" })).not.toHaveAttribute("aria-current");
-    expect(screen.getByRole("link", { name: "Sign out" })).toHaveAttribute("href", "/sign-out");
-    expect(screen.getByText("tester@example.com")).toBeInTheDocument();
+    expect(screen.queryByText("tester@example.com")).not.toBeInTheDocument();
   });
 
-  it("offers a guest a filled sign in", () => {
+  it("shows Settings and Sign out in the footer when signed in", () => {
+    renderSidebar();
+
+    const footer = screen.getByRole("navigation", { name: "Account navigation" });
+    expect(within(footer).getByRole("link", { name: "Settings" })).toHaveAttribute(
+      "href",
+      "/settings"
+    );
+    expect(within(footer).getByRole("link", { name: "Sign out" })).toHaveAttribute(
+      "href",
+      "/sign-out"
+    );
+    expect(within(footer).queryByRole("link", { name: "Sign in" })).not.toBeInTheDocument();
+  });
+
+  it("shows Sign in instead of Sign out for a guest", () => {
     renderSidebar({ account: { guest: true } });
 
-    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-out");
-    expect(screen.queryByRole("link", { name: "Sign out" })).not.toBeInTheDocument();
+    const footer = screen.getByRole("navigation", { name: "Account navigation" });
+    expect(within(footer).getByRole("link", { name: "Settings" })).toBeInTheDocument();
+    expect(within(footer).getByRole("link", { name: "Sign in" })).toHaveAttribute(
+      "href",
+      "/sign-out"
+    );
+    expect(within(footer).queryByRole("link", { name: "Sign out" })).not.toBeInTheDocument();
   });
 
   it("calls onNavigate when a link is followed", () => {
@@ -38,5 +60,28 @@ describe("Sidebar", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "Calendar" }));
     expect(onNavigate).toHaveBeenCalledOnce();
+  });
+
+  it("collapses, titles the rows and remembers the choice", () => {
+    const { unmount } = renderSidebar();
+    const toggle = screen.getByRole("button", { name: "Collapse sidebar" });
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: "Today" })).not.toHaveAttribute("title");
+
+    fireEvent.click(toggle);
+
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toHaveAttribute(
+      "aria-expanded",
+      "false"
+    );
+    expect(screen.getByRole("link", { name: "Today" })).toHaveAttribute("title", "Today");
+    expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBe("collapsed");
+
+    unmount();
+    renderSidebar();
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }));
+    expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBe("open");
   });
 });

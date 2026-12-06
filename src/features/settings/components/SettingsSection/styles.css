@@ -1,0 +1,13 @@
+@reference "../../../../index.css";
+
+.settings-section {
+  @apply flex flex-col gap-3 border-0 border-b border-solid border-outline-variant pb-6 last:border-b-0;
+}
+
+.settings-section__title {
+  @apply m-0 font-sans text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+.settings-section__body {
+  @apply flex flex-col items-start gap-3 text-sm text-on-surface;
+}
