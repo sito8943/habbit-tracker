@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { CategoryChipData } from "@/features/categories/models";
 import type { Habit } from "@/features/habits/models";
 import type { HeatCell } from "@/features/habits/hooks/useProgressSummary";
 
@@ -26,6 +27,8 @@ export type HabitDetailViewModel = {
   /** Frequency and time, e.g. "Every day · 08:00" */
   subtitle: string;
   style: CSSProperties;
+  /** Null when the habit has no category or it no longer exists */
+  category: CategoryChipData | null;
   /** Columns are weeks (Monday first), oldest first */
   heat: HeatCell[];
   completedLabel: string;

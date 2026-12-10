@@ -55,6 +55,7 @@ export const getInitialValues = (habit?: Habit): HabitFormValues => {
     time: "",
     goal: "",
     endDate: "",
+    categoryId: null,
     minEndDate: today(),
   };
   if (!habit) return base;
@@ -67,6 +68,7 @@ export const getInitialValues = (habit?: Habit): HabitFormValues => {
     time: habit.time ?? "",
     goal: habit.goal === undefined ? "" : String(habit.goal),
     endDate: habit.endDate ?? "",
+    categoryId: habit.categoryId ?? null,
     minEndDate: habit.startDate,
   };
   if (habit.frequency === HabitFrequency.Weekdays && habit.frequencyValue > 0) {
@@ -141,5 +143,6 @@ export const buildHabitFields = (values: HabitFormValues): HabitFields | null =>
     time: values.time === "" ? undefined : values.time,
     goal,
     endDate,
+    categoryId: values.categoryId ?? undefined,
   };
 };

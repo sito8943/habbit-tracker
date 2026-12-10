@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { useHabitList } from "@/features/habits/hooks";
+import { CategoryChip } from "@/features/categories/components/CategoryChip";
 import { Notice } from "@/shared/components/Notice";
 import { HabitCheck } from "@/features/habits/components/HabitCheck";
 import { HabitTile } from "@/features/habits/components/HabitTile";
@@ -46,6 +47,13 @@ const HabitList = () => {
               <span className="habit-row__name">{habit.name}</span>
               <span className="habit-row__sub">
                 {habit.time ? <span>{habit.time}</span> : null}
+                {habit.category ? (
+                  <CategoryChip
+                    name={habit.category.name}
+                    icon={habit.category.icon}
+                    color={habit.category.color}
+                  />
+                ) : null}
                 <span className="habit-row__streak">
                   {habit.streak > 0 ? <FontAwesomeIcon icon={faFire} /> : null}
                   {habit.streakLabel}

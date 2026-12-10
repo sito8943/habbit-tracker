@@ -118,6 +118,11 @@
     "save": "Guardar hábito",
     "saving": "Guardando..."
   },
+  "categoryField": {
+    "legend": "Categoría",
+    "none": "Sin categoría",
+    "empty": "Aún no tienes categorías. Añádelas en la página Categorías."
+  },
   "frequencyField": {
     "legend": "Frecuencia",
     "options": {

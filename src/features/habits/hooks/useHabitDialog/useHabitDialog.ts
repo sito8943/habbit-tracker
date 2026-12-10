@@ -1,4 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toCategoryChip } from "@/features/categories/models";
+import { useCategoriesContext } from "@/features/categories/providers/Categories";
+import { isSpanish } from "@/features/categories/utils";
 import type { HabitFrequency } from "@/features/habits/models";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import type { HabitFormValues, UseHabitDialogProps, UseHabitDialogResult } from "./types";
@@ -12,6 +16,13 @@ export const useHabitDialog = ({
 }: UseHabitDialogProps): UseHabitDialogResult => {
   const { addHabit, updateHabit, isCreatingHabit, isUpdatingHabit, saveError, clearSaveError } =
     useHabitsContext();
+  const { i18n } = useTranslation();
+  const { categories, isLoading: isLoadingCategories } = useCategoriesContext();
+  const spanish = isSpanish(i18n.resolvedLanguage);
+  const categoryOptions = useMemo(
+    () => categories.map((category) => toCategoryChip(category, spanish)),
+    [categories, spanish]
+  );
   const [values, setValues] = useState<HabitFormValues>(() => getInitialValues(habit));
   const [wasOpen, setWasOpen] = useState(open);
 
@@ -38,7 +49,14 @@ export const useHabitDialog = ({
   }, []);
 
   const isSaving = isCreatingHabit || isUpdatingHabit;
-  const fields = buildHabitFields(values);
+  // A category that no longer exists (deleted elsewhere) is dropped on save, like the mobile app
+  const knownCategoryId = categoryOptions.some((option) => option.id === values.categoryId)
+    ? values.categoryId
+    : null;
+  const fields = buildHabitFields({
+    ...values,
+    categoryId: isLoadingCategories ? values.categoryId : knownCategoryId,
+  });
 
   const onSubmit = useCallback(() => {
     if (!fields || isSaving) return;
@@ -47,7 +65,8 @@ export const useHabitDialog = ({
   }, [addHabit, fields, habit, isSaving, onClose, updateHabit]);
 
   return {
-    values,
+    values: { ...values, categoryId: isLoadingCategories ? values.categoryId : knownCategoryId },
+    categories: categoryOptions,
     isEdit: habit !== undefined,
     isSaving,
     canSave: fields !== null,
@@ -61,6 +80,7 @@ export const useHabitDialog = ({
     onTimeChange: (time) => update({ time }),
     onGoalChange: (goal) => update({ goal }),
     onEndDateChange: (endDate) => update({ endDate }),
+    onCategorySelect: (categoryId) => update({ categoryId }),
     onSubmit,
   };
 };

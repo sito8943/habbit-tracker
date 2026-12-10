@@ -191,4 +191,125 @@ describe("HabitDialog", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/name is taken/i);
     expect(onClose).not.toHaveBeenCalled();
   });
+
+  describe("category", () => {
+    const categories = [
+      { id: 1, name: "Health", color: "#2ecc71", icon: "heart-pulse" },
+      { id: 2, name: "Work", color: "#3498db" },
+    ];
+    const seedHabit = { id: 5, name: "Read", color: "#2ecc71", startDate: "2026-01-01" };
+
+    const renderEdit = (categoryId?: number) => {
+      const api = createMockApi({ categories, habits: [{ ...seedHabit, categoryId }] });
+      const onClose = vi.fn();
+      renderWithProviders(
+        <HabitDialog open habit={{ ...api.state.habits[0] }} onClose={onClose} />,
+        {
+          apiManager: api.apiManager,
+        }
+      );
+      return { ...api, onClose };
+    };
+
+    it("picks a category and sends it on create; none leaves it out", async () => {
+      const api = createMockApi({ categories });
+      const onClose = vi.fn();
+      renderWithProviders(<HabitDialog open onClose={onClose} />, { apiManager: api.apiManager });
+
+      const group = await screen.findByRole("radiogroup", { name: "Category" });
+      await within(group).findByRole("radio", { name: "Work" });
+      const none = within(group).getByRole("radio", { name: "No category" });
+      expect(none).toHaveAttribute("aria-checked", "true");
+      expect(
+        within(group)
+          .getAllByRole("radio")
+          .map((radio) => radio.textContent)
+      ).toEqual(["No category", "Health", "Work"]);
+
+      fireEvent.click(await within(group).findByRole("radio", { name: "Work" }));
+      expect(within(group).getByRole("radio", { name: "Work" })).toHaveAttribute(
+        "aria-checked",
+        "true"
+      );
+      expect(none).toHaveAttribute("aria-checked", "false");
+      fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Plan" } });
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      expect(api.requests.find((request) => request.path === "/habits/batch")?.body).toEqual([
+        expect.objectContaining({ categoryId: 2 }),
+      ]);
+    });
+
+    it("prefills the habit's category and saves a changed one", async () => {
+      const { requests, onClose } = renderEdit(1);
+
+      const health = await screen.findByRole("radio", { name: "Health" });
+      expect(health).toHaveAttribute("aria-checked", "true");
+      fireEvent.click(screen.getByRole("radio", { name: "Work" }));
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      expect(requests.find((request) => request.method === "PATCH")?.body).toEqual([
+        expect.objectContaining({ id: 5, categoryId: 2 }),
+      ]);
+    });
+
+    it("keeps the category when nothing changes", async () => {
+      const { requests, onClose } = renderEdit(1);
+
+      await screen.findByRole("radio", { name: "Health" });
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      expect(requests.find((request) => request.method === "PATCH")?.body).toEqual([
+        expect.objectContaining({ categoryId: 1 }),
+      ]);
+    });
+
+    it("sends categoryId null when cleared with No category", async () => {
+      const { requests, onClose, state } = renderEdit(1);
+
+      await screen.findByRole("radio", { name: "Health" });
+      fireEvent.click(screen.getByRole("radio", { name: "No category" }));
+      expect(screen.getByRole("radio", { name: "Health" })).toHaveAttribute(
+        "aria-checked",
+        "false"
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      const patch = requests.find((request) => request.method === "PATCH");
+      expect(patch?.body).toEqual([expect.objectContaining({ id: 5, categoryId: null })]);
+      expect(state.habits[0].categoryId).toBeNull();
+    });
+
+    it("treats a deleted category as none and drops it on save", async () => {
+      const api = createMockApi({ categories, habits: [{ ...seedHabit, categoryId: 99 }] });
+      const onClose = vi.fn();
+      renderWithProviders(
+        <HabitDialog open habit={{ ...api.state.habits[0] }} onClose={onClose} />,
+        {
+          apiManager: api.apiManager,
+        }
+      );
+
+      await screen.findByRole("radio", { name: "Health" });
+      expect(screen.getByRole("radio", { name: "No category" })).toHaveAttribute(
+        "aria-checked",
+        "true"
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      expect(api.requests.find((request) => request.method === "PATCH")?.body).toEqual([
+        expect.objectContaining({ categoryId: null }),
+      ]);
+    });
+
+    it("hints that there are no categories yet", async () => {
+      renderDialog();
+      expect(await screen.findByText(/No categories yet/)).toBeInTheDocument();
+    });
+  });
 });

@@ -1,6 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
+import { findCategoryChip } from "@/features/categories/models";
+import { useCategoriesContext } from "@/features/categories/providers/Categories";
+import { isSpanish } from "@/features/categories/utils";
 import { AppRoute, RouteParam } from "@/shared/utils/routes";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { getLoggedDays, today } from "@/features/habits/utils/habits";
@@ -13,7 +16,9 @@ import { buildHabitHeat, getGoalProgress, getHabitSubtitle, getWeekdayBars } fro
 
 /** The habit from the route, its history and stats, plus today's action and delete */
 export const useHabitDetail = (): UseHabitDetailResult => {
-  const { t } = useTranslation("habits");
+  const { t, i18n } = useTranslation("habits");
+  const { categories } = useCategoriesContext();
+  const spanish = isSpanish(i18n.resolvedLanguage);
   const params = useParams();
   const habitId = Number(params[RouteParam.HabitId]);
   const navigate = useNavigate();
@@ -39,6 +44,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
       name: found.name,
       subtitle: getHabitSubtitle(found, t),
       style: createHabitStyle(found.color),
+      category: findCategoryChip(categories, found.categoryId, spanish) ?? null,
       heat,
       completedLabel: t("detail.completedDays", { count: completed }),
       bars: getWeekdayBars(logged, todayDate, WEEKLY_ACTIVITY_WEEKS, t),
@@ -49,7 +55,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
       loggedToday,
       actionLabel: action,
     };
-  }, [found, logs, t]);
+  }, [found, logs, t, categories, spanish]);
 
   const onToggleToday = useCallback(() => {
     if (found) toggleLog(found.id, today());

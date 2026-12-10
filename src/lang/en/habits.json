@@ -118,6 +118,11 @@
     "save": "Save habit",
     "saving": "Saving..."
   },
+  "categoryField": {
+    "legend": "Category",
+    "none": "No category",
+    "empty": "No categories yet. Add some on the Categories page."
+  },
   "frequencyField": {
     "legend": "Frequency",
     "options": {

@@ -100,4 +100,24 @@ describe("HabitDetail view", () => {
 
     expect(await screen.findByText("Today view", {}, { timeout: 10_000 })).toBeInTheDocument();
   });
+
+  it("shows the category chip, and none when the category is gone", async () => {
+    const seed = {
+      categories: [{ id: 1, name: "Health", color: "#2ecc71" }],
+    };
+    renderDetail("/habits/1", {
+      ...seed,
+      habits: [{ id: 1, name: "Run", color: "#3498db", categoryId: 1 }],
+    });
+    expect(await screen.findByText("Health", undefined, { timeout: 10_000 })).toBeInTheDocument();
+  });
+
+  it("shows no chip for a deleted category", async () => {
+    renderDetail("/habits/1", {
+      categories: [{ id: 1, name: "Health", color: "#2ecc71" }],
+      habits: [{ id: 1, name: "Run", color: "#3498db", categoryId: 99 }],
+    });
+    await screen.findByRole("heading", { level: 1, name: "Run" }, { timeout: 10_000 });
+    expect(screen.queryByText("Health")).not.toBeInTheDocument();
+  });
 });

@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router";
+import { CategoryChip } from "@/features/categories/components/CategoryChip";
 import { Button } from "@/shared/components/Button";
 import { AppRoute } from "@/shared/utils/routes";
 import {
@@ -52,6 +53,14 @@ const HabitDetail = () => {
           <div className="habit-detail__titles">
             <h1 className="habit-detail__name">{habit.name}</h1>
             <p className="habit-detail__subtitle">{habit.subtitle}</p>
+            {habit.category ? (
+              <CategoryChip
+                name={habit.category.name}
+                icon={habit.category.icon}
+                color={habit.category.color}
+                className="habit-detail__category"
+              />
+            ) : null}
           </div>
         </div>
         <div className="habit-detail__actions">
