@@ -16,29 +16,36 @@
   @apply m-0 text-xs text-on-surface-variant;
 }
 
-/* Selected: strong border (>= 3:1 on the surface in both themes), no offset ring */
+/* The option is a bare button: selection is drawn on the chip itself, never as an outer ring */
 .habit-category-field__option {
-  @apply inline-flex max-w-full min-w-0 cursor-pointer items-center rounded-xl border-2 border-solid border-transparent bg-transparent p-0.5 transition-colors duration-200 ease-out;
-
-  &:hover {
-    @apply shadow-1;
-  }
+  @apply inline-flex max-w-full min-w-0 cursor-pointer items-center rounded-lg border-0 bg-transparent p-0;
 
   &:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
+}
 
-  &[aria-checked="true"] {
-    @apply border-on-surface;
+/* Selected category: border in its own color, mixed toward the text color for >= 3:1 in both themes */
+.habit-category-field__chip {
+  @apply border border-solid border-transparent px-3 py-2 text-sm transition-colors duration-200 ease-out;
+
+  .habit-category-field__option:hover & {
+    @apply shadow-1;
+  }
+
+  .habit-category-field__option[aria-checked="true"] & {
+    background-color: color-mix(in srgb, var(--category-color) 24%, var(--color-surface));
+    border-color: color-mix(in srgb, var(--category-color) 70%, var(--color-on-surface));
   }
 }
 
-.habit-category-field__chip {
-  @apply px-3 py-2 text-sm;
-}
-
+/* "No category": same selected look as the frequency chips */
 .habit-category-field__none {
-  @apply border-outline bg-surface px-3 py-2 text-sm font-medium text-on-surface;
+  @apply rounded-lg border border-solid border-outline bg-surface px-3 py-2 text-sm font-medium text-on-surface transition-colors duration-200 ease-out;
+
+  &:hover {
+    @apply shadow-1;
+  }
 
   &[aria-checked="true"] {
     @apply border-primary bg-primary-container text-on-primary-container;
