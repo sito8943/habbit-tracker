@@ -1,9 +1,9 @@
 import type { IconDefinition } from "@fortawesome/free-solid-svg-icons";
-import { CATEGORY_ICONS } from "./constants";
+import { getFaIcon } from "@/shared/lib/icons";
 
-/** @returns the icon for a Font Awesome name, or undefined when it is not one we ship */
+/** @returns the icon for a Font Awesome name, or undefined when the shared catalog lacks it */
 export const getCategoryIcon = (icon: string | undefined): IconDefinition | undefined =>
-  icon === undefined ? undefined : CATEGORY_ICONS[icon];
+  getFaIcon(icon);
 
 /** @returns the first letter, upper case ("?" for a blank name) */
 export const getInitial = (name: string): string => {
