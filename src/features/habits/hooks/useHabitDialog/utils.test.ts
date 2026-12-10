@@ -126,6 +126,36 @@ describe("buildHabitFields", () => {
       frequencyValue: 0,
       time: undefined,
       goal: undefined,
+      endDate: undefined,
+    });
+  });
+
+  it("keeps a valid end date and rejects one before the start", () => {
+    const min = values.minEndDate;
+    expect(buildHabitFields({ ...values, endDate: min })).toMatchObject({ endDate: min });
+    expect(
+      buildHabitFields({ ...values, minEndDate: "2026-05-02", endDate: "2026-05-01" })
+    ).toBeNull();
+  });
+
+  it("encodes weekdays_min as mask + times x 128, times within the chosen days", () => {
+    const v = { ...values, frequency: "weekdays_min" as const, weekdays: 0b0010101 };
+    expect(
+      buildHabitFields({ ...v, counts: { ...v.counts, weekdays_min: "2" } })?.frequencyValue
+    ).toBe(21 + 256);
+    expect(buildHabitFields({ ...v, counts: { ...v.counts, weekdays_min: "4" } })).toBeNull();
+  });
+
+  it("prefills weekdays_min days, times and end date from the habit", () => {
+    expect(
+      getInitialValues(
+        habit({ frequency: "weekdays_min", frequencyValue: 21 + 256, endDate: "2026-06-01" })
+      )
+    ).toMatchObject({
+      weekdays: 21,
+      counts: { weekdays_min: "2" },
+      endDate: "2026-06-01",
+      minEndDate: "2026-01-01",
     });
   });
 

@@ -10,10 +10,16 @@ export interface Habit {
   icon?: string;
   kind: HabitKind;
   frequency: HabitFrequency;
+  /**
+   * Weekday bitmask (Monday = bit 0); `weekdays_min` = bitmask + times x 128; every-N days;
+   * times per week/month
+   */
   frequencyValue: number;
   goal?: number;
   /** `YYYY-MM-DD` */
   startDate: string;
+  /** `YYYY-MM-DD`, last day it counts (inclusive, >= `startDate`); none/null = no end */
+  endDate?: string | null;
   /** `HH:mm` */
   time?: string;
   categoryId?: number;

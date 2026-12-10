@@ -49,6 +49,16 @@ describe("buildCreateHabitPayload", () => {
 });
 
 describe("buildUpdateHabitPayload", () => {
+  it("keeps fields it does not know and sends null to clear the end date", () => {
+    const unknown = { ...habit, endDate: "2026-09-01", futureField: 7 } as Habit;
+    const payload = buildUpdateHabitPayload({
+      habit: unknown,
+      fields: { name: "Read", color: "#3498db", frequency: "daily", frequencyValue: 0 },
+    });
+    expect(payload).toMatchObject({ futureField: 7, endDate: null });
+    expect(payload).not.toHaveProperty("createdAt");
+  });
+
   it("keeps id, kind, icon, category and start date; takes the edited fields", () => {
     expect(
       buildUpdateHabitPayload({
@@ -67,6 +77,7 @@ describe("buildUpdateHabitPayload", () => {
       goal: undefined,
       startDate: "2026-02-02",
       time: undefined,
+      endDate: null,
       categoryId: 4,
     });
   });

@@ -60,6 +60,7 @@ export const useHabitDialog = ({
     onCountChange,
     onTimeChange: (time) => update({ time }),
     onGoalChange: (goal) => update({ goal }),
+    onEndDateChange: (endDate) => update({ endDate }),
     onSubmit,
   };
 };

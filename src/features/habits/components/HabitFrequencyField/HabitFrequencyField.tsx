@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { COUNTED_FREQUENCY_LIMITS, isCountedFrequency } from "../../hooks";
+import { countWeekdays } from "../../utils/frequency";
 import { HABIT_FREQUENCIES, HabitFrequency } from "../../models";
 import { HabitField } from "../HabitField";
 import { WeekdayToggles } from "../WeekdayToggles";
@@ -35,7 +36,7 @@ const HabitFrequencyField = ({
           </button>
         ))}
       </div>
-      {frequency === HabitFrequency.Weekdays ? (
+      {frequency === HabitFrequency.Weekdays || frequency === HabitFrequency.WeekdaysMin ? (
         <WeekdayToggles mask={weekdays} onToggle={onWeekdayToggle} />
       ) : null}
       {isCountedFrequency(frequency) ? (
@@ -47,7 +48,11 @@ const HabitFrequencyField = ({
             label={t(`frequencyField.count.${frequency}.label`)}
             hint={t(`frequencyField.count.${frequency}.hint`, COUNTED_FREQUENCY_LIMITS[frequency])}
             min={COUNTED_FREQUENCY_LIMITS[frequency].min}
-            max={COUNTED_FREQUENCY_LIMITS[frequency].max}
+            max={
+              frequency === HabitFrequency.WeekdaysMin
+                ? Math.max(1, countWeekdays(weekdays))
+                : COUNTED_FREQUENCY_LIMITS[frequency].max
+            }
             step={1}
             value={count}
             onValueChange={onCountChange}

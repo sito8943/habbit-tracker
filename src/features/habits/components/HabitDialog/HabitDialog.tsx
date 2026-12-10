@@ -27,6 +27,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
     onCountChange,
     onTimeChange,
     onGoalChange,
+    onEndDateChange,
     onSubmit,
   } = useHabitDialog({ open, habit, onClose });
   const { t } = useTranslation("habits");
@@ -85,6 +86,16 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
             onValueChange={onGoalChange}
           />
         </div>
+        <HabitField
+          id={`${fieldId}-end-date`}
+          type="date"
+          min={values.minEndDate}
+          label={t("dialog.endDate")}
+          hint={t("dialog.endDateHint")}
+          invalid={values.endDate !== "" && values.endDate < values.minEndDate}
+          value={values.endDate}
+          onValueChange={onEndDateChange}
+        />
       </div>
       {error ? (
         <p role="alert" className="habit-dialog__error">

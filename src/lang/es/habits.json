@@ -36,7 +36,9 @@
     "week_one": "Una vez por semana",
     "week_other": "{{count}} veces por semana",
     "month_one": "Una vez al mes",
-    "month_other": "{{count}} veces al mes"
+    "month_other": "{{count}} veces al mes",
+    "weekdaysMin_one": "Al menos una vez por semana: {{days}}",
+    "weekdaysMin_other": "Al menos {{count}} por semana: {{days}}"
   },
   "streak_one": "Racha de {{count}} día",
   "streak_other": "Racha de {{count}} días",
@@ -106,6 +108,8 @@
     "goal": "Meta (opcional)",
     "goalPlaceholder": "p. ej. 100 veces",
     "goalHint": "Un total que alcanzar.",
+    "endDate": "Termina el (opcional)",
+    "endDateHint": "Último día que cuenta. Vacío = sin fin.",
     "save": "Guardar hábito",
     "saving": "Guardando..."
   },
@@ -116,12 +120,17 @@
       "weekdays": "Algunos días de la semana",
       "interval": "Cada pocos días",
       "week": "Veces por semana",
-      "month": "Veces al mes"
+      "month": "Veces al mes",
+      "weekdays_min": "Al menos N de ciertos días"
     },
     "count": {
       "interval": { "label": "Repetir cada N días", "hint": "De {{min}} a {{max}} días." },
       "week": { "label": "Veces por semana", "hint": "De {{min}} a {{max}}." },
-      "month": { "label": "Veces al mes", "hint": "De {{min}} a {{max}}." }
+      "month": { "label": "Veces al mes", "hint": "De {{min}} a {{max}}." },
+      "weekdays_min": {
+        "label": "Al menos N de estos días",
+        "hint": "De {{min}} a los días elegidos."
+      }
     }
   },
   "weekdayToggles": {

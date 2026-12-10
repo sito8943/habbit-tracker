@@ -2,7 +2,8 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useHabitsContext } from "../../providers/Habits";
 import { getFrequencyLabel } from "../../utils/frequency";
-import { getBestStreak, getStreak, isLogged, today } from "../../utils/habits";
+import { isLogged, today } from "../../utils/habits";
+import { getHabitBestStreak, getHabitStreak } from "../../utils/schedule";
 import { createHabitStyle } from "../useHabitList";
 import type { SelectedHabitViewModel, UseSelectedHabitResult } from "./types";
 import { getActionText } from "./utils";
@@ -24,8 +25,8 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
   const habit = useMemo<SelectedHabitViewModel | null>(() => {
     const found = habits.find((candidate) => candidate.id === selectedHabitId);
     if (!found) return null;
-    const streak = getStreak(logs, found.id);
-    const bestStreak = getBestStreak(logs, found.id);
+    const streak = getHabitStreak(found, logs);
+    const bestStreak = getHabitBestStreak(found, logs);
     const logged = isLogged(logs, found.id, selectedDate);
     const action = getActionText({ logged, isToday: selectedDate === today() }, t);
     return {

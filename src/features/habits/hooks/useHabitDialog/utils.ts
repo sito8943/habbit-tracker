@@ -7,18 +7,24 @@ import {
   HABIT_GOAL_MIN,
   type CountedFrequency,
 } from "./constants";
+import { today } from "../../utils/habits";
+import { countWeekdays, decodeWeekdaysMin, encodeWeekdaysMin } from "../../utils/frequency";
 import type { HabitFormValues } from "./types";
 
 /** @returns whether the frequency is one that takes a number */
 export const isCountedFrequency = (frequency: HabitFrequency): frequency is CountedFrequency =>
   frequency === HabitFrequency.Interval ||
   frequency === HabitFrequency.Week ||
-  frequency === HabitFrequency.Month;
+  frequency === HabitFrequency.Month ||
+  frequency === HabitFrequency.WeekdaysMin;
 
 const defaultCounts = (): HabitFormValues["counts"] => ({
   [HabitFrequency.Interval]: String(COUNTED_FREQUENCY_LIMITS[HabitFrequency.Interval].initial),
   [HabitFrequency.Week]: String(COUNTED_FREQUENCY_LIMITS[HabitFrequency.Week].initial),
   [HabitFrequency.Month]: String(COUNTED_FREQUENCY_LIMITS[HabitFrequency.Month].initial),
+  [HabitFrequency.WeekdaysMin]: String(
+    COUNTED_FREQUENCY_LIMITS[HabitFrequency.WeekdaysMin].initial
+  ),
 });
 
 /** @returns the habit's value kept inside the allowed range of its frequency */
@@ -40,6 +46,8 @@ export const getInitialValues = (habit?: Habit): HabitFormValues => {
     counts: defaultCounts(),
     time: "",
     goal: "",
+    endDate: "",
+    minEndDate: today(),
   };
   if (!habit) return base;
 
@@ -50,11 +58,17 @@ export const getInitialValues = (habit?: Habit): HabitFormValues => {
     frequency: habit.frequency,
     time: habit.time ?? "",
     goal: habit.goal === undefined ? "" : String(habit.goal),
+    endDate: habit.endDate ?? "",
+    minEndDate: habit.startDate,
   };
   if (habit.frequency === HabitFrequency.Weekdays && habit.frequencyValue > 0) {
     values.weekdays = habit.frequencyValue;
   }
-  if (isCountedFrequency(habit.frequency)) {
+  if (habit.frequency === HabitFrequency.WeekdaysMin) {
+    const { mask, times } = decodeWeekdaysMin(habit.frequencyValue);
+    if (mask > 0) values.weekdays = mask;
+    values.counts[habit.frequency] = String(clampCount(habit.frequency, times));
+  } else if (isCountedFrequency(habit.frequency)) {
     values.counts[habit.frequency] = String(clampCount(habit.frequency, habit.frequencyValue));
   }
   return values;
@@ -74,6 +88,15 @@ export const parseWholeNumber = (text: string, min: number, max = Infinity): num
 export const getFrequencyValue = (values: HabitFormValues): number | null => {
   const { frequency } = values;
   if (frequency === HabitFrequency.Weekdays) return values.weekdays > 0 ? values.weekdays : null;
+  if (frequency === HabitFrequency.WeekdaysMin) {
+    const days = countWeekdays(values.weekdays);
+    const times = parseWholeNumber(
+      values.counts[frequency],
+      COUNTED_FREQUENCY_LIMITS[frequency].min,
+      days
+    );
+    return days > 0 && times !== null ? encodeWeekdaysMin(values.weekdays, times) : null;
+  }
   if (isCountedFrequency(frequency)) {
     const { min, max } = COUNTED_FREQUENCY_LIMITS[frequency];
     return parseWholeNumber(values.counts[frequency], min, max);
@@ -93,6 +116,15 @@ export const buildHabitFields = (values: HabitFormValues): HabitFields | null =>
   const goal = goalText === "" ? undefined : parseWholeNumber(goalText, HABIT_GOAL_MIN);
   if (goal === null) return null;
 
+  // Native date inputs give `YYYY-MM-DD` or an empty text
+  const endDate = values.endDate === "" ? undefined : values.endDate;
+  if (
+    endDate !== undefined &&
+    (!/^\d{4}-\d{2}-\d{2}$/.test(endDate) || endDate < values.minEndDate)
+  ) {
+    return null;
+  }
+
   return {
     name,
     color: values.color,
@@ -100,5 +132,6 @@ export const buildHabitFields = (values: HabitFormValues): HabitFields | null =>
     frequencyValue,
     time: values.time === "" ? undefined : values.time,
     goal,
+    endDate,
   };
 };
