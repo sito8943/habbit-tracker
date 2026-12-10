@@ -13,12 +13,12 @@ export const getHabitSubtitle = (habit: Habit, t: TFunction<"habits">): string =
   [getFrequencyLabel(habit, t), habit.time].filter(Boolean).join(HABIT_SUBTITLE_SEPARATOR);
 
 /**
- * @param logged - days done, `YYYY-MM-DD`
+ * @param isGoodDay - whether the day counts: done for a build habit, clean for a quit one
  * @param todayDate - `YYYY-MM-DD`
  * @param weeks - columns to show; the last one holds today
  */
 export const buildHabitHeat = (
-  logged: Set<string>,
+  isGoodDay: (day: string) => boolean,
   todayDate: string,
   weeks: number
 ): HeatCell[] => {
@@ -28,7 +28,7 @@ export const buildHabitHeat = (
     const isFuture = date > todayDate;
     return {
       date,
-      level: !isFuture && logged.has(date) ? LOGGED_HEAT_LEVEL : 0,
+      level: !isFuture && isGoodDay(date) ? LOGGED_HEAT_LEVEL : 0,
       isToday: date === todayDate,
       isFuture,
     };
@@ -39,8 +39,8 @@ export const buildHabitHeat = (
 const getWeekdayIndex = (day: string): number => (parseDate(day).getDay() + 6) % 7;
 
 /**
- * Days done per weekday over the last `weeks` weeks up to today
- * @param logged - days done, `YYYY-MM-DD`
+ * Days logged per weekday over the last `weeks` weeks up to today (relapses for a quit habit)
+ * @param logged - days logged, `YYYY-MM-DD`
  * @param todayDate - `YYYY-MM-DD`
  * @param weeks - weeks counted
  * @param t - `habits` translator, for the weekday names
@@ -63,8 +63,8 @@ export const getWeekdayBars = (
 };
 
 /**
- * @param goal - times to reach, if the habit has one
- * @param done - days done so far
+ * @param goal - times (or days in a row, for a quit habit) to reach, if the habit has one
+ * @param done - progress so far
  */
 export const getGoalProgress = (
   goal: number | undefined,

@@ -3,7 +3,9 @@ import type { CSSProperties } from "react";
 export type DayPanelHabit = {
   id: number;
   name: string;
+  /** Logged that day: done, or a relapse for a quit habit */
   logged: boolean;
+  isQuit: boolean;
   checkLabel: string;
   /** Sets `--habit-color` for the tile and the check */
   style: CSSProperties;

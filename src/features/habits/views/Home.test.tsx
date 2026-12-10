@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "./Home";
 import { createMockApi, type MockApiSeed } from "@/test/mockApi";
 import { renderWithProviders } from "@/test/renderWithProviders";
-import { today } from "@/features/habits/utils/habits";
+import { addDays, today } from "@/features/habits/utils/habits";
 
 const renderHome = (seed?: MockApiSeed) => {
   const api = createMockApi(seed);
@@ -157,5 +157,63 @@ describe("Home view", () => {
     expect(otherDay).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "Back to today" }));
     expect(screen.queryByRole("button", { name: "Back to today" })).not.toBeInTheDocument();
+  });
+
+  describe("quit habits", () => {
+    const quitSeed = (relapseToday: boolean): MockApiSeed => ({
+      habits: [
+        { id: 1, name: "Sugar", color: "#e74c3c", kind: "quit", startDate: addDays(today(), -5) },
+        { id: 2, name: "Read", color: "#3498db" },
+      ],
+      logs: relapseToday ? [{ id: 1, habitId: 1, logDate: today() }] : [],
+    });
+
+    it("lists a clean quit habit as done, with days clean and a relapse toggle", async () => {
+      renderHome(quitSeed(false));
+
+      const check = await screen.findByRole(
+        "checkbox",
+        { name: "Mark a relapse on Sugar" },
+        { timeout: 10_000 }
+      );
+      expect(check).not.toBeChecked();
+      expect(screen.getByText("6 days clean")).toBeInTheDocument();
+      // Clean counts as done; Read is still pending
+      expect(screen.getByText("1/2 done")).toBeInTheDocument();
+      expect(screen.getByRole("checkbox", { name: "Mark Read as done" })).not.toBeChecked();
+    });
+
+    it("logs a relapse and undoes it", async () => {
+      const { state } = renderHome(quitSeed(false));
+
+      fireEvent.click(
+        await screen.findByRole(
+          "checkbox",
+          { name: "Mark a relapse on Sugar" },
+          { timeout: 10_000 }
+        )
+      );
+
+      await waitFor(() =>
+        expect(screen.getByRole("checkbox", { name: "Mark a relapse on Sugar" })).toBeChecked()
+      );
+      expect(state.logs.some((log) => log.habitId === 1 && log.logDate === today())).toBe(true);
+      expect(screen.getByText("0 days clean")).toBeInTheDocument();
+      expect(screen.getByText("0/2 done")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("checkbox", { name: "Mark a relapse on Sugar" }));
+      await waitFor(() =>
+        expect(screen.getByRole("checkbox", { name: "Mark a relapse on Sugar" })).not.toBeChecked()
+      );
+    });
+
+    it("words the side card action as a relapse", async () => {
+      renderHome(quitSeed(false));
+
+      expect(
+        await screen.findByRole("button", { name: "I relapsed today" }, { timeout: 10_000 })
+      ).toBeInTheDocument();
+      expect(screen.getByText("Clean (days)")).toBeInTheDocument();
+    });
   });
 });

@@ -31,3 +31,20 @@
 .habit-check__icon {
   @apply text-base;
 }
+
+/* Quit habit: clean shows a shield in the habit color; a relapse fills the check with the error
+   color (cross in on-error, >= 4.5:1 in both themes) */
+.habit-check--relapse {
+  &:not([aria-checked="true"]) {
+    @apply text-current;
+    color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
+  }
+
+  &[aria-checked="true"] {
+    @apply border-error bg-error text-on-error;
+  }
+
+  &:hover:enabled[aria-checked="true"] {
+    @apply border-error-hover bg-error-hover;
+  }
+}

@@ -82,4 +82,35 @@ describe("Calendar view", () => {
     expect(screen.getByRole("heading", { level: 1, name: "December 2026" })).toBeInTheDocument();
     expect(dayButton(/December 4/)).toHaveAttribute("aria-pressed", "true");
   });
+
+  it("counts a clean quit day as done and a relapse day as not done", async () => {
+    renderCalendar({
+      habits: [
+        { id: 1, name: "Sugar", color: "#e74c3c", kind: "quit", startDate: "2026-11-20" },
+        { id: 2, name: "Read", color: "#3498db", startDate: "2026-11-20" },
+      ],
+      logs: [
+        { id: 1, habitId: 1, logDate: "2026-12-02" },
+        { id: 2, habitId: 2, logDate: "2026-12-02" },
+        { id: 3, habitId: 2, logDate: "2026-12-03" },
+      ],
+    });
+
+    // Dec 2: relapse + Read done = 1 of 2. Dec 3: clean + Read done = 2 of 2
+    expect(
+      await screen.findByRole("button", { name: /December 2.*1 of 2 done/ })
+    ).toBeInTheDocument();
+    expect(dayButton(/December 3,.*2 of 2 done/)).toBeInTheDocument();
+
+    fireEvent.click(dayButton(/December 2.*1 of 2 done/));
+    const panel = screen.getByRole("complementary", { name: "Selected day" });
+    expect(within(panel).getByText("1/2")).toBeInTheDocument();
+    expect(within(panel).getByRole("checkbox", { name: "Mark a relapse on Sugar" })).toBeChecked();
+
+    fireEvent.click(dayButton(/December 3,/));
+    expect(within(panel).getByText("2/2")).toBeInTheDocument();
+    expect(
+      within(panel).getByRole("checkbox", { name: "Mark a relapse on Sugar" })
+    ).not.toBeChecked();
+  });
 });

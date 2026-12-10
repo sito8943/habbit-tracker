@@ -3,8 +3,8 @@ import type { GoalProgressProps } from "./types";
 import { createFillStyle } from "./utils";
 import "./styles.css";
 
-/** Times done against the habit goal, as a bar tinted with `--habit-color` */
-const GoalProgress = ({ goal }: GoalProgressProps) => {
+/** Times done (days in a row for a quit habit) against the habit goal, as a bar tinted with `--habit-color` */
+const GoalProgress = ({ goal, isQuit = false }: GoalProgressProps) => {
   const { t } = useTranslation("habits");
 
   return (
@@ -12,7 +12,7 @@ const GoalProgress = ({ goal }: GoalProgressProps) => {
       <div className="goal-progress__head">
         <span className="goal-progress__title">{t("goal.title")}</span>
         <span className="goal-progress__count">
-          {t("goal.count", { done: goal.done, total: goal.total })}
+          {t(isQuit ? "goal.countQuit" : "goal.count", { done: goal.done, total: goal.total })}
         </span>
       </div>
       <div

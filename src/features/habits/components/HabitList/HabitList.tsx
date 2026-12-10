@@ -1,4 +1,4 @@
-import { faFire } from "@fortawesome/free-solid-svg-icons";
+import { faFire, faShieldHalved } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
@@ -55,13 +55,18 @@ const HabitList = () => {
                   />
                 ) : null}
                 <span className="habit-row__streak">
-                  {habit.streak > 0 ? <FontAwesomeIcon icon={faFire} /> : null}
+                  {habit.isQuit ? (
+                    <FontAwesomeIcon icon={faShieldHalved} />
+                  ) : habit.streak > 0 ? (
+                    <FontAwesomeIcon icon={faFire} />
+                  ) : null}
                   {habit.streakLabel}
                 </span>
               </span>
             </button>
             <HabitCheck
               checked={habit.logged}
+              relapse={habit.isQuit}
               label={habit.checkLabel}
               disabled={isSyncing}
               onToggle={() => onToggle(habit.id)}
