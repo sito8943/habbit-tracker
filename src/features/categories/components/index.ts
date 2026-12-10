@@ -1,3 +1,4 @@
+export { CategoryChip } from "./CategoryChip";
 export { CategoryDialog } from "./CategoryDialog";
 export { CategoryRow } from "./CategoryRow";
 export { CategorySuggestions } from "./CategorySuggestions";

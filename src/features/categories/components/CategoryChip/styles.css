@@ -1,0 +1,16 @@
+@reference "@/index.css";
+
+/* Text and icon mixed toward the text color so they keep >= 4.5:1 on the tint in both themes */
+.category-chip {
+  @apply inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-xs leading-4 font-medium;
+  background-color: color-mix(in srgb, var(--category-color) 14%, var(--color-surface));
+  color: color-mix(in srgb, var(--category-color) 35%, var(--color-on-surface));
+}
+
+.category-chip__icon {
+  @apply shrink-0;
+}
+
+.category-chip__name {
+  @apply truncate;
+}

@@ -3,6 +3,7 @@ export { DayStrip } from "./DayStrip";
 export { DeleteHabitDialog } from "./DeleteHabitDialog";
 export { GoalProgress } from "./GoalProgress";
 export { HabitCheck } from "./HabitCheck";
+export { HabitCategoryField } from "./HabitCategoryField";
 export { HabitColorField } from "./HabitColorField";
 export { HabitDialog } from "./HabitDialog";
 export { HabitField } from "./HabitField";

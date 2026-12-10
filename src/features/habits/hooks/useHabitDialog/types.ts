@@ -1,4 +1,5 @@
 import type { Habit, HabitFrequency } from "@/features/habits/models";
+import type { CategoryChipData } from "@/features/categories/models";
 import type { CountedFrequency } from "./constants";
 
 /** Raw field values; numbers stay text while the user types */
@@ -14,6 +15,8 @@ export type HabitFormValues = {
   goal: string;
   /** `YYYY-MM-DD` or empty (no end) */
   endDate: string;
+  /** Id of the picked category; null = none */
+  categoryId: number | null;
   /** First day it can end: the habit's start date, or today for a new habit */
   minEndDate: string;
 };
@@ -27,6 +30,8 @@ export type UseHabitDialogProps = {
 
 export type UseHabitDialogResult = {
   values: HabitFormValues;
+  /** The user's categories, in list order, for the picker */
+  categories: CategoryChipData[];
   isEdit: boolean;
   isSaving: boolean;
   canSave: boolean;
@@ -39,5 +44,7 @@ export type UseHabitDialogResult = {
   onTimeChange: (time: string) => void;
   onGoalChange: (goal: string) => void;
   onEndDateChange: (endDate: string) => void;
+  /** @param categoryId - the category to pick; null for none */
+  onCategorySelect: (categoryId: number | null) => void;
   onSubmit: () => void;
 };

@@ -1,0 +1,42 @@
+@reference "@/index.css";
+
+.habit-category-field {
+  @apply m-0 flex min-w-0 flex-col gap-1.5 border-0 p-0;
+}
+
+.habit-category-field__legend {
+  @apply mb-1.5 p-0 text-xs font-medium text-on-surface-variant;
+}
+
+.habit-category-field__options {
+  @apply flex flex-wrap gap-2;
+}
+
+.habit-category-field__hint {
+  @apply m-0 text-xs text-on-surface-variant;
+}
+
+/* Selected: a ring in the text colour (>= 3:1 on the surface in both themes) */
+.habit-category-field__option {
+  @apply inline-flex max-w-full min-w-0 cursor-pointer items-center rounded-lg border-0 bg-transparent p-0 transition-shadow duration-200 ease-out;
+
+  &:hover {
+    @apply shadow-1;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  &[aria-checked="true"] {
+    @apply outline-2 outline-offset-2 outline-on-surface;
+  }
+}
+
+.habit-category-field__chip {
+  @apply px-3 py-2 text-sm;
+}
+
+.habit-category-field__none {
+  @apply border border-solid border-outline bg-surface px-3 py-2 text-sm font-medium text-on-surface;
+}

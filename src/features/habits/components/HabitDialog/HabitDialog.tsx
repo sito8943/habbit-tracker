@@ -5,6 +5,7 @@ import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/Button";
 import { HABIT_NAME_MAX_LENGTH, useHabitDialog } from "@/features/habits/hooks";
+import { HabitCategoryField } from "@/features/habits/components/HabitCategoryField";
 import { HabitColorField } from "@/features/habits/components/HabitColorField";
 import { HabitField } from "@/features/habits/components/HabitField";
 import { HabitFrequencyField } from "@/features/habits/components/HabitFrequencyField";
@@ -12,10 +13,11 @@ import type { HabitDialogProps } from "./types";
 import { getActiveCount } from "./utils";
 import "./styles.css";
 
-/** Create a habit, or edit the one given: name, colour, frequency, time and goal */
+/** Create a habit, or edit the one given: name, colour, category, frequency, time and goal */
 const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
   const {
     values,
+    categories,
     isEdit,
     isSaving,
     canSave,
@@ -28,6 +30,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
     onTimeChange,
     onGoalChange,
     onEndDateChange,
+    onCategorySelect,
     onSubmit,
   } = useHabitDialog({ open, habit, onClose });
   const { t } = useTranslation("habits");
@@ -56,6 +59,11 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
           onValueChange={onNameChange}
         />
         <HabitColorField value={values.color} onSelect={onColorSelect} />
+        <HabitCategoryField
+          categories={categories}
+          value={values.categoryId}
+          onSelect={onCategorySelect}
+        />
         <HabitFrequencyField
           frequency={values.frequency}
           weekdays={values.weekdays}

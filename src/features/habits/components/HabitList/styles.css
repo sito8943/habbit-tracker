@@ -42,7 +42,7 @@
 }
 
 .habit-row__sub {
-  @apply flex flex-wrap items-center gap-x-2 text-xs leading-4 text-on-surface-variant;
+  @apply flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-4 text-on-surface-variant;
 }
 
 .habit-row__streak {

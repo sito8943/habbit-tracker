@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import type { CSSProperties } from "react";
+import type { CategoryChipData } from "@/features/categories/models";
 import type { Habit, LogEntry } from "@/features/habits/models";
 import type { StreakUnit } from "@/features/habits/models";
 import { getLoggedDays, isLogged } from "@/features/habits/utils/habits";
@@ -19,7 +20,8 @@ export const mapHabitToListItem = (
   logs: LogEntry[],
   selectedDate: string,
   selectedHabitId: number | null,
-  t: TFunction<"habits">
+  t: TFunction<"habits">,
+  category?: CategoryChipData
 ): HabitListItemViewModel => {
   const { current: streak, unit } = createHabitSchedule(
     habit,
@@ -29,6 +31,7 @@ export const mapHabitToListItem = (
     id: habit.id,
     name: habit.name,
     time: habit.time,
+    category,
     streak,
     streakLabel: getStreakLabel(streak, unit, t),
     logged: isLogged(logs, habit.id, selectedDate),

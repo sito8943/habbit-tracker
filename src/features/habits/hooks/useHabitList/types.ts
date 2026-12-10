@@ -1,10 +1,13 @@
 import type { CSSProperties } from "react";
+import type { CategoryChipData } from "@/features/categories/models";
 
 export type HabitListItemViewModel = {
   id: number;
   name: string;
   /** Time of day (`HH:mm`), when the habit has one */
   time?: string;
+  /** The habit's category; none when it has none or it no longer exists */
+  category?: CategoryChipData;
   streak: number;
   streakLabel: string;
   logged: boolean;
