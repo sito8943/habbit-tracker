@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { AppRoute, RouteParam } from "../../../../shared/utils/routes";
 import { useHabitsContext } from "../../providers/Habits";
-import { getBestStreak, getLoggedDays, getStreak, today } from "../../utils/habits";
+import { getLoggedDays, today } from "../../utils/habits";
+import { getHabitBestStreak, getHabitStreak } from "../../utils/schedule";
 import { createHabitStyle } from "../useHabitList";
 import { getActionText } from "../useSelectedHabit";
 import { HABIT_HEAT_WEEKS, WEEKLY_ACTIVITY_WEEKS } from "./constants";
@@ -29,8 +30,8 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     const logged = getLoggedDays(logs, found.id);
     const heat = buildHabitHeat(logged, todayDate, HABIT_HEAT_WEEKS);
     const completed = heat.filter((cell) => cell.level > 0).length;
-    const streak = getStreak(logs, found.id, todayDate);
-    const bestStreak = getBestStreak(logs, found.id);
+    const streak = getHabitStreak(found, logs, todayDate);
+    const bestStreak = getHabitBestStreak(found, logs, todayDate);
     const loggedToday = logged.has(todayDate);
     const action = getActionText({ logged: loggedToday, isToday: true }, t);
     return {

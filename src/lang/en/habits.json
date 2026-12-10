@@ -36,7 +36,9 @@
     "week_one": "Once a week",
     "week_other": "{{count}} times a week",
     "month_one": "Once a month",
-    "month_other": "{{count}} times a month"
+    "month_other": "{{count}} times a month",
+    "weekdaysMin_one": "At least once a week on {{days}}",
+    "weekdaysMin_other": "At least {{count}} a week on {{days}}"
   },
   "streak_one": "{{count}}-day streak",
   "streak_other": "{{count}}-day streak",
@@ -106,6 +108,8 @@
     "goal": "Goal (optional)",
     "goalPlaceholder": "e.g. 100 times",
     "goalHint": "A total to reach.",
+    "endDate": "Ends on (optional)",
+    "endDateHint": "Last day it counts. Leave empty for no end.",
     "save": "Save habit",
     "saving": "Saving..."
   },
@@ -116,12 +120,17 @@
       "weekdays": "Some weekdays",
       "interval": "Every few days",
       "week": "Times per week",
-      "month": "Times per month"
+      "month": "Times per month",
+      "weekdays_min": "At least N of some days"
     },
     "count": {
       "interval": { "label": "Repeat every N days", "hint": "From {{min}} to {{max}} days." },
       "week": { "label": "Times per week", "hint": "From {{min}} to {{max}}." },
-      "month": { "label": "Times per month", "hint": "From {{min}} to {{max}}." }
+      "month": { "label": "Times per month", "hint": "From {{min}} to {{max}}." },
+      "weekdays_min": {
+        "label": "At least N of these days",
+        "hint": "From {{min}} to the days chosen."
+      }
     }
   },
   "weekdayToggles": {

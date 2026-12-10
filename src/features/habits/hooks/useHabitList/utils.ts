@@ -1,7 +1,8 @@
 import type { TFunction } from "i18next";
 import type { CSSProperties } from "react";
 import type { Habit, LogEntry } from "../../models";
-import { getStreak, isLogged } from "../../utils/habits";
+import { isLogged } from "../../utils/habits";
+import { getHabitStreak } from "../../utils/schedule";
 import type { HabitListItemViewModel } from "./types";
 
 /** Habit color as a CSS variable, so styles.css decides where it goes */
@@ -18,7 +19,7 @@ export const mapHabitToListItem = (
   selectedHabitId: number | null,
   t: TFunction<"habits">
 ): HabitListItemViewModel => {
-  const streak = getStreak(logs, habit.id);
+  const streak = getHabitStreak(habit, logs);
   return {
     id: habit.id,
     name: habit.name,

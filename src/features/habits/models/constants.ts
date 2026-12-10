@@ -11,6 +11,8 @@ export const HabitFrequency = {
   Interval: "interval",
   Week: "week",
   Month: "month",
+  /** "At least N of these weekdays each week" */
+  WeekdaysMin: "weekdays_min",
 } as const;
 
 export type HabitFrequency = (typeof HabitFrequency)[keyof typeof HabitFrequency];

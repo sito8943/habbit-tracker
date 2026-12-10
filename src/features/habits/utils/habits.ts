@@ -80,9 +80,14 @@ export function getBestStreak(logs: LogEntry[], habitId: number): number {
   return best;
 }
 
-/** Habits that had started by `day` */
+/** Between the start and the end day, both included (no end = open) */
+export function isActive(habit: Pick<Habit, "startDate" | "endDate">, day: string): boolean {
+  return (!habit.startDate || habit.startDate <= day) && (!habit.endDate || day <= habit.endDate);
+}
+
+/** Habits that had started by `day` and are not over */
 export function getActiveHabits(habits: Habit[], day: string): Habit[] {
-  return habits.filter((habit) => !habit.startDate || habit.startDate <= day);
+  return habits.filter((habit) => isActive(habit, day));
 }
 
 /**

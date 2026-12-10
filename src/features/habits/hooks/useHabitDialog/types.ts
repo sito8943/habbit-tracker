@@ -6,12 +6,16 @@ export type HabitFormValues = {
   name: string;
   color: string;
   frequency: HabitFrequency;
-  /** Weekday bitmask, Monday = bit 0 */
+  /** Weekday bitmask, Monday = bit 0 (also the days of "at least N of these days") */
   weekdays: number;
   counts: Record<CountedFrequency, string>;
   /** `HH:mm` or empty */
   time: string;
   goal: string;
+  /** `YYYY-MM-DD` or empty (no end) */
+  endDate: string;
+  /** First day it can end: the habit's start date, or today for a new habit */
+  minEndDate: string;
 };
 
 export type UseHabitDialogProps = {
@@ -34,5 +38,6 @@ export type UseHabitDialogResult = {
   onCountChange: (count: string) => void;
   onTimeChange: (time: string) => void;
   onGoalChange: (goal: string) => void;
+  onEndDateChange: (endDate: string) => void;
   onSubmit: () => void;
 };

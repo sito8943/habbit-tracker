@@ -173,6 +173,7 @@ describe("HabitsClient", () => {
         frequency: "weekdays",
         frequencyValue: 31,
         startDate: "2026-01-01",
+        endDate: null,
         categoryId: 3,
       },
     ]);

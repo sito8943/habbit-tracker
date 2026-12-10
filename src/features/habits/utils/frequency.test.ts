@@ -23,6 +23,12 @@ describe("frequency utils", () => {
     expect(getFrequencyLabel({ frequency: "month", frequencyValue: 1 }, t)).toBe("Once a month");
   });
 
+  it("describes weekdays_min", () => {
+    expect(getFrequencyLabel({ frequency: "weekdays_min", frequencyValue: 21 + 2 * 128 }, t)).toBe(
+      "At least 2 a week on Mon, Wed, Fri"
+    );
+  });
+
   it("speaks Spanish with plurals", () => {
     expect(getFrequencyLabel({ frequency: "week", frequencyValue: 1 }, tEs)).toBe(
       "Una vez por semana"

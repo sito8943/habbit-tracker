@@ -24,7 +24,9 @@ const LABEL = "habit";
  */
 export const parseHabit = (value: unknown): Habit => {
   const record = expectRecord(value, LABEL);
+  // Fields this app does not know are kept (and sent back on update) so no data is lost
   return {
+    ...record,
     id: readNumber(record, "id", LABEL),
     clientId: readString(record, "clientId", LABEL),
     name: readString(record, "name", LABEL),
@@ -35,6 +37,7 @@ export const parseHabit = (value: unknown): Habit => {
     frequencyValue: readNumber(record, "frequencyValue", LABEL),
     goal: readOptionalNumber(record, "goal", LABEL),
     startDate: readString(record, "startDate", LABEL),
+    endDate: readOptionalString(record, "endDate", LABEL),
     time: readOptionalString(record, "time", LABEL),
     categoryId: readOptionalNumber(record, "categoryId", LABEL),
     createdAt: readString(record, "createdAt", LABEL),
@@ -64,26 +67,28 @@ export const buildCreateHabitPayload = (
   goal: input.goal,
   time: input.time,
   startDate: today(),
+  endDate: input.endDate,
 });
 
 /**
- * @returns the habit with the new field values; kind, icon, category and start date stay as they
- * were (PATCH replaces the whole row, so a cleared time or goal is simply left out)
+ * @returns the habit with the new field values; kind, icon, category, start date and any field this
+ * app does not know stay as they were (PATCH replaces the whole row, so a cleared time, goal or
+ * end date is simply left out)
  */
 export const buildUpdateHabitPayload = ({
   habit,
   fields,
-}: UpdateHabitInput): HabitUpdatePayload => ({
-  id: habit.id,
-  clientId: habit.clientId,
-  name: fields.name,
-  color: fields.color,
-  icon: habit.icon,
-  kind: habit.kind,
-  frequency: fields.frequency,
-  frequencyValue: fields.frequencyValue,
-  goal: fields.goal,
-  startDate: habit.startDate,
-  time: fields.time,
-  categoryId: habit.categoryId,
-});
+}: UpdateHabitInput): HabitUpdatePayload => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { createdAt, updatedAt, deletedAt, goal, time, endDate, ...kept } = habit;
+  return {
+    ...kept,
+    name: fields.name,
+    color: fields.color,
+    frequency: fields.frequency,
+    frequencyValue: fields.frequencyValue,
+    goal: fields.goal,
+    time: fields.time,
+    endDate: fields.endDate ?? null,
+  };
+};

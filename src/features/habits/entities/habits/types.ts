@@ -12,6 +12,8 @@ export type HabitFields = {
   /** `HH:mm` */
   time?: string;
   goal?: number;
+  /** `YYYY-MM-DD`, inclusive; none = no end */
+  endDate?: string;
 };
 
 export type CreateHabitInput = HabitFields;
