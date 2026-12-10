@@ -3,7 +3,7 @@ import { GuestStore } from "@/features/habits/entities/guest";
 import { GuestHabitsClient } from "@/features/habits/entities/habits/GuestHabitsClient";
 import { GuestCategoriesClient } from "./GuestCategoriesClient";
 
-const DAILY = { frequency: "daily", frequencyValue: 0 } as const;
+const DAILY = { kind: "build", frequency: "daily", frequencyValue: 0 } as const;
 
 describe("GuestCategoriesClient", () => {
   beforeEach(() => localStorage.clear());

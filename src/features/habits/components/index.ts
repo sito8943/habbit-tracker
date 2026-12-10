@@ -8,6 +8,7 @@ export { HabitColorField } from "./HabitColorField";
 export { HabitDialog } from "./HabitDialog";
 export { HabitField } from "./HabitField";
 export { HabitFrequencyField } from "./HabitFrequencyField";
+export { HabitKindField } from "./HabitKindField";
 export { HabitList } from "./HabitList";
 export { HabitTile } from "./HabitTile";
 export { Heatmap } from "./Heatmap";

@@ -1,4 +1,4 @@
-import type { Habit, HabitFrequency } from "@/features/habits/models";
+import type { Habit, HabitFrequency, HabitKind } from "@/features/habits/models";
 import type { CategoryChipData } from "@/features/categories/models";
 import type { CountedFrequency } from "./constants";
 
@@ -6,6 +6,7 @@ import type { CountedFrequency } from "./constants";
 export type HabitFormValues = {
   name: string;
   color: string;
+  kind: HabitKind;
   frequency: HabitFrequency;
   /** Weekday bitmask, Monday = bit 0 (also the days of "at least N of these days") */
   weekdays: number;
@@ -38,6 +39,7 @@ export type UseHabitDialogResult = {
   error: Error | null;
   onNameChange: (name: string) => void;
   onColorSelect: (color: string) => void;
+  onKindSelect: (kind: HabitKind) => void;
   onFrequencySelect: (frequency: HabitFrequency) => void;
   onWeekdayToggle: (index: number) => void;
   onCountChange: (count: string) => void;

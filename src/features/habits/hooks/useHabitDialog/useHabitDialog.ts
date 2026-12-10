@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { toCategoryChip } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
 import { isSpanish } from "@/features/categories/utils";
-import type { HabitFrequency } from "@/features/habits/models";
+import type { HabitFrequency, HabitKind } from "@/features/habits/models";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import type { HabitFormValues, UseHabitDialogProps, UseHabitDialogResult } from "./types";
 import { buildHabitFields, getInitialValues, isCountedFrequency, toggleWeekday } from "./utils";
@@ -73,6 +73,7 @@ export const useHabitDialog = ({
     error: saveError,
     onNameChange: (name) => update({ name }),
     onColorSelect: (color) => update({ color }),
+    onKindSelect: (kind: HabitKind) => update({ kind }),
     onFrequencySelect: (frequency: HabitFrequency) => update({ frequency }),
     onWeekdayToggle: (index) =>
       setValues((current) => ({ ...current, weekdays: toggleWeekday(current.weekdays, index) })),

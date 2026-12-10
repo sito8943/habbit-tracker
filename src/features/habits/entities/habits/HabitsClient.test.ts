@@ -6,7 +6,7 @@ import { today } from "@/features/habits/utils/habits";
 import { HabitsClient } from "./HabitsClient";
 import type { Habit } from "@/features/habits/models";
 
-const DAILY = { frequency: "daily", frequencyValue: 0 } as const;
+const DAILY = { kind: "build", frequency: "daily", frequencyValue: 0 } as const;
 
 const habitRow = (id: number, extra: Record<string, unknown> = {}) => ({
   id,
@@ -121,6 +121,7 @@ describe("HabitsClient", () => {
     await createClient(fetchFn).createHabit({
       name: "Run",
       color: "#2ecc71",
+      kind: "build",
       frequency: "week",
       frequencyValue: 3,
       time: "07:30",
@@ -159,6 +160,7 @@ describe("HabitsClient", () => {
       fields: {
         name: "New",
         color: "#e74c3c",
+        kind: "quit",
         frequency: "weekdays",
         frequencyValue: 31,
         categoryId: 3,

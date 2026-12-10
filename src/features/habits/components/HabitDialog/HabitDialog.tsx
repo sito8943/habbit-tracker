@@ -9,11 +9,13 @@ import { HabitCategoryField } from "@/features/habits/components/HabitCategoryFi
 import { HabitColorField } from "@/features/habits/components/HabitColorField";
 import { HabitField } from "@/features/habits/components/HabitField";
 import { HabitFrequencyField } from "@/features/habits/components/HabitFrequencyField";
+import { HabitKindField } from "@/features/habits/components/HabitKindField";
+import { HabitKind } from "@/features/habits/models";
 import type { HabitDialogProps } from "./types";
 import { getActiveCount } from "./utils";
 import "./styles.css";
 
-/** Create a habit, or edit the one given: name, colour, category, frequency, time and goal */
+/** Create a habit, or edit the one given: name, colour, category, kind, frequency, time and goal */
 const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
   const {
     values,
@@ -24,6 +26,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
     error,
     onNameChange,
     onColorSelect,
+    onKindSelect,
     onFrequencySelect,
     onWeekdayToggle,
     onCountChange,
@@ -35,6 +38,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
   } = useHabitDialog({ open, habit, onClose });
   const { t } = useTranslation("habits");
   const fieldId = useId();
+  const isQuit = values.kind === HabitKind.Quit;
 
   return (
     <Dialog
@@ -64,14 +68,17 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
           value={values.categoryId}
           onSelect={onCategorySelect}
         />
-        <HabitFrequencyField
-          frequency={values.frequency}
-          weekdays={values.weekdays}
-          count={getActiveCount(values)}
-          onFrequencySelect={onFrequencySelect}
-          onWeekdayToggle={onWeekdayToggle}
-          onCountChange={onCountChange}
-        />
+        <HabitKindField value={values.kind} onSelect={onKindSelect} />
+        {isQuit ? null : (
+          <HabitFrequencyField
+            frequency={values.frequency}
+            weekdays={values.weekdays}
+            count={getActiveCount(values)}
+            onFrequencySelect={onFrequencySelect}
+            onWeekdayToggle={onWeekdayToggle}
+            onCountChange={onCountChange}
+          />
+        )}
         <div className="habit-dialog__row">
           <HabitField
             id={`${fieldId}-time`}
@@ -88,8 +95,8 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
             min={1}
             step={1}
             label={t("dialog.goal")}
-            hint={t("dialog.goalHint")}
-            placeholder={t("dialog.goalPlaceholder")}
+            hint={isQuit ? t("dialog.goalHintQuit") : t("dialog.goalHint")}
+            placeholder={isQuit ? t("dialog.goalPlaceholderQuit") : t("dialog.goalPlaceholder")}
             value={values.goal}
             onValueChange={onGoalChange}
           />
