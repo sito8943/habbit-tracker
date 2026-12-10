@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { getDayFill } from "../../../habits/hooks";
-import type { Habit, LogEntry } from "../../../habits/models";
-import { formatDate, getActiveHabits, isLogged } from "../../../habits/utils/habits";
+import { formatDate } from "../../../habits/utils/habits";
+import type { HabitSchedule } from "../../../habits/utils/schedule";
 import { DAY_LABEL_FORMAT } from "./constants";
 import type { CalendarDay } from "./types";
 
@@ -10,8 +10,8 @@ export const getLeadingBlanks = (year: number, month: number): number =>
   (new Date(year, month, 1).getDay() + 6) % 7;
 
 type DayContext = {
-  habits: Habit[];
-  logs: LogEntry[];
+  /** One per habit */
+  schedules: HabitSchedule[];
   todayDate: string;
   selectedDate: string;
   /** Active language, for the date */
@@ -21,13 +21,13 @@ type DayContext = {
 
 export const toCalendarDay = (
   day: Date,
-  { habits, logs, todayDate, selectedDate, language, t }: DayContext
+  { schedules, todayDate, selectedDate, language, t }: DayContext
 ): CalendarDay => {
   const date = formatDate(day);
   const isFuture = date > todayDate;
-  const active = getActiveHabits(habits, date);
-  const done = isFuture ? 0 : active.filter((habit) => isLogged(logs, habit.id, date)).length;
-  const total = active.length;
+  const due = schedules.filter((schedule) => schedule.isDue(date));
+  const done = isFuture ? 0 : due.filter((schedule) => schedule.isDone(date)).length;
+  const total = due.length;
   const dayLabel = day.toLocaleDateString(language, DAY_LABEL_FORMAT);
   return {
     date,

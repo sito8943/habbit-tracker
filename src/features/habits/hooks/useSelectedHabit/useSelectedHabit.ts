@@ -2,8 +2,8 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useHabitsContext } from "../../providers/Habits";
 import { getFrequencyLabel } from "../../utils/frequency";
-import { isLogged, today } from "../../utils/habits";
-import { getHabitBestStreak, getHabitStreak } from "../../utils/schedule";
+import { getLoggedDays, isLogged, today } from "../../utils/habits";
+import { createHabitSchedule } from "../../utils/schedule";
 import { createHabitStyle } from "../useHabitList";
 import type { SelectedHabitViewModel, UseSelectedHabitResult } from "./types";
 import { getActionText } from "./utils";
@@ -25,8 +25,11 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
   const habit = useMemo<SelectedHabitViewModel | null>(() => {
     const found = habits.find((candidate) => candidate.id === selectedHabitId);
     if (!found) return null;
-    const streak = getHabitStreak(found, logs);
-    const bestStreak = getHabitBestStreak(found, logs);
+    const {
+      current: streak,
+      best: bestStreak,
+      unit,
+    } = createHabitSchedule(found, getLoggedDays(logs, found.id)).streak();
     const logged = isLogged(logs, found.id, selectedDate);
     const action = getActionText({ logged, isToday: selectedDate === today() }, t);
     return {
@@ -35,6 +38,7 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
       frequencyLabel: getFrequencyLabel(found, t),
       streak,
       bestStreak,
+      streakUnit: t(`units.${unit}`, { count: streak }),
       logged,
       actionLabel: action,
       style: createHabitStyle(found.color),

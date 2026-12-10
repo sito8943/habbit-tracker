@@ -13,4 +13,4 @@ export const HABIT_COLORS = [
   { value: "#1abc9c", key: "teal" },
 ] as const;
 
-export const DEFAULT_HABIT_COLOR: string = HABIT_COLORS[1].value;
+export const DEFAULT_HABIT_COLOR: string = HABIT_COLORS[0].value;

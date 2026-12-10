@@ -5,6 +5,8 @@ export type SelectedHabitViewModel = {
   name: string;
   frequencyLabel: string;
   streak: number;
+  /** What the streak counts, e.g. "days", "weeks" */
+  streakUnit: string;
   bestStreak: number;
   logged: boolean;
   actionLabel: string;

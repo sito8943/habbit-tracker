@@ -42,6 +42,12 @@
   },
   "streak_one": "{{count}}-day streak",
   "streak_other": "{{count}}-day streak",
+  "streak_times_one": "{{count}}-time streak",
+  "streak_times_other": "{{count}}-time streak",
+  "streak_weeks_one": "{{count}}-week streak",
+  "streak_weeks_other": "{{count}}-week streak",
+  "streak_months_one": "{{count}}-month streak",
+  "streak_months_other": "{{count}}-month streak",
   "actions": {
     "cancel": "Cancel",
     "close": "Close",
@@ -87,8 +93,7 @@
   },
   "selected": {
     "ariaLabel": "Selected habit",
-    "streakLabel_one": "Streak (day)",
-    "streakLabel_other": "Streak (days)",
+    "streakLabel": "Streak ({{unit}})",
     "bestStreak": "Best streak",
     "openDetails": "Open details",
     "delete": "Delete habit"
@@ -124,9 +129,18 @@
       "weekdays_min": "At least N of some days"
     },
     "count": {
-      "interval": { "label": "Repeat every N days", "hint": "From {{min}} to {{max}} days." },
-      "week": { "label": "Times per week", "hint": "From {{min}} to {{max}}." },
-      "month": { "label": "Times per month", "hint": "From {{min}} to {{max}}." },
+      "interval": {
+        "label": "Repeat every N days",
+        "hint": "From {{min}} to {{max}} days."
+      },
+      "week": {
+        "label": "Times per week",
+        "hint": "From {{min}} to {{max}}."
+      },
+      "month": {
+        "label": "Times per month",
+        "hint": "From {{min}} to {{max}}."
+      },
       "weekdays_min": {
         "label": "At least N of these days",
         "hint": "From {{min}} to the days chosen."
@@ -165,11 +179,19 @@
     "heatAriaLabel": "Days this habit was done over the last 6 months",
     "stats": "Streaks",
     "streak": "Streak",
-    "streakUnit_one": "day",
-    "streakUnit_other": "days",
     "bestStreak": "Best streak",
     "bestStreakCaption": "All-time record",
     "completedDays_one": "{{count}} day completed",
     "completedDays_other": "{{count}} days completed"
+  },
+  "units": {
+    "days_one": "day",
+    "days_other": "days",
+    "times_one": "time",
+    "times_other": "times",
+    "weeks_one": "week",
+    "weeks_other": "weeks",
+    "months_one": "month",
+    "months_other": "months"
   }
 }

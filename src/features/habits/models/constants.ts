@@ -23,4 +23,26 @@ export const HABIT_FREQUENCIES = Object.values(HabitFrequency);
 /** Defaults for habits created from the new habit dialog */
 export const DEFAULT_HABIT_KIND = HabitKind.Build;
 export const DEFAULT_HABIT_FREQUENCY = HabitFrequency.Daily;
-export const DEFAULT_HABIT_FREQUENCY_VALUE = 0;
+/** Like mobile: "daily" is stored with a value of 1 */
+export const DEFAULT_HABIT_FREQUENCY_VALUE = 1;
+
+/** What a streak counts */
+export const StreakUnit = {
+  Days: "days",
+  Times: "times",
+  Weeks: "weeks",
+  Months: "months",
+} as const;
+
+export type StreakUnit = (typeof StreakUnit)[keyof typeof StreakUnit];
+
+/** First day of the week for N-per-week habits */
+export const WeekStart = {
+  Sunday: "sunday",
+  Monday: "monday",
+} as const;
+
+export type WeekStart = (typeof WeekStart)[keyof typeof WeekStart];
+
+/** Mobile default; a user setting comes later */
+export const DEFAULT_WEEK_START: WeekStart = WeekStart.Sunday;

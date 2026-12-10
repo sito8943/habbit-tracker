@@ -1,4 +1,4 @@
-import { HabitFrequency, type Habit } from "../../models";
+import { DEFAULT_HABIT_FREQUENCY_VALUE, HabitFrequency, type Habit } from "../../models";
 import type { HabitFields } from "../../entities";
 import { DEFAULT_HABIT_COLOR } from "../../utils/constants";
 import {
@@ -101,7 +101,7 @@ export const getFrequencyValue = (values: HabitFormValues): number | null => {
     const { min, max } = COUNTED_FREQUENCY_LIMITS[frequency];
     return parseWholeNumber(values.counts[frequency], min, max);
   }
-  return 0;
+  return DEFAULT_HABIT_FREQUENCY_VALUE;
 };
 
 /**

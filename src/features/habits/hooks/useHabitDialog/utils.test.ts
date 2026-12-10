@@ -24,10 +24,10 @@ const habit = (extra: Partial<Habit> = {}): Habit => ({
 });
 
 describe("getInitialValues", () => {
-  it("starts a new habit as a blue, every day habit", () => {
+  it("starts a new habit as a red, every day habit", () => {
     expect(getInitialValues()).toMatchObject({
       name: "",
-      color: "#3498db",
+      color: "#e74c3c",
       frequency: "daily",
       weekdays: DEFAULT_WEEKDAYS_MASK,
       counts: { interval: "2", week: "3", month: "10" },
@@ -86,7 +86,7 @@ describe("getFrequencyValue", () => {
   const values = getInitialValues();
 
   it("maps each frequency to its frequencyValue", () => {
-    expect(getFrequencyValue({ ...values, frequency: "daily" })).toBe(0);
+    expect(getFrequencyValue({ ...values, frequency: "daily" })).toBe(1);
     expect(getFrequencyValue({ ...values, frequency: "weekdays" })).toBe(31);
     expect(getFrequencyValue({ ...values, frequency: "interval" })).toBe(2);
     expect(getFrequencyValue({ ...values, frequency: "week" })).toBe(3);
@@ -121,9 +121,9 @@ describe("buildHabitFields", () => {
   it("trims the name and leaves empty time and goal out", () => {
     expect(buildHabitFields(values)).toEqual({
       name: "Read",
-      color: "#3498db",
+      color: "#e74c3c",
       frequency: "daily",
-      frequencyValue: 0,
+      frequencyValue: 1,
       time: undefined,
       goal: undefined,
       endDate: undefined,

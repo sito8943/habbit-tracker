@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { HabitFrequency, type Habit } from "../models";
+import { HabitFrequency, type Frequency, type Habit } from "../models";
 import { WEEKDAYS } from "./constants";
 
 /** `weekdays_min` packs the weekday bitmask (7 bits) and the times a week: mask + times x 128 */
@@ -13,6 +13,63 @@ export function encodeWeekdaysMin(mask: number, times: number): number {
 /** @returns the weekday bitmask (Monday = bit 0) and the times a week of a `weekdays_min` value */
 export function decodeWeekdaysMin(value: number): { mask: number; times: number } {
   return { mask: value % WEEKDAYS_MIN_FACTOR, times: Math.floor(value / WEEKDAYS_MIN_FACTOR) };
+}
+
+const clamp = (value: number, min: number, max: number): number =>
+  Math.min(max, Math.max(min, value));
+
+/**
+ * Same normalization as mobile `Frequency.from`: empty weekday mask becomes daily, week times
+ * 1..7, month 1..31, interval >= 1, weekdays_min times 1..days chosen. Only for logic: stored
+ * values are not rewritten.
+ */
+export function normalizeFrequency(habit: Pick<Habit, "frequency" | "frequencyValue">): Frequency {
+  const value = Math.trunc(habit.frequencyValue);
+  const mask = value & (WEEKDAYS_MIN_FACTOR - 1);
+  switch (habit.frequency) {
+    case HabitFrequency.Weekdays:
+      return mask === 0 ? { type: "daily" } : { type: "weekdays", mask };
+    case HabitFrequency.WeekdaysMin:
+      return mask === 0
+        ? { type: "daily" }
+        : {
+            type: "weekdays_min",
+            mask,
+            times: clamp(value >> 7, 1, countWeekdays(mask)),
+          };
+    case HabitFrequency.Interval:
+      return { type: "interval", days: Math.max(value, 1) };
+    case HabitFrequency.Week:
+      return { type: "week", times: clamp(value, 1, 7) };
+    case HabitFrequency.Month:
+      return { type: "month", times: clamp(value, 1, 31) };
+    default:
+      return { type: "daily" };
+  }
+}
+
+/** @returns the `frequency` and `frequencyValue` to store for a frequency (mobile `storage`) */
+export function frequencyStorage(frequency: Frequency): {
+  frequency: HabitFrequency;
+  frequencyValue: number;
+} {
+  switch (frequency.type) {
+    case "weekdays":
+      return { frequency: HabitFrequency.Weekdays, frequencyValue: frequency.mask };
+    case "interval":
+      return { frequency: HabitFrequency.Interval, frequencyValue: frequency.days };
+    case "week":
+      return { frequency: HabitFrequency.Week, frequencyValue: frequency.times };
+    case "month":
+      return { frequency: HabitFrequency.Month, frequencyValue: frequency.times };
+    case "weekdays_min":
+      return {
+        frequency: HabitFrequency.WeekdaysMin,
+        frequencyValue: encodeWeekdaysMin(frequency.mask, frequency.times),
+      };
+    default:
+      return { frequency: HabitFrequency.Daily, frequencyValue: 1 };
+  }
 }
 
 /** @returns how many weekdays the bitmask has on */

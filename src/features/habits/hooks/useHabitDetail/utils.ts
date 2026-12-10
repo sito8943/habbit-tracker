@@ -3,6 +3,7 @@ import type { Habit } from "../../models";
 import { getFrequencyLabel } from "../../utils/frequency";
 import { WEEKDAYS } from "../../utils/constants";
 import { addDays, getWeekDays, parseDate } from "../../utils/habits";
+import { weekdayCounts } from "../../utils/schedule";
 import type { HeatCell } from "../useProgressSummary";
 import { HABIT_SUBTITLE_SEPARATOR, LOGGED_HEAT_LEVEL } from "./constants";
 import type { HabitGoalProgress, WeekdayBar } from "./types";
@@ -38,7 +39,7 @@ export const buildHabitHeat = (
 const getWeekdayIndex = (day: string): number => (parseDate(day).getDay() + 6) % 7;
 
 /**
- * Days done per weekday over the last `weeks` weeks (the current week included)
+ * Days done per weekday over the last `weeks` weeks up to today
  * @param logged - days done, `YYYY-MM-DD`
  * @param todayDate - `YYYY-MM-DD`
  * @param weeks - weeks counted
@@ -50,11 +51,7 @@ export const getWeekdayBars = (
   weeks: number,
   t: TFunction<"habits">
 ): WeekdayBar[] => {
-  const from = addDays(getWeekDays(todayDate)[0], -7 * (weeks - 1));
-  const counts = WEEKDAYS.map(() => 0);
-  for (const day of logged) {
-    if (day >= from && day <= todayDate) counts[getWeekdayIndex(day)]++;
-  }
+  const counts = weekdayCounts(logged, todayDate, weeks);
   const busiest = Math.max(...counts);
   const todayIndex = getWeekdayIndex(todayDate);
   return WEEKDAYS.map((day, index) => ({
