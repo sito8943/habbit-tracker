@@ -113,4 +113,54 @@ describe("Calendar view", () => {
       within(panel).getByRole("checkbox", { name: "Mark a relapse on Sugar" })
     ).not.toBeChecked();
   });
+
+  it("lists what is open that day and counts what is due, like the day cell", async () => {
+    renderCalendar({
+      habits: [
+        { id: 1, name: "Daily", color: "#3498db", startDate: "2026-11-20" },
+        // Mondays only: not for Wednesday, December 2
+        {
+          id: 2,
+          name: "Mondays",
+          color: "#3498db",
+          startDate: "2026-11-20",
+          frequency: "weekdays",
+          frequencyValue: 1,
+        },
+        // Once a week and still to do that week: listed, but not due
+        {
+          id: 3,
+          name: "Open week",
+          color: "#3498db",
+          startDate: "2026-11-20",
+          frequency: "week",
+          frequencyValue: 1,
+        },
+        // Once a week and done on Tuesday: its quota is met on Wednesday
+        {
+          id: 4,
+          name: "Met week",
+          color: "#3498db",
+          startDate: "2026-11-20",
+          frequency: "week",
+          frequencyValue: 1,
+        },
+        // Not started yet
+        { id: 5, name: "Later", color: "#3498db", startDate: "2026-12-20" },
+      ],
+      logs: [
+        { id: 1, habitId: 1, logDate: "2026-12-02" },
+        { id: 2, habitId: 4, logDate: "2026-12-01" },
+      ],
+    });
+
+    fireEvent.click(await screen.findByRole("button", { name: /December 2.*1 of 1 done/ }));
+
+    const panel = screen.getByRole("complementary", { name: "Selected day" });
+    expect(within(panel).getByText("1/1")).toBeInTheDocument();
+    const listed = within(panel)
+      .getAllByRole("checkbox")
+      .map((box) => box.getAttribute("aria-label"));
+    expect(listed).toEqual(["Mark Daily as done", "Mark Open week as done"]);
+  });
 });
