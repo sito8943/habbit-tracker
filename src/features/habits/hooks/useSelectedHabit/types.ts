@@ -8,7 +8,9 @@ export type SelectedHabitViewModel = {
   /** What the streak counts, e.g. "days", "weeks" */
   streakUnit: string;
   bestStreak: number;
+  /** Logged on the selected day: done, or a relapse for a quit habit */
   logged: boolean;
+  isQuit: boolean;
   actionLabel: string;
   style: CSSProperties;
 };

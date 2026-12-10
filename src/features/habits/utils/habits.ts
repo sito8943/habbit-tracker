@@ -1,4 +1,4 @@
-import type { Habit, LogEntry } from "@/features/habits/models";
+import { HabitKind, type Habit, type LogEntry } from "@/features/habits/models";
 
 /**
  * @param date - any date
@@ -33,6 +33,11 @@ export function addDays(day: string, amount: number): string {
 
 export function today(): string {
   return formatDate(new Date());
+}
+
+/** Quit habits log relapses instead of completions */
+export function isQuitHabit(habit: Pick<Habit, "kind">): boolean {
+  return habit.kind === HabitKind.Quit;
 }
 
 export function isLogged(logs: LogEntry[], habitId: number, date: string): boolean {

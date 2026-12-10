@@ -122,11 +122,27 @@ describe("buildHabitFields", () => {
     expect(buildHabitFields(values)).toEqual({
       name: "Read",
       color: "#e74c3c",
+      kind: "build",
       frequency: "daily",
       frequencyValue: 1,
       time: undefined,
       goal: undefined,
       endDate: undefined,
+      categoryId: undefined,
+    });
+  });
+
+  it("forces quit habits to daily with a value of 1", () => {
+    const quit = {
+      ...values,
+      kind: "quit" as const,
+      frequency: "weekdays" as const,
+      weekdays: 0,
+    };
+    expect(buildHabitFields(quit)).toMatchObject({
+      kind: "quit",
+      frequency: "daily",
+      frequencyValue: 1,
     });
   });
 

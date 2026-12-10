@@ -6,12 +6,7 @@ import {
   readOptionalString,
   readString,
 } from "@/shared/lib/api";
-import {
-  DEFAULT_HABIT_KIND,
-  HABIT_FREQUENCIES,
-  HABIT_KINDS,
-  type Habit,
-} from "@/features/habits/models";
+import { HABIT_FREQUENCIES, HABIT_KINDS, type Habit } from "@/features/habits/models";
 import { today } from "@/features/habits/utils/habits";
 import type {
   CreateHabitInput,
@@ -57,7 +52,7 @@ export const isLiveHabit = (habit: Habit): boolean => habit.deletedAt === undefi
 /**
  * @param input - fields from the new habit dialog
  * @param clientId - new UUID for idempotent replays
- * @returns create body for a "build" habit starting today
+ * @returns create body for a habit starting today
  */
 export const buildCreateHabitPayload = (
   input: CreateHabitInput,
@@ -66,7 +61,7 @@ export const buildCreateHabitPayload = (
   clientId,
   name: input.name,
   color: input.color,
-  kind: DEFAULT_HABIT_KIND,
+  kind: input.kind,
   frequency: input.frequency,
   frequencyValue: input.frequencyValue,
   goal: input.goal,
@@ -77,8 +72,8 @@ export const buildCreateHabitPayload = (
 });
 
 /**
- * @returns the habit with the new field values; kind, icon, start date and any field this
- * app does not know stay as they were (PATCH replaces the whole row, so a cleared time, goal or
+ * @returns the habit with the new field values (kind included, like mobile); icon, start date and
+ * any field this app does not know stay as they were (PATCH replaces the whole row, so a cleared time, goal or
  * end date is simply left out)
  */
 export const buildUpdateHabitPayload = ({
@@ -91,6 +86,7 @@ export const buildUpdateHabitPayload = ({
     ...kept,
     name: fields.name,
     color: fields.color,
+    kind: fields.kind,
     frequency: fields.frequency,
     frequencyValue: fields.frequencyValue,
     goal: fields.goal,

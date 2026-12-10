@@ -1,4 +1,4 @@
-import { faArrowLeft, faPen, faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faPen, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
 import { useTranslation } from "react-i18next";
@@ -93,14 +93,22 @@ const HabitDetail = () => {
               </h2>
               <span className="habit-detail__completed">{habit.completedLabel}</span>
             </div>
-            <Heatmap cells={habit.heat} ariaLabel={t("detail.heatAriaLabel")} isCompact={true} />
+            <Heatmap
+              cells={habit.heat}
+              ariaLabel={t(habit.isQuit ? "detail.cleanHeatAriaLabel" : "detail.heatAriaLabel")}
+              isCompact={true}
+            />
           </section>
-          <WeeklyActivity bars={habit.bars} weeks={WEEKLY_ACTIVITY_WEEKS} />
+          <WeeklyActivity
+            bars={habit.bars}
+            weeks={WEEKLY_ACTIVITY_WEEKS}
+            isRelapse={habit.isQuit}
+          />
         </div>
         <aside className="habit-detail__side">
           <dl className="habit-detail__stats" aria-label={t("detail.stats")}>
             <div className="habit-detail__stat">
-              <dt className="habit-detail__label">{t("detail.streak")}</dt>
+              <dt className="habit-detail__label">{habit.streakLabel}</dt>
               <dd className="habit-detail__stat-value">{habit.streak}</dd>
               <dd className="habit-detail__stat-caption">{habit.streakUnit}</dd>
             </div>
@@ -110,15 +118,22 @@ const HabitDetail = () => {
               <dd className="habit-detail__stat-caption">{t("detail.bestStreakCaption")}</dd>
             </div>
           </dl>
-          {habit.goal ? <GoalProgress goal={habit.goal} /> : null}
+          {habit.goal ? <GoalProgress goal={habit.goal} isQuit={habit.isQuit} /> : null}
           <div className="habit-detail__cta">
             <Button
-              variant={habit.loggedToday ? "outlined" : "filled"}
-              color={habit.loggedToday ? "secondary" : "primary"}
+              variant={habit.loggedToday || habit.isQuit ? "outlined" : "filled"}
+              color={
+                habit.isQuit && !habit.loggedToday
+                  ? "error"
+                  : habit.loggedToday
+                    ? "secondary"
+                    : "primary"
+              }
               className="habit-detail__action"
               disabled={isSyncing}
               onClick={onToggleToday}
             >
+              {habit.isQuit && !habit.loggedToday ? <FontAwesomeIcon icon={faXmark} /> : null}
               {habit.actionLabel}
             </Button>
           </div>

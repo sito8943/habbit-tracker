@@ -4,21 +4,30 @@ import type { WeeklyActivityProps } from "./types";
 import { createBarStyle } from "./utils";
 import "./styles.css";
 
-/** Days done per weekday as bars, tinted with the habit color (`--habit-color` from a parent) */
-const WeeklyActivity = ({ bars, weeks }: WeeklyActivityProps) => {
+/**
+ * Days done per weekday as bars, tinted with the habit color (`--habit-color` from a parent);
+ * relapses per weekday in the error color for a quit habit
+ */
+const WeeklyActivity = ({ bars, weeks, isRelapse = false }: WeeklyActivityProps) => {
   const { t } = useTranslation("habits");
 
   return (
-    <section className="weekly-activity" aria-labelledby="weekly-activity-title">
+    <section
+      className={clsx("weekly-activity", { "weekly-activity--relapse": isRelapse })}
+      aria-labelledby="weekly-activity-title"
+    >
       <h2 id="weekly-activity-title" className="weekly-activity__title">
-        {t("weekly.title", { count: weeks })}
+        {t(isRelapse ? "weekly.relapsesTitle" : "weekly.title", { count: weeks })}
       </h2>
       <ol className="weekly-activity__bars">
         {bars.map((bar) => (
           <li
             key={bar.label}
             className={clsx("weekly-activity__day", { "weekly-activity__day--today": bar.isToday })}
-            aria-label={t("weekly.barLabel", { count: bar.count, weekday: bar.label })}
+            aria-label={t(isRelapse ? "weekly.relapseBarLabel" : "weekly.barLabel", {
+              count: bar.count,
+              weekday: bar.label,
+            })}
           >
             <span className="weekly-activity__count" aria-hidden="true">
               {bar.count}

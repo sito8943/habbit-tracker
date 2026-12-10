@@ -1,12 +1,15 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import HabitDialog from "./HabitDialog";
-import { createMockApi } from "@/test/mockApi";
+import { createMockApi, type MockApiSeed } from "@/test/mockApi";
 import { renderWithProviders } from "@/test/renderWithProviders";
 import { today } from "@/features/habits/utils/habits";
 
-const renderDialog = (props: Partial<Parameters<typeof HabitDialog>[0]> = {}) => {
-  const api = createMockApi();
+const renderDialog = (
+  props: Partial<Parameters<typeof HabitDialog>[0]> = {},
+  seed?: MockApiSeed
+) => {
+  const api = createMockApi(seed);
   const onClose = vi.fn();
   renderWithProviders(<HabitDialog open onClose={onClose} {...props} />, {
     apiManager: api.apiManager,
@@ -311,5 +314,70 @@ describe("HabitDialog", () => {
       renderDialog();
       expect(await screen.findByText(/No categories yet/)).toBeInTheDocument();
     });
+  });
+
+  it("picks Do or Quit; Quit hides the frequency and is sent as daily", async () => {
+    const { requests, onClose } = renderDialog();
+
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Smoking" } });
+    const build = screen.getByRole("radio", { name: "Do" });
+    expect(build).toHaveAttribute("aria-checked", "true");
+    expect(
+      screen.getByText("Something you want to do. Mark it when you do it.")
+    ).toBeInTheDocument();
+    // Weekdays picked first: Quit must still send daily
+    fireEvent.click(screen.getByRole("button", { name: "Every few days" }));
+
+    fireEvent.click(screen.getByRole("radio", { name: "Quit" }));
+    expect(screen.getByRole("radio", { name: "Quit" })).toHaveAttribute("aria-checked", "true");
+    expect(
+      screen.getByText(
+        "Something you want to stop. Every day counts as clean unless you mark a relapse."
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Frequency")).not.toBeInTheDocument();
+    expect(screen.getByText("Days in a row without it.")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Goal (optional)"), { target: { value: "30" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(requests.find((request) => request.path === "/habits/batch")?.body).toEqual([
+      expect.objectContaining({
+        kind: "quit",
+        frequency: "daily",
+        frequencyValue: 1,
+        goal: 30,
+      }),
+    ]);
+  });
+
+  it("opens a quit habit with Quit picked and lets the kind change", async () => {
+    const habit = {
+      id: 4,
+      clientId: "habit-4",
+      name: "Sugar",
+      color: "#e74c3c",
+      kind: "quit",
+      frequency: "daily",
+      frequencyValue: 1,
+      startDate: "2026-01-01",
+      createdAt: "2026-01-01T00:00:00.000000Z",
+      updatedAt: "2026-01-01T00:00:00.000000Z",
+    } as const;
+    const { requests, onClose } = renderDialog({ habit }, { habits: [habit] });
+
+    expect(await screen.findByRole("radio", { name: "Quit" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "Do" }));
+    expect(screen.getByText("Frequency")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(requests.find((request) => request.path === "/habits/batch")?.method).toBe("PATCH");
+    expect(requests.find((request) => request.path === "/habits/batch")?.body).toEqual([
+      expect.objectContaining({ id: 4, kind: "build", frequency: "daily" }),
+    ]);
   });
 });

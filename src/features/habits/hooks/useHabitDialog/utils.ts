@@ -1,6 +1,8 @@
 import {
   DEFAULT_HABIT_FREQUENCY_VALUE,
+  DEFAULT_HABIT_KIND,
   HabitFrequency,
+  HabitKind,
   type Habit,
 } from "@/features/habits/models";
 import type { HabitFields } from "@/features/habits/entities";
@@ -49,6 +51,7 @@ export const getInitialValues = (habit?: Habit): HabitFormValues => {
   const base: HabitFormValues = {
     name: "",
     color: DEFAULT_HABIT_COLOR,
+    kind: DEFAULT_HABIT_KIND,
     frequency: HabitFrequency.Daily,
     weekdays: DEFAULT_WEEKDAYS_MASK,
     counts: defaultCounts(),
@@ -64,6 +67,7 @@ export const getInitialValues = (habit?: Habit): HabitFormValues => {
     ...base,
     name: habit.name,
     color: habit.color,
+    kind: habit.kind,
     frequency: habit.frequency,
     time: habit.time ?? "",
     goal: habit.goal === undefined ? "" : String(habit.goal),
@@ -119,7 +123,10 @@ export const getFrequencyValue = (values: HabitFormValues): number | null => {
  */
 export const buildHabitFields = (values: HabitFormValues): HabitFields | null => {
   const name = values.name.trim();
-  const frequencyValue = getFrequencyValue(values);
+  // Quit habits are always daily (like mobile): the frequency inputs do not apply
+  const isQuit = values.kind === HabitKind.Quit;
+  const frequency = isQuit ? HabitFrequency.Daily : values.frequency;
+  const frequencyValue = isQuit ? DEFAULT_HABIT_FREQUENCY_VALUE : getFrequencyValue(values);
   if (!name || frequencyValue === null) return null;
 
   const goalText = values.goal.trim();
@@ -138,7 +145,8 @@ export const buildHabitFields = (values: HabitFormValues): HabitFields | null =>
   return {
     name,
     color: values.color,
-    frequency: values.frequency,
+    kind: values.kind,
+    frequency,
     frequencyValue,
     time: values.time === "" ? undefined : values.time,
     goal,

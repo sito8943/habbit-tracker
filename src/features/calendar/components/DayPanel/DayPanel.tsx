@@ -35,6 +35,7 @@ const DayPanel = () => {
               <span className="day-panel__name">{habit.name}</span>
               <HabitCheck
                 checked={habit.logged}
+                relapse={habit.isQuit}
                 label={habit.checkLabel}
                 disabled={isSyncing}
                 onToggle={() => onToggle(habit.id)}

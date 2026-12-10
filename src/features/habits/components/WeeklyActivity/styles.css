@@ -43,3 +43,12 @@
 .weekly-activity__day--today .weekly-activity__label {
   @apply text-status-today-text;
 }
+
+/* Relapses are not progress: error color instead of the habit color (>= 3:1 on the panel) */
+.weekly-activity--relapse .weekly-activity__bar {
+  @apply bg-error;
+}
+
+.weekly-activity--relapse .weekly-activity__day--today .weekly-activity__bar {
+  @apply bg-error;
+}

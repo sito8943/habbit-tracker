@@ -6,7 +6,7 @@ import type { HeatCell } from "@/features/habits/hooks/useProgressSummary";
 export type WeekdayBar = {
   /** Short weekday name, Monday first */
   label: string;
-  /** Days done on this weekday in the counted weeks */
+  /** Days logged on this weekday in the counted weeks (relapses for a quit habit) */
   count: number;
   /** Bar height, 0..100, relative to the busiest weekday */
   percent: number;
@@ -24,6 +24,8 @@ export type HabitGoalProgress = {
 export type HabitDetailViewModel = {
   id: number;
   name: string;
+  /** Quit habit: the heatmap shows clean days and the weekday bars relapses */
+  isQuit: boolean;
   /** Frequency and time, e.g. "Every day · 08:00" */
   subtitle: string;
   style: CSSProperties;
@@ -34,10 +36,13 @@ export type HabitDetailViewModel = {
   completedLabel: string;
   bars: WeekdayBar[];
   streak: number;
+  /** "Streak", or "Clean" for a quit habit */
+  streakLabel: string;
   streakUnit: string;
   bestStreak: number;
   /** Null when the habit has no goal */
   goal: HabitGoalProgress | null;
+  /** Logged today: done, or a relapse for a quit habit */
   loggedToday: boolean;
   actionLabel: string;
 };

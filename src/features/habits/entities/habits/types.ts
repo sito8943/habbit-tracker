@@ -1,11 +1,14 @@
 import type { Habit } from "@/features/habits/models";
-import type { HabitFrequency } from "@/features/habits/models";
+import type { HabitFrequency, HabitKind } from "@/features/habits/models";
 
 /** What the new/edit habit dialog can set */
 export type HabitFields = {
   name: string;
   /** `#RRGGBB` */
   color: string;
+  /** Build = something to do; quit = something to stop (its logs are relapses) */
+  kind: HabitKind;
+  /** Quit habits are always "daily" with a value of 1 */
   frequency: HabitFrequency;
   /** Weekday bitmask (Monday = bit 0), every-N days, or times per week/month; 0 for daily */
   frequencyValue: number;

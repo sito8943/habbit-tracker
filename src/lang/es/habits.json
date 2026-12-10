@@ -55,7 +55,11 @@
     "markToday": "Marcar hoy como hecho",
     "markDay": "Marcar como hecho",
     "undoToday": "Deshacer hoy",
-    "undoDay": "Deshacer"
+    "undoDay": "Deshacer",
+    "relapseToday": "He recaído hoy",
+    "undoRelapseToday": "Deshacer la recaída de hoy",
+    "relapseDay": "Recaí este día",
+    "undoRelapseDay": "Deshacer esta recaída"
   },
   "colors": {
     "legend": "Color",
@@ -82,7 +86,8 @@
     "empty": "Aún no tienes hábitos.",
     "emptyHint": "Te lleva menos de un minuto. Podrás cambiarlo más tarde.",
     "noStreak": "Aún sin racha",
-    "markDone": "Marcar {{name}} como hecho"
+    "markDone": "Marcar {{name}} como hecho",
+    "markRelapse": "Marcar una recaída en {{name}}"
   },
   "fab": {
     "label": "Nuevo hábito"
@@ -96,7 +101,8 @@
     "streakLabel": "Racha ({{unit}})",
     "bestStreak": "Mejor racha",
     "openDetails": "Ver detalles",
-    "delete": "Eliminar hábito"
+    "delete": "Eliminar hábito",
+    "cleanLabel": "Sin recaer ({{unit}})"
   },
   "deleteDialog": {
     "title": "¿Eliminar «{{name}}»?",
@@ -116,7 +122,9 @@
     "endDate": "Termina el (opcional)",
     "endDateHint": "Último día que cuenta. Vacío = sin fin.",
     "save": "Guardar hábito",
-    "saving": "Guardando..."
+    "saving": "Guardando...",
+    "goalHintQuit": "Días seguidos sin hacerlo.",
+    "goalPlaceholderQuit": "p. ej. 30 días seguidos"
   },
   "categoryField": {
     "legend": "Categoría",
@@ -162,7 +170,8 @@
     "reached": "Meta alcanzada.",
     "remaining_one": "Falta {{count}}.",
     "remaining_other": "Faltan {{count}}.",
-    "ariaLabel": "Progreso de la meta"
+    "ariaLabel": "Progreso de la meta",
+    "countQuit": "{{done}}/{{total}} días seguidos"
   },
   "heatmap": {
     "ariaLabel": "Proporción de hábitos hechos cada día en las últimas 26 semanas",
@@ -174,7 +183,11 @@
     "title_one": "Actividad semanal · {{count}} semana",
     "title_other": "Actividad semanal · {{count}} semanas",
     "barLabel_one": "{{weekday}}: {{count}} vez",
-    "barLabel_other": "{{weekday}}: {{count}} veces"
+    "barLabel_other": "{{weekday}}: {{count}} veces",
+    "relapsesTitle_one": "Recaídas por día · {{count}} semana",
+    "relapsesTitle_other": "Recaídas por día · {{count}} semanas",
+    "relapseBarLabel_one": "{{weekday}}: {{count}} recaída",
+    "relapseBarLabel_other": "{{weekday}}: {{count}} recaídas"
   },
   "detail": {
     "back": "Volver a Hoy",
@@ -187,7 +200,11 @@
     "bestStreak": "Mejor racha",
     "bestStreakCaption": "Récord histórico",
     "completedDays_one": "{{count}} día completado",
-    "completedDays_other": "{{count}} días completados"
+    "completedDays_other": "{{count}} días completados",
+    "cleanStreak": "Sin recaer",
+    "cleanDays_one": "{{count}} día limpio",
+    "cleanDays_other": "{{count}} días limpios",
+    "cleanHeatAriaLabel": "Días sin recaídas en los últimos 6 meses"
   },
   "units": {
     "days_one": "día",
@@ -198,5 +215,18 @@
     "weeks_other": "semanas",
     "months_one": "mes",
     "months_other": "meses"
-  }
+  },
+  "kindField": {
+    "legend": "Tipo",
+    "options": {
+      "build": "Hacer",
+      "quit": "Dejar"
+    },
+    "hints": {
+      "build": "Algo que quieres hacer. Márcalo cuando lo hagas.",
+      "quit": "Algo que quieres dejar. Cada día cuenta como limpio salvo que marques una recaída."
+    }
+  },
+  "streak_clean_one": "{{count}} día sin recaer",
+  "streak_clean_other": "{{count}} días sin recaer"
 }

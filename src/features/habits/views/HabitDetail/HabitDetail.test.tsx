@@ -120,4 +120,47 @@ describe("HabitDetail view", () => {
     await screen.findByRole("heading", { level: 1, name: "Run" }, { timeout: 10_000 });
     expect(screen.queryByText("Health")).not.toBeInTheDocument();
   });
+
+  it("shows a quit habit by clean days, relapses and a days-in-a-row goal", async () => {
+    const day = today();
+    renderDetail("/habits/1", {
+      habits: [
+        {
+          id: 1,
+          name: "Sugar",
+          color: "#e74c3c",
+          kind: "quit",
+          goal: 30,
+          startDate: addDays(day, -9),
+        },
+      ],
+      logs: [{ id: 1, habitId: 1, logDate: addDays(day, -4) }],
+    });
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Sugar" }, { timeout: 10_000 })
+    ).toBeInTheDocument();
+    // Clean since the relapse 4 days ago; 9 clean days out of 10 since the start (today included)
+    expect(screen.getByText("9 clean days")).toBeInTheDocument();
+    expect(screen.getByText("Clean")).toBeInTheDocument();
+    expect(screen.getByText("4/30 days in a row")).toBeInTheDocument();
+    expect(screen.getByText(/Relapses by weekday/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "I relapsed today" })).toBeInTheDocument();
+  });
+
+  it("logs and undoes today's relapse", async () => {
+    const { state } = renderDetail("/habits/1", {
+      habits: [
+        { id: 1, name: "Sugar", color: "#e74c3c", kind: "quit", startDate: addDays(today(), -3) },
+      ],
+    });
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: "I relapsed today" }, { timeout: 10_000 })
+    );
+
+    expect(await screen.findByRole("button", { name: "Undo today’s relapse" })).toBeInTheDocument();
+    expect(state.logs.some((log) => log.habitId === 1 && log.logDate === today())).toBe(true);
+    expect(screen.getByText("3 clean days")).toBeInTheDocument();
+  });
 });

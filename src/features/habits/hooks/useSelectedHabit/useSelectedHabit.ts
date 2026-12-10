@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { getFrequencyLabel } from "@/features/habits/utils/frequency";
-import { getLoggedDays, isLogged, today } from "@/features/habits/utils/habits";
+import { getLoggedDays, isLogged, isQuitHabit, today } from "@/features/habits/utils/habits";
 import { createHabitSchedule } from "@/features/habits/utils/schedule";
 import { createHabitStyle } from "@/features/habits/hooks/useHabitList";
 import type { SelectedHabitViewModel, UseSelectedHabitResult } from "./types";
@@ -31,7 +31,8 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
       unit,
     } = createHabitSchedule(found, getLoggedDays(logs, found.id)).streak();
     const logged = isLogged(logs, found.id, selectedDate);
-    const action = getActionText({ logged, isToday: selectedDate === today() }, t);
+    const isQuit = isQuitHabit(found);
+    const action = getActionText({ logged, isToday: selectedDate === today(), isQuit }, t);
     return {
       id: found.id,
       name: found.name,
@@ -40,6 +41,7 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
       bestStreak,
       streakUnit: t(`units.${unit}`, { count: streak }),
       logged,
+      isQuit,
       actionLabel: action,
       style: createHabitStyle(found.color),
     };

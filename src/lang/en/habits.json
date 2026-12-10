@@ -55,7 +55,11 @@
     "markToday": "Mark today as done",
     "markDay": "Mark as done",
     "undoToday": "Undo today",
-    "undoDay": "Undo"
+    "undoDay": "Undo",
+    "relapseToday": "I relapsed today",
+    "undoRelapseToday": "Undo today’s relapse",
+    "relapseDay": "I relapsed this day",
+    "undoRelapseDay": "Undo this relapse"
   },
   "colors": {
     "legend": "Colour",
@@ -82,7 +86,8 @@
     "empty": "No habits yet.",
     "emptyHint": "Takes less than a minute. You can change it later.",
     "noStreak": "No streak yet",
-    "markDone": "Mark {{name}} as done"
+    "markDone": "Mark {{name}} as done",
+    "markRelapse": "Mark a relapse on {{name}}"
   },
   "fab": {
     "label": "New habit"
@@ -96,7 +101,8 @@
     "streakLabel": "Streak ({{unit}})",
     "bestStreak": "Best streak",
     "openDetails": "Open details",
-    "delete": "Delete habit"
+    "delete": "Delete habit",
+    "cleanLabel": "Clean ({{unit}})"
   },
   "deleteDialog": {
     "title": "Delete “{{name}}”?",
@@ -116,7 +122,9 @@
     "endDate": "Ends on (optional)",
     "endDateHint": "Last day it counts. Leave empty for no end.",
     "save": "Save habit",
-    "saving": "Saving..."
+    "saving": "Saving...",
+    "goalHintQuit": "Days in a row without it.",
+    "goalPlaceholderQuit": "e.g. 30 days in a row"
   },
   "categoryField": {
     "legend": "Category",
@@ -162,7 +170,8 @@
     "reached": "Goal reached.",
     "remaining_one": "{{count}} to go.",
     "remaining_other": "{{count}} to go.",
-    "ariaLabel": "Goal progress"
+    "ariaLabel": "Goal progress",
+    "countQuit": "{{done}}/{{total}} days in a row"
   },
   "heatmap": {
     "ariaLabel": "Share of habits done each day over the last 26 weeks",
@@ -174,7 +183,11 @@
     "title_one": "Weekly activity · {{count}} week",
     "title_other": "Weekly activity · {{count}} weeks",
     "barLabel_one": "{{weekday}}: {{count}} time",
-    "barLabel_other": "{{weekday}}: {{count}} times"
+    "barLabel_other": "{{weekday}}: {{count}} times",
+    "relapsesTitle_one": "Relapses by weekday · {{count}} week",
+    "relapsesTitle_other": "Relapses by weekday · {{count}} weeks",
+    "relapseBarLabel_one": "{{weekday}}: {{count}} relapse",
+    "relapseBarLabel_other": "{{weekday}}: {{count}} relapses"
   },
   "detail": {
     "back": "Back to Today",
@@ -187,7 +200,11 @@
     "bestStreak": "Best streak",
     "bestStreakCaption": "All-time record",
     "completedDays_one": "{{count}} day completed",
-    "completedDays_other": "{{count}} days completed"
+    "completedDays_other": "{{count}} days completed",
+    "cleanStreak": "Clean",
+    "cleanDays_one": "{{count}} clean day",
+    "cleanDays_other": "{{count}} clean days",
+    "cleanHeatAriaLabel": "Days without a relapse over the last 6 months"
   },
   "units": {
     "days_one": "day",
@@ -198,5 +215,18 @@
     "weeks_other": "weeks",
     "months_one": "month",
     "months_other": "months"
-  }
+  },
+  "kindField": {
+    "legend": "Type",
+    "options": {
+      "build": "Do",
+      "quit": "Quit"
+    },
+    "hints": {
+      "build": "Something you want to do. Mark it when you do it.",
+      "quit": "Something you want to stop. Every day counts as clean unless you mark a relapse."
+    }
+  },
+  "streak_clean_one": "{{count}} day clean",
+  "streak_clean_other": "{{count}} days clean"
 }

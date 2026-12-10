@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import type { CategoryChipData } from "@/features/categories/models";
 import type { Habit, LogEntry } from "@/features/habits/models";
 import type { StreakUnit } from "@/features/habits/models";
-import { getLoggedDays, isLogged } from "@/features/habits/utils/habits";
+import { getLoggedDays, isLogged, isQuitHabit } from "@/features/habits/utils/habits";
 import { createHabitSchedule } from "@/features/habits/utils/schedule";
 import type { HabitListItemViewModel } from "./types";
 
@@ -12,8 +12,16 @@ export const createHabitStyle = (habitColor: string): CSSProperties =>
   ({ "--habit-color": habitColor }) as CSSProperties;
 
 /** "3-day streak", "2-week streak"... by what the streak counts */
-export const getStreakLabel = (streak: number, unit: StreakUnit, t: TFunction<"habits">): string =>
-  streak > 0 ? t("streak", { count: streak, context: unit }) : t("list.noStreak");
+export const getStreakLabel = (
+  streak: number,
+  unit: StreakUnit,
+  t: TFunction<"habits">,
+  isQuit = false
+): string => {
+  // Quit habits always say how many days are clean, even none (like mobile)
+  if (isQuit) return t("streak", { count: streak, context: "clean" });
+  return streak > 0 ? t("streak", { count: streak, context: unit }) : t("list.noStreak");
+};
 
 export const mapHabitToListItem = (
   habit: Habit,
@@ -27,16 +35,18 @@ export const mapHabitToListItem = (
     habit,
     getLoggedDays(logs, habit.id)
   ).streak();
+  const isQuit = isQuitHabit(habit);
   return {
     id: habit.id,
     name: habit.name,
     time: habit.time,
     category,
     streak,
-    streakLabel: getStreakLabel(streak, unit, t),
+    streakLabel: getStreakLabel(streak, unit, t, isQuit),
+    isQuit,
     logged: isLogged(logs, habit.id, selectedDate),
     selected: habit.id === selectedHabitId,
-    checkLabel: t("list.markDone", { name: habit.name }),
+    checkLabel: t(isQuit ? "list.markRelapse" : "list.markDone", { name: habit.name }),
     style: createHabitStyle(habit.color),
   };
 };

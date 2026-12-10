@@ -36,7 +36,9 @@ const SelectedHabitCard = () => {
       <dl className="selected-habit__stats">
         <div className="selected-habit__stat">
           <dt className="selected-habit__stat-label">
-            {t("selected.streakLabel", { unit: habit.streakUnit })}
+            {t(habit.isQuit ? "selected.cleanLabel" : "selected.streakLabel", {
+              unit: habit.streakUnit,
+            })}
           </dt>
           <dd className="selected-habit__stat-value">{habit.streak}</dd>
         </div>
@@ -47,8 +49,8 @@ const SelectedHabitCard = () => {
       </dl>
       <div className="selected-habit__actions">
         <Button
-          variant={habit.logged ? "outlined" : "filled"}
-          color={habit.logged ? "secondary" : "primary"}
+          variant={habit.logged || habit.isQuit ? "outlined" : "filled"}
+          color={habit.isQuit && !habit.logged ? "error" : habit.logged ? "secondary" : "primary"}
           className="selected-habit__action"
           disabled={isSyncing}
           onClick={onToggle}

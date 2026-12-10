@@ -10,7 +10,7 @@ const TODAY = "2026-12-03";
 
 describe("buildHabitHeat", () => {
   it("fills whole weeks up to the current one and marks done days", () => {
-    const cells = buildHabitHeat(new Set(["2026-12-01", "2026-11-30"]), TODAY, 2);
+    const cells = buildHabitHeat((day) => ["2026-12-01", "2026-11-30"].includes(day), TODAY, 2);
 
     expect(cells).toHaveLength(14);
     expect(cells[0].date).toBe("2026-11-23");

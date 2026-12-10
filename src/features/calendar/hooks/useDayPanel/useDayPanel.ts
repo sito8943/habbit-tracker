@@ -2,7 +2,13 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { createHabitStyle } from "@/features/habits/hooks";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
-import { getActiveHabits, isLogged, parseDate, today } from "@/features/habits/utils/habits";
+import {
+  getActiveHabits,
+  isLogged,
+  isQuitHabit,
+  parseDate,
+  today,
+} from "@/features/habits/utils/habits";
 import { DATE_FORMAT, WEEKDAY_FORMAT } from "./constants";
 import type { UseDayPanelResult } from "./types";
 import { getDaySummary } from "./utils";
@@ -20,14 +26,18 @@ export const useDayPanel = (): UseDayPanelResult => {
         id: habit.id,
         name: habit.name,
         logged: isLogged(logs, habit.id, selectedDate),
-        checkLabel: tHabits("list.markDone", { name: habit.name }),
+        isQuit: isQuitHabit(habit),
+        checkLabel: tHabits(isQuitHabit(habit) ? "list.markRelapse" : "list.markDone", {
+          name: habit.name,
+        }),
         style: createHabitStyle(habit.color),
       })),
     [habits, logs, selectedDate, tHabits]
   );
 
   const date = parseDate(selectedDate);
-  const done = items.filter((habit) => habit.logged).length;
+  // A quit habit counts as done on a clean day: its log is a relapse
+  const done = items.filter((habit) => habit.isQuit !== habit.logged).length;
 
   return {
     weekday: date.toLocaleDateString(language, WEEKDAY_FORMAT),

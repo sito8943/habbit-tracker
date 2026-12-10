@@ -6,7 +6,7 @@ import { useCategoriesContext } from "@/features/categories/providers/Categories
 import { isSpanish } from "@/features/categories/utils";
 import { AppRoute, RouteParam } from "@/shared/utils/routes";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
-import { getLoggedDays, today } from "@/features/habits/utils/habits";
+import { getLoggedDays, isQuitHabit, today } from "@/features/habits/utils/habits";
 import { createHabitSchedule } from "@/features/habits/utils/schedule";
 import { createHabitStyle } from "@/features/habits/hooks/useHabitList";
 import { getActionText } from "@/features/habits/hooks/useSelectedHabit";
@@ -33,22 +33,26 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     if (!found) return null;
     const todayDate = today();
     const logged = getLoggedDays(logs, found.id);
-    const heat = buildHabitHeat(logged, todayDate, HABIT_HEAT_WEEKS);
-    const completed = heat.filter((cell) => cell.level > 0).length;
     const schedule = createHabitSchedule(found, logged);
+    const isQuit = isQuitHabit(found);
+    // Build: days done. Quit: days without a relapse since the start
+    const heat = buildHabitHeat(schedule.isDone, todayDate, HABIT_HEAT_WEEKS);
+    const completed = heat.filter((cell) => cell.level > 0).length;
     const { current: streak, best: bestStreak, unit } = schedule.streak(todayDate);
     const loggedToday = logged.has(todayDate);
-    const action = getActionText({ logged: loggedToday, isToday: true }, t);
+    const action = getActionText({ logged: loggedToday, isToday: true, isQuit }, t);
     return {
       id: found.id,
       name: found.name,
+      isQuit,
       subtitle: getHabitSubtitle(found, t),
       style: createHabitStyle(found.color),
       category: findCategoryChip(categories, found.categoryId, spanish) ?? null,
       heat,
-      completedLabel: t("detail.completedDays", { count: completed }),
+      completedLabel: t(isQuit ? "detail.cleanDays" : "detail.completedDays", { count: completed }),
       bars: getWeekdayBars(logged, todayDate, WEEKLY_ACTIVITY_WEEKS, t),
       streak,
+      streakLabel: t(isQuit ? "detail.cleanStreak" : "detail.streak"),
       streakUnit: t(`units.${unit}`, { count: streak }),
       bestStreak,
       goal: getGoalProgress(found.goal, schedule.goalProgress(todayDate)),

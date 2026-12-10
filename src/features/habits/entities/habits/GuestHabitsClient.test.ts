@@ -3,7 +3,7 @@ import { GuestStore } from "@/features/habits/entities/guest";
 import { GuestLogsClient } from "@/features/habits/entities/habitLogs/GuestLogsClient";
 import { GuestHabitsClient } from "./GuestHabitsClient";
 
-const DAILY = { frequency: "daily", frequencyValue: 0 } as const;
+const DAILY = { kind: "build", frequency: "daily", frequencyValue: 0 } as const;
 
 describe("GuestHabitsClient", () => {
   beforeEach(() => localStorage.clear());
@@ -39,6 +39,7 @@ describe("GuestHabitsClient", () => {
     const id = await client.createHabit({
       name: "Read",
       color: "#00806a",
+      kind: "build",
       frequency: "week",
       frequencyValue: 3,
       time: "08:00",
@@ -48,7 +49,13 @@ describe("GuestHabitsClient", () => {
 
     await client.updateHabit({
       habit,
-      fields: { name: "Read more", color: "#e74c3c", frequency: "weekdays", frequencyValue: 5 },
+      fields: {
+        name: "Read more",
+        color: "#e74c3c",
+        kind: "build",
+        frequency: "weekdays",
+        frequencyValue: 5,
+      },
     });
 
     const [updated] = await client.listHabits();
