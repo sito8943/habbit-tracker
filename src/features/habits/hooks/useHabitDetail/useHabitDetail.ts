@@ -5,6 +5,7 @@ import { findCategoryChip } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
 import { isSpanish } from "@/features/categories/utils";
 import { AppRoute, RouteParam } from "@/shared/utils/routes";
+import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { getLoggedDays, isQuitHabit, today } from "@/features/habits/utils/habits";
 import { createHabitSchedule } from "@/features/habits/utils/schedule";
@@ -22,6 +23,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
   const params = useParams();
   const habitId = Number(params[RouteParam.HabitId]);
   const navigate = useNavigate();
+  const { weekStart } = useWeekStart();
   const { habits, logs, isLoading, isSyncing, isDeletingHabit, toggleLog, deleteHabit } =
     useHabitsContext();
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -33,10 +35,10 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     if (!found) return null;
     const todayDate = today();
     const logged = getLoggedDays(logs, found.id);
-    const schedule = createHabitSchedule(found, logged);
+    const schedule = createHabitSchedule(found, logged, weekStart);
     const isQuit = isQuitHabit(found);
     // Build: days done. Quit: days without a relapse since the start
-    const heat = buildHabitHeat(schedule.isDone, todayDate, HABIT_HEAT_WEEKS);
+    const heat = buildHabitHeat(schedule.isDone, todayDate, HABIT_HEAT_WEEKS, weekStart);
     const completed = heat.filter((cell) => cell.level > 0).length;
     const { current: streak, best: bestStreak, unit } = schedule.streak(todayDate);
     const loggedToday = logged.has(todayDate);
@@ -60,7 +62,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
       loggedToday,
       actionLabel: action,
     };
-  }, [found, logs, t, categories, spanish]);
+  }, [found, logs, t, categories, spanish, weekStart]);
 
   const onToggleToday = useCallback(() => {
     if (found) toggleLog(found.id, today());

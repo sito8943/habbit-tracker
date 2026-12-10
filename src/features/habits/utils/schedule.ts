@@ -10,7 +10,7 @@ import {
   type Streak,
 } from "@/features/habits/models";
 import { normalizeFrequency } from "./frequency";
-import { addDays, parseDate, today } from "./habits";
+import { addDays, getWeekStartOffset, parseDate, today } from "./habits";
 
 /** Port of mobile `HabitSchedule` (core/model/Schedule.kt): same rules, same results */
 
@@ -76,8 +76,7 @@ const previousMonth = (monthStart: string): string => addDays(monthStart, -1).sl
 
 /** First day of the week holding `day` */
 const weekOf = (day: string, weekStart: WeekStart): string => {
-  const first = weekStart === WeekStart.Monday ? 0 : 6;
-  return addDays(day, -((weekdayIndex(day) - first + 7) % 7));
+  return addDays(day, -getWeekStartOffset(parseDate(day).getDay(), weekStart));
 };
 
 /**

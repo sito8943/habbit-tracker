@@ -1,19 +1,21 @@
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { WEEKDAYS } from "@/features/habits/utils/constants";
+import { getWeekdaysFrom } from "@/features/habits/utils/habits";
+import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useCalendarMonth } from "@/features/calendar/hooks";
 import type { MonthGridProps } from "./types";
 import "./styles.css";
 
-/** One month, Monday first: each past day shows how many habits got done; pick one to log it */
+/** One month, weeks starting on the chosen day: each past day shows how many habits got done; pick one to log it */
 const MonthGrid = ({ year, month }: MonthGridProps) => {
   const { t } = useTranslation(["calendar", "habits"]);
+  const { weekStart } = useWeekStart();
   const { leadingBlanks, days, onPick } = useCalendarMonth({ year, month });
 
   return (
     <div className="month-grid">
       <div className="month-grid__days" role="group" aria-label={t("grid.ariaLabel")}>
-        {WEEKDAYS.map((weekday) => (
+        {getWeekdaysFrom(weekStart).map((weekday) => (
           <span key={weekday} className="month-grid__weekday" aria-hidden="true">
             {t(`habits:weekdays.short.${weekday}`)}
           </span>

@@ -1,13 +1,14 @@
 import type { TFunction } from "i18next";
+import type { WeekStart } from "@/features/habits/models";
 import { getDayFill } from "@/features/habits/hooks";
-import { formatDate } from "@/features/habits/utils/habits";
+import { formatDate, getWeekStartOffset } from "@/features/habits/utils/habits";
 import type { HabitSchedule } from "@/features/habits/utils/schedule";
 import { DAY_LABEL_FORMAT } from "./constants";
 import type { CalendarDay } from "./types";
 
-/** @returns empty cells before day 1 of the month, weeks starting on Monday */
-export const getLeadingBlanks = (year: number, month: number): number =>
-  (new Date(year, month, 1).getDay() + 6) % 7;
+/** @returns empty cells before day 1 of the month, weeks starting on `weekStart` */
+export const getLeadingBlanks = (year: number, month: number, weekStart: WeekStart): number =>
+  getWeekStartOffset(new Date(year, month, 1).getDay(), weekStart);
 
 type DayContext = {
   /** One per habit */

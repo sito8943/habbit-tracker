@@ -81,6 +81,26 @@ describe("ScheduleTest", () => {
     expect(scheduleOf({ type: "interval", days: 3 }, [d(4)]).streak(TODAY).current).toBe(0);
   });
 
+  it("a Saturday and Sunday log share a week only when weeks start on Monday", () => {
+    // Sat 21 and Sun 22 Nov, twice a week
+    const logs = [d(1), TODAY];
+    const mondayWeek = scheduleOf({ type: "week", times: 2 }, logs, WeekStart.Monday);
+    expect(mondayWeek.periodProgress(TODAY)).toEqual({
+      done: 2,
+      target: 2,
+      unit: StreakUnit.Weeks,
+    });
+    expect(mondayWeek.streak(TODAY).current).toBe(1);
+
+    const sundayWeek = scheduleOf({ type: "week", times: 2 }, logs, WeekStart.Sunday);
+    expect(sundayWeek.periodProgress(TODAY)).toEqual({
+      done: 1,
+      target: 2,
+      unit: StreakUnit.Weeks,
+    });
+    expect(sundayWeek.streak(TODAY).current).toBe(0);
+  });
+
   it("once a week done on Sunday still counts on Monday when weeks start on Sunday", () => {
     const monday = addDays(TODAY, 1);
     const sundayWeek = scheduleOf({ type: "week", times: 1 }, [TODAY], WeekStart.Sunday);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import i18n from "@/i18n";
-import type { Habit } from "@/features/habits/models";
+import { WeekStart, type Habit } from "@/features/habits/models";
 import { buildHabitHeat, getGoalProgress, getHabitSubtitle, getWeekdayBars } from "./utils";
 
 const t = i18n.getFixedT("en", "habits");
@@ -10,7 +10,12 @@ const TODAY = "2026-12-03";
 
 describe("buildHabitHeat", () => {
   it("fills whole weeks up to the current one and marks done days", () => {
-    const cells = buildHabitHeat((day) => ["2026-12-01", "2026-11-30"].includes(day), TODAY, 2);
+    const cells = buildHabitHeat(
+      (day) => ["2026-12-01", "2026-11-30"].includes(day),
+      TODAY,
+      2,
+      WeekStart.Monday
+    );
 
     expect(cells).toHaveLength(14);
     expect(cells[0].date).toBe("2026-11-23");
@@ -21,6 +26,19 @@ describe("buildHabitHeat", () => {
       "2026-12-04",
       "2026-12-05",
       "2026-12-06",
+    ]);
+  });
+});
+
+describe("buildHabitHeat with weeks from Sunday", () => {
+  it("starts each column on Sunday", () => {
+    const cells = buildHabitHeat(() => false, TODAY, 2, WeekStart.Sunday);
+
+    expect(cells).toHaveLength(14);
+    expect(cells[0].date).toBe("2026-11-22");
+    expect(cells.filter((c) => c.isFuture).map((c) => c.date)).toEqual([
+      "2026-12-04",
+      "2026-12-05",
     ]);
   });
 });
