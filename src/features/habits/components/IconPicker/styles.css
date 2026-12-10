@@ -1,0 +1,39 @@
+@reference "@/index.css";
+
+.icon-picker {
+  @apply m-0 flex min-w-0 flex-col gap-3 border-0 p-0;
+}
+
+.icon-picker__legend {
+  @apply mb-1.5 p-0 text-xs font-medium text-on-surface-variant;
+}
+
+/* Many icons: the grid scrolls instead of stretching the dialog */
+.icon-picker__grid {
+  @apply grid max-h-52 grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] gap-2 overflow-y-auto p-1;
+}
+
+.icon-picker__hint {
+  @apply m-0 text-xs text-on-surface-variant;
+}
+
+/* Selection is drawn on the cell itself (border + tint), never as an outer ring; the 1px border
+   is always there so nothing shifts. Icon mixed toward the text color for >= 3:1 on the tint. */
+.icon-picker__cell {
+  @apply flex size-10 cursor-pointer items-center justify-center rounded-lg border border-solid border-transparent p-0 text-lg transition-colors duration-200 ease-out;
+  background-color: color-mix(in srgb, var(--habit-color) 12%, var(--color-surface));
+  color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
+
+  &:hover {
+    @apply shadow-1;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  &[aria-checked="true"] {
+    background-color: color-mix(in srgb, var(--habit-color) 28%, var(--color-surface));
+    border-color: color-mix(in srgb, var(--habit-color) 70%, var(--color-on-surface));
+  }
+}

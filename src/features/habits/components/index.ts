@@ -11,6 +11,7 @@ export { HabitFrequencyField } from "./HabitFrequencyField";
 export { HabitKindField } from "./HabitKindField";
 export { HabitList } from "./HabitList";
 export { HabitTile } from "./HabitTile";
+export { IconPicker } from "./IconPicker";
 export { Heatmap } from "./Heatmap";
 export { NewHabitFab } from "./NewHabitFab";
 export { ProgressSummary } from "./ProgressSummary";
