@@ -2,8 +2,8 @@ import { faChevronDown, faFire } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { useHeatmapColumns, useProgressSummary } from "../../hooks";
-import { CompactHeatmap } from "../CompactHeatmap";
+import { useHeatmapColumns, useProgressSummary } from "@/features/habits/hooks";
+import { CompactHeatmap } from "@/features/habits/components/CompactHeatmap";
 import { getProgressStyle } from "./utils";
 import "./styles.css";
 

@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { AppRoute, getAbsoluteRoute } from "../../../../shared/utils/routes";
-import { useApiManager } from "../../../../shared/providers/Api";
-import { getAuthErrorMessage } from "../../utils";
+import { AppRoute, getAbsoluteRoute } from "@/shared/utils/routes";
+import { useApiManager } from "@/shared/providers/Api";
+import { getAuthErrorMessage } from "@/features/auth/utils";
 
 export const useRecovery = () => {
   const { t } = useTranslation("auth");

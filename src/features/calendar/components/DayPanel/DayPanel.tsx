@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Notice } from "../../../../shared/components/Notice";
-import { HabitCheck, HabitTile } from "../../../habits/components";
-import { useDayPanel } from "../../hooks";
+import { Notice } from "@/shared/components/Notice";
+import { HabitCheck, HabitTile } from "@/features/habits/components";
+import { useDayPanel } from "@/features/calendar/hooks";
 import "./styles.css";
 
 /** The selected day: how much got done, and its habits to check or uncheck */

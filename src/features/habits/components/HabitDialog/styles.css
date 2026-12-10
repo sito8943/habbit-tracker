@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 /* Wider than the @sito/ui default; --container-dialog is a theme token */
 .habit-dialog {

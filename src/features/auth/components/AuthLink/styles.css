@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .auth-link {
   @apply text-primary no-underline;

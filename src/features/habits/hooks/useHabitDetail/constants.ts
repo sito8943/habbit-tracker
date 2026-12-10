@@ -1,4 +1,4 @@
-import type { HeatLevel } from "../useProgressSummary";
+import type { HeatLevel } from "@/features/habits/hooks/useProgressSummary";
 
 /** Weeks shown in the habit heatmap (about 6 months) */
 export const HABIT_HEAT_WEEKS = 26;

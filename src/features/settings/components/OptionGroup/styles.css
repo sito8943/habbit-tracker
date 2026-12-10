@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .option-group {
   @apply flex flex-wrap gap-2;

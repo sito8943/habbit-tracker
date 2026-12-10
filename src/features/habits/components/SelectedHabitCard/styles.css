@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 /* Card: radius 16, padding 24 (padding >= radius); inner panels radius 12 */
 .selected-habit {

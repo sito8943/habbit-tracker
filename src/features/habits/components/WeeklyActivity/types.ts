@@ -1,4 +1,4 @@
-import type { WeekdayBar } from "../../hooks";
+import type { WeekdayBar } from "@/features/habits/hooks";
 
 export type WeeklyActivityProps = {
   bars: WeekdayBar[];

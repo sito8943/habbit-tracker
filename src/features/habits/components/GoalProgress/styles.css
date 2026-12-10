@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .goal-progress {
   @apply flex flex-col gap-2.5 rounded-xl bg-surface-variant p-4;

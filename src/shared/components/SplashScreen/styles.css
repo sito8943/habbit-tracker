@@ -1,4 +1,4 @@
-@reference "../../../index.css";
+@reference "@/index.css";
 
 .splash-screen {
   @apply flex min-h-dvh w-full items-center justify-center bg-background;

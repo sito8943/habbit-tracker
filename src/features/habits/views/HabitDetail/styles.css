@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .habit-detail {
   @apply flex flex-col gap-7;

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach } from "vitest";
 import { cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import i18n from "../i18n";
+import i18n from "@/i18n";
 
 // Specs assert the English copy whatever the machine language is
 beforeEach(async () => {

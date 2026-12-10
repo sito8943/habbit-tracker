@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 /* Icon mixed toward the text color so it keeps >= 3:1 on the tinted tile in both themes */
 .habit-tile {

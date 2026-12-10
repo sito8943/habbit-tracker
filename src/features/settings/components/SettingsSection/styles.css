@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .settings-section {
   @apply flex flex-col gap-3 border-0 border-b border-solid border-outline-variant pb-6 last:border-b-0;

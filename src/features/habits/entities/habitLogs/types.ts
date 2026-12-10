@@ -1,4 +1,4 @@
-import type { LogEntry } from "../../models";
+import type { LogEntry } from "@/features/habits/models";
 
 export type ToggleLogInput = {
   habitId: number;

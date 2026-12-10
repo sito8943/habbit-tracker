@@ -1,4 +1,4 @@
-import type { HabitFrequency } from "../../models";
+import type { HabitFrequency } from "@/features/habits/models";
 
 export type HabitFrequencyFieldProps = {
   frequency: HabitFrequency;

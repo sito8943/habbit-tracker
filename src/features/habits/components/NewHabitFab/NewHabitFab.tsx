@@ -1,7 +1,7 @@
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../shared/components/Button";
+import { Button } from "@/shared/components/Button";
 import type { NewHabitFabProps } from "./types";
 import "./styles.css";
 

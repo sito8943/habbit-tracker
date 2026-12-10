@@ -1,4 +1,4 @@
-import { parseDate } from "../../../habits/utils/habits";
+import { parseDate } from "@/features/habits/utils/habits";
 import type { VisibleMonth } from "./types";
 
 /** @param day - `YYYY-MM-DD` */

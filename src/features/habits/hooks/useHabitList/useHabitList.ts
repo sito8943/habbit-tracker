@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useHabitsContext } from "../../providers/Habits";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
 import type { UseHabitListResult } from "./types";
 import { mapHabitToListItem } from "./utils";
 

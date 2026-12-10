@@ -1,10 +1,10 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { COUNTED_FREQUENCY_LIMITS, isCountedFrequency } from "../../hooks";
-import { countWeekdays } from "../../utils/frequency";
-import { HABIT_FREQUENCIES, HabitFrequency } from "../../models";
-import { HabitField } from "../HabitField";
-import { WeekdayToggles } from "../WeekdayToggles";
+import { COUNTED_FREQUENCY_LIMITS, isCountedFrequency } from "@/features/habits/hooks";
+import { countWeekdays } from "@/features/habits/utils/frequency";
+import { HABIT_FREQUENCIES, HabitFrequency } from "@/features/habits/models";
+import { HabitField } from "@/features/habits/components/HabitField";
+import { WeekdayToggles } from "@/features/habits/components/WeekdayToggles";
 import type { HabitFrequencyFieldProps } from "./types";
 import "./styles.css";
 

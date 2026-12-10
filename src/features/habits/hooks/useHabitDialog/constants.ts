@@ -1,4 +1,4 @@
-import { HabitFrequency } from "../../models";
+import { HabitFrequency } from "@/features/habits/models";
 
 /** Frequencies that take a number */
 export type CountedFrequency =

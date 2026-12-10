@@ -1,6 +1,6 @@
 import type { HttpClient } from "@sito/app-core";
-import { fetchAllPages, parseIdList } from "../../../../shared/lib/api";
-import type { Habit } from "../../models";
+import { fetchAllPages, parseIdList } from "@/shared/lib/api";
+import type { Habit } from "@/features/habits/models";
 import { HABITS_BATCH_PATH, HABITS_PATH } from "./constants";
 import type { CreateHabitInput, HabitsClientContract, UpdateHabitInput } from "./types";
 import { buildCreateHabitPayload, buildUpdateHabitPayload, isLiveHabit, parseHabit } from "./utils";

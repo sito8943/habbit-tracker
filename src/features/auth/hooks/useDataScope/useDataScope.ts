@@ -1,5 +1,5 @@
-import type { DataScope } from "../../../../shared/lib/query/types";
-import { useAccount } from "../../providers/AccountProvider";
+import type { DataScope } from "@/shared/lib/query/types";
+import { useAccount } from "@/features/auth/providers/AccountProvider";
 
 /** @returns the signed-in user id, "guest" in guest mode, or undefined when signed out */
 export const useDataScope = (): DataScope | undefined => {

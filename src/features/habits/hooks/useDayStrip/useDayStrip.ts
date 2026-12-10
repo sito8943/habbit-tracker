@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useHabitsContext } from "../../providers/Habits";
-import { getWeekDays, parseDate, today } from "../../utils/habits";
-import { createSchedules, dayCompletion } from "../../utils/schedule";
-import { WEEKDAYS } from "../../utils/constants";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
+import { getWeekDays, parseDate, today } from "@/features/habits/utils/habits";
+import { createSchedules, dayCompletion } from "@/features/habits/utils/schedule";
+import { WEEKDAYS } from "@/features/habits/utils/constants";
 import { DAY_LABEL_FORMAT } from "./constants";
 import type { UseDayStripResult } from "./types";
 import { getDayFill } from "./utils";

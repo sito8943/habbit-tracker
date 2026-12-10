@@ -1,9 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ApiManager } from "../../../../shared/lib/api";
-import { ApiProvider } from "../../../../shared/providers/Api";
-import { TEST_ACCOUNT } from "../../../../test/renderWithProviders";
+import { ApiManager } from "@/shared/lib/api";
+import { ApiProvider } from "@/shared/providers/Api";
+import { TEST_ACCOUNT } from "@/test/renderWithProviders";
 import { AccountProvider } from "./AccountProvider";
 import { useAccount } from "./index";
 import type { AccountContextValue } from "./index";

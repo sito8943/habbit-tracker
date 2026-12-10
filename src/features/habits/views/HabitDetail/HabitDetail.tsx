@@ -3,8 +3,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router";
-import { Button } from "../../../../shared/components/Button";
-import { AppRoute } from "../../../../shared/utils/routes";
+import { Button } from "@/shared/components/Button";
+import { AppRoute } from "@/shared/utils/routes";
 import {
   DeleteHabitDialog,
   GoalProgress,
@@ -12,8 +12,8 @@ import {
   HabitTile,
   Heatmap,
   WeeklyActivity,
-} from "../../components";
-import { useHabitDetail, WEEKLY_ACTIVITY_WEEKS } from "../../hooks";
+} from "@/features/habits/components";
+import { useHabitDetail, WEEKLY_ACTIVITY_WEEKS } from "@/features/habits/hooks";
 import "./styles.css";
 
 /** One habit: its last 6 months, weekly activity, streaks, goal and today's action */

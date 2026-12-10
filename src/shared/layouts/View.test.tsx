@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import type { ReactElement } from "react";
 import View from "./View";
-import { createMockApi } from "../../test/mockApi";
-import { AppProviders } from "../providers";
+import { createMockApi } from "@/test/mockApi";
+import { AppProviders } from "@/shared/providers";
 
 const renderView = (indexElement: ReactElement = <p data-testid="outlet-content">outlet</p>) =>
   render(

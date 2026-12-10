@@ -3,8 +3,8 @@ import {
   readNumber,
   readOptionalString,
   readString,
-} from "../../../../shared/lib/api";
-import type { LogEntry } from "../../models";
+} from "@/shared/lib/api";
+import type { LogEntry } from "@/features/habits/models";
 
 const LABEL = "log";
 

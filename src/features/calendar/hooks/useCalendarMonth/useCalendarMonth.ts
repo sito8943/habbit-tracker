@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useHabitsContext } from "../../../habits/providers/Habits";
-import { getMonthDays, today } from "../../../habits/utils/habits";
-import { createSchedules } from "../../../habits/utils/schedule";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
+import { getMonthDays, today } from "@/features/habits/utils/habits";
+import { createSchedules } from "@/features/habits/utils/schedule";
 import type { UseCalendarMonthOptions, UseCalendarMonthResult } from "./types";
 import { getLeadingBlanks, toCalendarDay } from "./utils";
 

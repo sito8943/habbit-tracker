@@ -1,8 +1,8 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { vi } from "vitest";
-import { renderWithProviders } from "../../../test/renderWithProviders";
-import { SIDEBAR_STORAGE_KEY } from "../../providers/Sidebar/constants";
+import { renderWithProviders } from "@/test/renderWithProviders";
+import { SIDEBAR_STORAGE_KEY } from "@/shared/providers/Sidebar/constants";
 import Sidebar from "./Sidebar";
 
 const renderSidebar = (

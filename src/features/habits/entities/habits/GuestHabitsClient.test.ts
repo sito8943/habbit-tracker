@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { GuestStore } from "../guest";
-import { GuestLogsClient } from "../habitLogs/GuestLogsClient";
+import { GuestStore } from "@/features/habits/entities/guest";
+import { GuestLogsClient } from "@/features/habits/entities/habitLogs/GuestLogsClient";
 import { GuestHabitsClient } from "./GuestHabitsClient";
 
 const DAILY = { frequency: "daily", frequencyValue: 0 } as const;

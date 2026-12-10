@@ -3,10 +3,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button as SitoButton } from "@sito/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { Button, IconButton } from "../../../../shared/components/Button";
-import { getHabitRoute } from "../../../../shared/utils/routes";
-import { useSelectedHabit } from "../../hooks";
-import { HabitTile } from "../HabitTile";
+import { Button, IconButton } from "@/shared/components/Button";
+import { getHabitRoute } from "@/shared/utils/routes";
+import { useSelectedHabit } from "@/features/habits/hooks";
+import { HabitTile } from "@/features/habits/components/HabitTile";
 import "./styles.css";
 
 /** Side card of Today: the picked habit, its streaks and the main action for the selected day */

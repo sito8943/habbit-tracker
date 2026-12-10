@@ -8,7 +8,7 @@ import {
   type LogEntry,
   type PeriodProgress,
   type Streak,
-} from "../models";
+} from "@/features/habits/models";
 import { normalizeFrequency } from "./frequency";
 import { addDays, parseDate, today } from "./habits";
 

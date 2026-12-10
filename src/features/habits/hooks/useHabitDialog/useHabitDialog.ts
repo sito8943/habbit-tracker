@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import type { HabitFrequency } from "../../models";
-import { useHabitsContext } from "../../providers/Habits";
+import type { HabitFrequency } from "@/features/habits/models";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
 import type { HabitFormValues, UseHabitDialogProps, UseHabitDialogResult } from "./types";
 import { buildHabitFields, getInitialValues, isCountedFrequency, toggleWeekday } from "./utils";
 

@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AuthField } from "../AuthField";
+import { AuthField } from "@/features/auth/components/AuthField";
 import type { PasswordFieldProps } from "./types";
 
 /** Password input with a show/hide button. */

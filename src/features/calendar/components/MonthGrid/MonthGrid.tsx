@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { WEEKDAYS } from "../../../habits/utils/constants";
-import { useCalendarMonth } from "../../hooks";
+import { WEEKDAYS } from "@/features/habits/utils/constants";
+import { useCalendarMonth } from "@/features/calendar/hooks";
 import type { MonthGridProps } from "./types";
 import "./styles.css";
 

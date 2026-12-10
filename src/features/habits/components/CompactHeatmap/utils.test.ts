@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HeatCell } from "../../hooks";
+import type { HeatCell } from "@/features/habits/hooks";
 import { getMonthLabels } from "./utils";
 
 const makeCells = (start: Date, days: number): HeatCell[] =>

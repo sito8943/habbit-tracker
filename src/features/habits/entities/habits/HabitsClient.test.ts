@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { ApiValidationError } from "../../../../shared/lib/api";
+import { ApiValidationError } from "@/shared/lib/api";
 import { HttpClient } from "@sito/app-core";
-import { jsonResponse } from "../../../../test/http";
-import { today } from "../../utils/habits";
+import { jsonResponse } from "@/test/http";
+import { today } from "@/features/habits/utils/habits";
 import { HabitsClient } from "./HabitsClient";
-import type { Habit } from "../../models";
+import type { Habit } from "@/features/habits/models";
 
 const DAILY = { frequency: "daily", frequencyValue: 0 } as const;
 

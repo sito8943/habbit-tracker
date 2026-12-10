@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../shared/components";
-import { AppRoute } from "../../../../shared/utils/routes";
-import { AuthField, AuthForm, AuthLink } from "../../components";
+import { Button } from "@/shared/components";
+import { AppRoute } from "@/shared/utils/routes";
+import { AuthField, AuthForm, AuthLink } from "@/features/auth/components";
 import { useRecovery } from "./useRecovery";
 
 const Recovery = () => {

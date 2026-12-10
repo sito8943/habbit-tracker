@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 /* Above the content (z-30) and the drawer's topbar, below the dialogs (z-50) */
 .new-habit-fab {

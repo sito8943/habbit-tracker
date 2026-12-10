@@ -2,8 +2,8 @@ import { AccountProvider as CoreAccountProvider } from "@sito/app-core/react";
 import type { AccountProviderProps as CoreAccountProviderProps } from "@sito/app-core/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
-import { useApiManager } from "../../../../shared/providers/Api";
-import { GUEST_STORAGE_KEY, USER_STORAGE_KEY } from "../../constants";
+import { useApiManager } from "@/shared/providers/Api";
+import { GUEST_STORAGE_KEY, USER_STORAGE_KEY } from "@/features/auth/constants";
 
 const GUEST = { enabled: true, storageKey: GUEST_STORAGE_KEY };
 

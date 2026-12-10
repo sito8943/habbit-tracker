@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
-import { useHabitsContext } from "../../providers/Habits";
-import { addDays, today } from "../../utils/habits";
-import { createSchedules, dayCompletion, perfectDaysStreak } from "../../utils/schedule";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
+import { addDays, today } from "@/features/habits/utils/habits";
+import { createSchedules, dayCompletion, perfectDaysStreak } from "@/features/habits/utils/schedule";
 import { HEATMAP_MAX_DAYS, HEATMAP_ROWS } from "./constants";
 import type { HeatCell, UseProgressSummaryResult } from "./types";
 import { getHeatLevel } from "./utils";

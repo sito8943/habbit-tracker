@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
-import { getDayFill } from "../../../habits/hooks";
-import { formatDate } from "../../../habits/utils/habits";
-import type { HabitSchedule } from "../../../habits/utils/schedule";
+import { getDayFill } from "@/features/habits/hooks";
+import { formatDate } from "@/features/habits/utils/habits";
+import type { HabitSchedule } from "@/features/habits/utils/schedule";
 import { DAY_LABEL_FORMAT } from "./constants";
 import type { CalendarDay } from "./types";
 

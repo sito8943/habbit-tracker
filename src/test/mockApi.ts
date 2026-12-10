@@ -1,5 +1,5 @@
-import { ApiManager } from "../shared/lib/api";
-import { HabitFrequency, HabitKind, type Habit, type LogEntry } from "../features/habits/models";
+import { ApiManager } from "@/shared/lib/api";
+import { HabitFrequency, HabitKind, type Habit, type LogEntry } from "@/features/habits/models";
 import { jsonResponse, makeJwt } from "./http";
 
 type HabitSeed = Pick<Habit, "id" | "name" | "color"> & Partial<Habit>;

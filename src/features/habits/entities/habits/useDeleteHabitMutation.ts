@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useDataScope } from "../../../auth/hooks";
-import { queryKeys } from "../../../../shared/lib/query/queryKeys";
+import { useDataScope } from "@/features/auth/hooks";
+import { queryKeys } from "@/shared/lib/query/queryKeys";
 import { useHabitsClient } from "./useHabitsClient";
 
 /** Deleting a habit also soft-deletes its logs on the server */

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import type { Habit } from "../../models";
-import type { HeatCell } from "../useProgressSummary";
+import type { Habit } from "@/features/habits/models";
+import type { HeatCell } from "@/features/habits/hooks/useProgressSummary";
 
 export type WeekdayBar = {
   /** Short weekday name, Monday first */

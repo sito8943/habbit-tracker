@@ -1,5 +1,5 @@
-import type { Habit } from "../../models";
-import type { HabitFrequency } from "../../models";
+import type { Habit } from "@/features/habits/models";
+import type { HabitFrequency } from "@/features/habits/models";
 
 /** What the new/edit habit dialog can set */
 export type HabitFields = {

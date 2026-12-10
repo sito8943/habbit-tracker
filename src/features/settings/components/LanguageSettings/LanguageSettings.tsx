@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { Language } from "../../../../lang/constants";
-import { LANGUAGE_NAMES } from "../../../../shared/components/LanguageToggle/constants";
-import { toAppLanguage } from "../../../../shared/components/LanguageToggle/utils";
-import { OptionGroup } from "../OptionGroup";
-import { SettingsSection } from "../SettingsSection";
+import { Language } from "@/lang/constants";
+import { LANGUAGE_NAMES } from "@/shared/components/LanguageToggle/constants";
+import { toAppLanguage } from "@/shared/components/LanguageToggle/utils";
+import { OptionGroup } from "@/features/settings/components/OptionGroup";
+import { SettingsSection } from "@/features/settings/components/SettingsSection";
 
 const OPTIONS = Object.values(Language).map((value) => ({ value, label: LANGUAGE_NAMES[value] }));
 

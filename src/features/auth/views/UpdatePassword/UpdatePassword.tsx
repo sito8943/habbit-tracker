@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../shared/components";
-import { AppRoute } from "../../../../shared/utils/routes";
-import { AuthForm, AuthLink, PasswordField } from "../../components";
+import { Button } from "@/shared/components";
+import { AppRoute } from "@/shared/utils/routes";
+import { AuthForm, AuthLink, PasswordField } from "@/features/auth/components";
 import { useUpdatePassword } from "./useUpdatePassword";
 
 const UpdatePassword = () => {

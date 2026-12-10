@@ -1,4 +1,4 @@
-import type { HeatCell } from "../../hooks";
+import type { HeatCell } from "@/features/habits/hooks";
 
 export type CompactHeatmapProps = {
   cells: HeatCell[];

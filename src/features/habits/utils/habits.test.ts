@@ -8,7 +8,7 @@ import {
   isLogged,
   today,
 } from "./habits";
-import type { LogEntry } from "../models";
+import type { LogEntry } from "@/features/habits/models";
 
 const log = (habitId: number, logDate: string): LogEntry => ({
   id: habitId * 1000 + Number(logDate.slice(-2)),

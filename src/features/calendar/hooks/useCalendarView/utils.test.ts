@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getLeadingBlanks } from "../useCalendarMonth/utils";
+import { getLeadingBlanks } from "@/features/calendar/hooks/useCalendarMonth/utils";
 import { getMonthOf, shiftMonth } from "./utils";
 
 describe("calendar month helpers", () => {

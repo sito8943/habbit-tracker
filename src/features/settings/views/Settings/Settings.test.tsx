@@ -1,7 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import i18n from "../../../../i18n";
-import { renderWithProviders } from "../../../../test/renderWithProviders";
+import i18n from "@/i18n";
+import { renderWithProviders } from "@/test/renderWithProviders";
 import Settings from "./Settings";
 
 const renderSettings = (account?: Parameters<typeof renderWithProviders>[1]) =>

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { HabitKind, StreakUnit, WeekStart, type Frequency, type Habit } from "../models";
+import { HabitKind, StreakUnit, WeekStart, type Frequency, type Habit } from "@/features/habits/models";
 import { frequencyStorage, normalizeFrequency } from "./frequency";
 import { addDays, parseDate } from "./habits";
-import type { LogEntry } from "../models";
+import type { LogEntry } from "@/features/habits/models";
 import {
   bestStreak,
   createHabitSchedule,

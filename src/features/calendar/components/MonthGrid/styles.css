@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .month-grid {
   @apply flex flex-col gap-5;

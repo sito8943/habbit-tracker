@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import "../Heatmap/styles.css";
+import "@/features/habits/components/Heatmap/styles.css";
 import { COMPACT_HEATMAP_LEGEND_LEVELS } from "./constants";
 import type { CompactHeatmapProps } from "./types";
 import { getColumnsStyle, getLabelStyle, getMonthLabels } from "./utils";

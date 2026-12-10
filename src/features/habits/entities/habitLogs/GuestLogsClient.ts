@@ -1,5 +1,5 @@
-import type { LogEntry } from "../../models";
-import type { GuestStore } from "../guest";
+import type { LogEntry } from "@/features/habits/models";
+import type { GuestStore } from "@/features/habits/entities/guest";
 import type { LogsClientContract, ToggleLogInput } from "./types";
 
 /**

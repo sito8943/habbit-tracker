@@ -1,6 +1,6 @@
 import type { HttpClient } from "@sito/app-core";
-import { fetchAllPages, parseIdList } from "../../../../shared/lib/api";
-import type { LogEntry } from "../../models";
+import { fetchAllPages, parseIdList } from "@/shared/lib/api";
+import type { LogEntry } from "@/features/habits/models";
 import { LOGS_BATCH_PATH, LOGS_PATH } from "./constants";
 import type { LogCreatePayload, LogsClientContract, ToggleLogInput } from "./types";
 import { isLiveLog, parseLog } from "./utils";

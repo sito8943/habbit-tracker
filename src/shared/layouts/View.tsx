@@ -4,10 +4,10 @@ import { IconButton } from "@sito/ui";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router";
-import { Sidebar } from "../components";
-import { APP_NAME } from "../components/Logo/constants";
-import { useOutsidePointer } from "../hooks/useOutsidePointer";
-import { useSidebar } from "../providers/Sidebar";
+import { Sidebar } from "@/shared/components";
+import { APP_NAME } from "@/shared/components/Logo/constants";
+import { useOutsidePointer } from "@/shared/hooks/useOutsidePointer";
+import { useSidebar } from "@/shared/providers/Sidebar";
 import "./styles.css";
 
 /**

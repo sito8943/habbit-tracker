@@ -2,8 +2,8 @@ import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { createHabitStyle } from "../../hooks";
-import { HABIT_COLORS } from "../../utils/constants";
+import { createHabitStyle } from "@/features/habits/hooks";
+import { HABIT_COLORS } from "@/features/habits/utils/constants";
 import type { HabitColorFieldProps } from "./types";
 import "./styles.css";
 

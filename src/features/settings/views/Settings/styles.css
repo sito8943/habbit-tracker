@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .settings-view {
   @apply flex max-w-2xl flex-col gap-6;

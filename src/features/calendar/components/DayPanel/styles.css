@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .day-panel {
   @apply flex flex-col gap-4;

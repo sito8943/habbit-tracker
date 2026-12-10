@@ -1,10 +1,10 @@
 import { Button } from "@sito/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { Avatar } from "../../../../shared/components/Avatar";
-import { AppRoute } from "../../../../shared/utils/routes";
-import { useAccount } from "../../../auth/providers/AccountProvider";
-import { SettingsSection } from "../SettingsSection";
+import { Avatar } from "@/shared/components/Avatar";
+import { AppRoute } from "@/shared/utils/routes";
+import { useAccount } from "@/features/auth/providers/AccountProvider";
+import { SettingsSection } from "@/features/settings/components/SettingsSection";
 import "./styles.css";
 
 /** Signed in: avatar and email. Guest: a note and a Sign in (it leaves guest mode) */

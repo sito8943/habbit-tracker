@@ -2,9 +2,9 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "./Home";
-import { createMockApi, type MockApiSeed } from "../../../test/mockApi";
-import { renderWithProviders } from "../../../test/renderWithProviders";
-import { today } from "../utils/habits";
+import { createMockApi, type MockApiSeed } from "@/test/mockApi";
+import { renderWithProviders } from "@/test/renderWithProviders";
+import { today } from "@/features/habits/utils/habits";
 
 const renderHome = (seed?: MockApiSeed) => {
   const api = createMockApi(seed);

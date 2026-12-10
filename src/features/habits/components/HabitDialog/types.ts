@@ -1,4 +1,4 @@
-import type { Habit } from "../../models";
+import type { Habit } from "@/features/habits/models";
 
 export type HabitDialogProps = {
   open: boolean;

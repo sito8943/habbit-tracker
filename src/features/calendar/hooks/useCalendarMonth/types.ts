@@ -1,5 +1,5 @@
-import type { DayFill } from "../../../habits/hooks";
-import type { VisibleMonth } from "../useCalendarView";
+import type { DayFill } from "@/features/habits/hooks";
+import type { VisibleMonth } from "@/features/calendar/hooks/useCalendarView";
 
 export type UseCalendarMonthOptions = VisibleMonth;
 

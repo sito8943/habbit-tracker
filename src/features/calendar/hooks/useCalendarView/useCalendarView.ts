@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useHabitsContext } from "../../../habits/providers/Habits";
-import { today } from "../../../habits/utils/habits";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
+import { today } from "@/features/habits/utils/habits";
 import { MONTH_LABEL_FORMAT } from "./constants";
 import type { UseCalendarViewResult } from "./types";
 import { getMonthOf, shiftMonth } from "./utils";

@@ -1,4 +1,4 @@
-@reference "../../../index.css";
+@reference "@/index.css";
 
 .sidebar {
   @apply flex h-full flex-col gap-6 overflow-x-hidden overflow-y-auto px-4 pt-7 pb-5 transition-[padding] duration-200 ease-out motion-reduce:transition-none;

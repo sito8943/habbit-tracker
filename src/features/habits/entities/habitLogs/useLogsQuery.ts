@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { useDataScope } from "../../../auth/hooks";
-import { queryKeys } from "../../../../shared/lib/query/queryKeys";
+import { useDataScope } from "@/features/auth/hooks";
+import { queryKeys } from "@/shared/lib/query/queryKeys";
 import { useLogsClient } from "./useLogsClient";
 
 export const useLogsQuery = () => {

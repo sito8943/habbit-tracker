@@ -1,4 +1,4 @@
-@reference "../../index.css";
+@reference "@/index.css";
 
 /* clip: a closed tooltip near the right edge must not widen the page on phones */
 .view {
