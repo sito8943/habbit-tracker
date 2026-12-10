@@ -3,10 +3,11 @@ import {
   AccountSettings,
   AppearanceSettings,
   LanguageSettings,
+  WeekStartSettings,
 } from "@/features/settings/components";
 import "./styles.css";
 
-/** Settings: account, appearance and language */
+/** Settings: account, appearance, language and first day of the week */
 const Settings = () => {
   const { t } = useTranslation();
 
@@ -16,6 +17,7 @@ const Settings = () => {
       <AccountSettings />
       <AppearanceSettings />
       <LanguageSettings />
+      <WeekStartSettings />
     </div>
   );
 };

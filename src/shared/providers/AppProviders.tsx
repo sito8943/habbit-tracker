@@ -3,6 +3,7 @@ import { useState } from "react";
 import { createQueryClient, ThemeProvider } from "@sito/app-core/react";
 import { AccountProvider } from "@/features/auth/providers/AccountProvider";
 import { CategoriesProvider } from "@/features/categories/providers/Categories";
+import { WeekStartProvider } from "@/features/settings/providers/WeekStart";
 import { HabitsProvider } from "@/features/habits/providers/Habits";
 import { ApiProvider } from "./Api";
 import { SidebarProvider } from "./Sidebar";
@@ -22,11 +23,13 @@ export const AppProviders = ({
       <QueryClientProvider client={resolvedQueryClient}>
         <ApiProvider manager={apiManager}>
           <AccountProvider initialAccount={initialAccount}>
-            <HabitsProvider>
-              <CategoriesProvider>
-                <SidebarProvider>{children}</SidebarProvider>
-              </CategoriesProvider>
-            </HabitsProvider>
+            <WeekStartProvider>
+              <HabitsProvider>
+                <CategoriesProvider>
+                  <SidebarProvider>{children}</SidebarProvider>
+                </CategoriesProvider>
+              </HabitsProvider>
+            </WeekStartProvider>
           </AccountProvider>
         </ApiProvider>
       </QueryClientProvider>
