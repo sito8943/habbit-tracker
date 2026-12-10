@@ -6,6 +6,8 @@ export type HabitFields = {
   name: string;
   /** `#RRGGBB` */
   color: string;
+  /** Font Awesome name from the shared catalog (or one kept from another client); none = default */
+  icon?: string;
   /** Build = something to do; quit = something to stop (its logs are relapses) */
   kind: HabitKind;
   /** Quit habits are always "daily" with a value of 1 */
@@ -35,8 +37,10 @@ export type HabitCreatePayload = Omit<Habit, "id" | "createdAt" | "updatedAt" | 
 /** Item of PATCH /habits/batch: every field of the row except the server timestamps */
 export type HabitUpdatePayload = Omit<
   Habit,
-  "createdAt" | "updatedAt" | "deletedAt" | "categoryId"
+  "createdAt" | "updatedAt" | "deletedAt" | "categoryId" | "icon"
 > & {
+  /** null clears the icon: PATCH replaces the whole row */
+  icon: string | null;
   /** null clears the category: PATCH replaces the whole row */
   categoryId: number | null;
 };

@@ -37,7 +37,7 @@ const HabitList = () => {
             className={clsx("habit-row", { "habit-row--selected": habit.selected })}
             style={habit.style}
           >
-            <HabitTile />
+            <HabitTile icon={habit.icon} />
             <button
               type="button"
               className="habit-row__body"

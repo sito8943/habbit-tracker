@@ -22,6 +22,28 @@ const renderDetail = (path: string, seed?: MockApiSeed) => {
 };
 
 describe("HabitDetail view", () => {
+  it("shows the habit's icon in the header, the default one when unknown", async () => {
+    renderDetail("/habits/1", {
+      habits: [{ id: 1, name: "Gym", color: "#3498db", icon: "dumbbell" }],
+    });
+    await screen.findByRole("heading", { level: 1, name: "Gym" }, { timeout: 10_000 });
+    expect(document.querySelector(".habit-detail__tile svg")).toHaveAttribute(
+      "data-icon",
+      "dumbbell"
+    );
+  });
+
+  it("falls back to the default icon for a name it does not know", async () => {
+    renderDetail("/habits/1", {
+      habits: [{ id: 1, name: "Gym", color: "#3498db", icon: "some-future-icon" }],
+    });
+    await screen.findByRole("heading", { level: 1, name: "Gym" }, { timeout: 10_000 });
+    expect(document.querySelector(".habit-detail__tile svg")).toHaveAttribute(
+      "data-icon",
+      "list-check"
+    );
+  });
+
   it("shows the habit, its streaks and goal", async () => {
     const day = today();
     renderDetail("/habits/1", {

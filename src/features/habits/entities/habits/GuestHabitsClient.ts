@@ -45,6 +45,7 @@ export class GuestHabitsClient implements HabitsClientContract {
                 ...habit,
                 ...payload,
                 categoryId: payload.categoryId ?? undefined,
+                icon: payload.icon ?? undefined,
                 updatedAt: new Date().toISOString(),
               }
             : habit

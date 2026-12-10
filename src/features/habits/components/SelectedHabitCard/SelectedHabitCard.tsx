@@ -18,7 +18,7 @@ const SelectedHabitCard = () => {
   return (
     <aside className="selected-habit" aria-label={t("selected.ariaLabel")}>
       <div className="selected-habit__head" style={habit.style}>
-        <HabitTile />
+        <HabitTile icon={habit.icon} />
         <div className="selected-habit__titles">
           <h2 className="selected-habit__name">{habit.name}</h2>
           <p className="selected-habit__frequency">{habit.frequencyLabel}</p>

@@ -126,6 +126,14 @@
     "goalHintQuit": "Days in a row without it.",
     "goalPlaceholderQuit": "e.g. 30 days in a row"
   },
+  "iconField": {
+    "legend": "Icon",
+    "searchLabel": "Search icons",
+    "searchPlaceholder": "Water, read, run…",
+    "default": "Default icon",
+    "noResults": "No icons found.",
+    "credit": "Icons: Font Awesome Free (CC BY 4.0)"
+  },
   "categoryField": {
     "legend": "Category",
     "none": "No category",

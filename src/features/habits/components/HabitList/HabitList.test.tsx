@@ -35,4 +35,25 @@ describe("HabitList", () => {
     expect(screen.getByText("Read").closest("li")).not.toHaveTextContent("Health");
     expect(screen.getByText("Paint").closest("li")).not.toHaveTextContent("Health");
   });
+
+  it("shows each habit's icon, the default one for none or an unknown name", async () => {
+    const { apiManager } = createMockApi({
+      habits: [
+        { id: 1, name: "Gym", color: "#3498db", icon: "dumbbell" },
+        { id: 2, name: "Read", color: "#3498db" },
+        { id: 3, name: "Paint", color: "#3498db", icon: "some-future-icon" },
+      ],
+    });
+
+    renderWithProviders(<HabitList />, { apiManager });
+
+    const iconOf = async (name: string) =>
+      (await screen.findByText(name))
+        .closest("li")
+        ?.querySelector(".habit-tile svg")
+        ?.getAttribute("data-icon");
+    expect(await iconOf("Gym")).toBe("dumbbell");
+    expect(await iconOf("Read")).toBe("list-check");
+    expect(await iconOf("Paint")).toBe("list-check");
+  });
 });

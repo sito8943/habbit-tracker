@@ -126,6 +126,14 @@
     "goalHintQuit": "Días seguidos sin hacerlo.",
     "goalPlaceholderQuit": "p. ej. 30 días seguidos"
   },
+  "iconField": {
+    "legend": "Icono",
+    "searchLabel": "Buscar iconos",
+    "searchPlaceholder": "Agua, leer, correr…",
+    "default": "Icono por defecto",
+    "noResults": "No se encontraron iconos.",
+    "credit": "Iconos: Font Awesome Free (CC BY 4.0)"
+  },
   "categoryField": {
     "legend": "Categoría",
     "none": "Sin categoría",

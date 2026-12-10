@@ -61,6 +61,7 @@ export const buildCreateHabitPayload = (
   clientId,
   name: input.name,
   color: input.color,
+  icon: input.icon,
   kind: input.kind,
   frequency: input.frequency,
   frequencyValue: input.frequencyValue,
@@ -72,7 +73,7 @@ export const buildCreateHabitPayload = (
 });
 
 /**
- * @returns the habit with the new field values (kind included, like mobile); icon, start date and
+ * @returns the habit with the new field values (kind and icon included, like mobile); start date and
  * any field this app does not know stay as they were (PATCH replaces the whole row, so a cleared time, goal or
  * end date is simply left out)
  */
@@ -81,11 +82,12 @@ export const buildUpdateHabitPayload = ({
   fields,
 }: UpdateHabitInput): HabitUpdatePayload => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { createdAt, updatedAt, deletedAt, goal, time, endDate, categoryId, ...kept } = habit;
+  const { createdAt, updatedAt, deletedAt, goal, time, endDate, categoryId, icon, ...kept } = habit;
   return {
     ...kept,
     name: fields.name,
     color: fields.color,
+    icon: fields.icon ?? null,
     kind: fields.kind,
     frequency: fields.frequency,
     frequencyValue: fields.frequencyValue,

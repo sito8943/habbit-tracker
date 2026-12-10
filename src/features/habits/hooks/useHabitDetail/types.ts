@@ -24,6 +24,8 @@ export type HabitGoalProgress = {
 export type HabitDetailViewModel = {
   id: number;
   name: string;
+  /** Font Awesome name; none = default icon */
+  icon?: string;
   /** Quit habit: the heatmap shows clean days and the weekday bars relapses */
   isQuit: boolean;
   /** Frequency and time, e.g. "Every day · 08:00" */

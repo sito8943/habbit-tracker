@@ -44,6 +44,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     return {
       id: found.id,
       name: found.name,
+      icon: found.icon,
       isQuit,
       subtitle: getHabitSubtitle(found, t),
       style: createHabitStyle(found.color),
