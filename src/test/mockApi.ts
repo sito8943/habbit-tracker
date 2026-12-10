@@ -1,11 +1,14 @@
 import { ApiManager } from "@/shared/lib/api";
+import type { Category } from "@/features/categories/models";
 import { HabitFrequency, HabitKind, type Habit, type LogEntry } from "@/features/habits/models";
 import { jsonResponse, makeJwt } from "./http";
 
 type HabitSeed = Pick<Habit, "id" | "name" | "color"> & Partial<Habit>;
+type CategorySeed = Pick<Category, "id" | "name" | "color"> & Partial<Category>;
 type LogSeed = Pick<LogEntry, "id" | "habitId" | "logDate"> & Partial<LogEntry>;
 
 export type MockApiSeed = {
+  categories?: CategorySeed[];
   habits?: HabitSeed[];
   logs?: LogSeed[];
   /** Page size forced on GET responses (tests pagination) */
@@ -26,12 +29,21 @@ export type MockApi = {
   /** Every request the app made, in order */
   requests: MockApiRequest[];
   /** In-memory server state, soft-deleted rows included */
-  state: { habits: Habit[]; logs: LogEntry[] };
+  state: { categories: Category[]; habits: Habit[]; logs: LogEntry[] };
 };
 
 const TIMESTAMP = "2026-01-01T00:00:00.000000Z";
 const asArray = (value: unknown): Record<string, unknown>[] =>
   Array.isArray(value) ? (value as Record<string, unknown>[]) : [];
+
+/** The server's rules: name 1-60, color #RRGGBB, prefabKey max 40 */
+const isValidCategory = (row: Record<string, unknown>): boolean =>
+  typeof row.name === "string" &&
+  row.name.length >= 1 &&
+  row.name.length <= 60 &&
+  typeof row.color === "string" &&
+  /^#[0-9a-fA-F]{6}$/.test(row.color) &&
+  (row.prefabKey == null || (typeof row.prefabKey === "string" && row.prefabKey.length <= 40));
 
 const toHabit = (seed: HabitSeed): Habit => ({
   clientId: `habit-${seed.id}`,
@@ -39,6 +51,13 @@ const toHabit = (seed: HabitSeed): Habit => ({
   frequency: HabitFrequency.Daily,
   frequencyValue: 0,
   startDate: "2026-01-01",
+  createdAt: TIMESTAMP,
+  updatedAt: TIMESTAMP,
+  ...seed,
+});
+
+const toCategory = (seed: CategorySeed): Category => ({
+  clientId: `category-${seed.id}`,
   createdAt: TIMESTAMP,
   updatedAt: TIMESTAMP,
   ...seed,
@@ -53,12 +72,13 @@ const toLog = (seed: LogSeed): LogEntry => ({
 
 /**
  * ApiManager backed by an in-memory fake of servers/habits (GET pages, POST/PATCH batch,
- * DELETE soft delete), signed in with a long-lived token.
+ * DELETE soft delete; deleting a category clears it from its habits), signed in with a long-lived token.
  * @param seed - rows the "server" starts with
  * @returns the manager plus handles to inspect requests and state
  */
 export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
   const state = {
+    categories: (seed.categories ?? []).map(toCategory),
     habits: (seed.habits ?? []).map(toHabit),
     logs: (seed.logs ?? []).map(toLog),
   };
@@ -83,6 +103,68 @@ export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
 
     if (method === "GET" && path === "/habits") return page(state.habits, query);
     if (method === "GET" && path === "/logs") return page(state.logs, query);
+    if (method === "GET" && path === "/categories") return page(state.categories, query);
+
+    if (method === "POST" && path === "/categories/batch") {
+      const rows = asArray(body);
+      if (rows.some((row) => !isValidCategory(row))) {
+        return jsonResponse(400, { message: "Invalid category" });
+      }
+      const ids = rows.map((row) => {
+        const known = state.categories.find((category) => category.clientId === row.clientId);
+        if (known) return known.id;
+        const id = nextId++;
+        state.categories.push({
+          ...(row as unknown as Category),
+          id,
+          createdAt: now(),
+          updatedAt: now(),
+        });
+        return id;
+      });
+      return jsonResponse(200, ids);
+    }
+
+    if (method === "PATCH" && path === "/categories/batch") {
+      const rows = asArray(body);
+      if (rows.some((row) => !isValidCategory(row))) {
+        return jsonResponse(400, { message: "Invalid category" });
+      }
+      const updated = rows.map((row) => {
+        const index = state.categories.findIndex((category) => category.id === row.id);
+        if (index < 0) return null;
+        const known = state.categories[index];
+        // The row is replaced: fields the body leaves out (or sends as null) are cleared
+        const replaced = {
+          ...(row as unknown as Category),
+          clientId: known.clientId,
+          createdAt: known.createdAt,
+          deletedAt: known.deletedAt,
+          updatedAt: now(),
+        };
+        if ((replaced.prefabKey as unknown) === null) delete replaced.prefabKey;
+        if ((replaced.icon as unknown) === null) delete replaced.icon;
+        state.categories[index] = replaced;
+        return replaced;
+      });
+      if (updated.includes(null)) return jsonResponse(404, { message: "Unknown category id" });
+      return jsonResponse(200, updated);
+    }
+
+    if (method === "DELETE" && path === "/categories") {
+      const ids = Array.isArray(body) ? (body as number[]) : [];
+      const stamp = now();
+      state.categories.forEach((category) => {
+        if (ids.includes(category.id)) category.deletedAt = stamp;
+      });
+      state.habits.forEach((habit) => {
+        if (habit.categoryId !== undefined && ids.includes(habit.categoryId)) {
+          delete habit.categoryId;
+          habit.updatedAt = stamp;
+        }
+      });
+      return new Response(null, { status: 204 });
+    }
 
     if (method === "POST" && path === "/habits/batch") {
       const ids = asArray(body).map((row) => {
