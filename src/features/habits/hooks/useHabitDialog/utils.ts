@@ -1,4 +1,8 @@
-import { DEFAULT_HABIT_FREQUENCY_VALUE, HabitFrequency, type Habit } from "@/features/habits/models";
+import {
+  DEFAULT_HABIT_FREQUENCY_VALUE,
+  HabitFrequency,
+  type Habit,
+} from "@/features/habits/models";
 import type { HabitFields } from "@/features/habits/entities";
 import { DEFAULT_HABIT_COLOR } from "@/features/habits/utils/constants";
 import {
@@ -8,7 +12,11 @@ import {
   type CountedFrequency,
 } from "./constants";
 import { today } from "@/features/habits/utils/habits";
-import { countWeekdays, decodeWeekdaysMin, encodeWeekdaysMin } from "@/features/habits/utils/frequency";
+import {
+  countWeekdays,
+  decodeWeekdaysMin,
+  encodeWeekdaysMin,
+} from "@/features/habits/utils/frequency";
 import type { HabitFormValues } from "./types";
 
 /** @returns whether the frequency is one that takes a number */

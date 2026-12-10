@@ -1,5 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { AccountSettings, AppearanceSettings, LanguageSettings } from "@/features/settings/components";
+import {
+  AccountSettings,
+  AppearanceSettings,
+  LanguageSettings,
+} from "@/features/settings/components";
 import "./styles.css";
 
 /** Settings: account, appearance and language */
