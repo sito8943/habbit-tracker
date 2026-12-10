@@ -46,7 +46,7 @@
       "system": "Sistema"
     },
     "weekStart": {
-      "title": "Semana",
+      "title": "La semana empieza en",
       "label": "La semana empieza en",
       "sunday": "Domingo",
       "monday": "Lunes"

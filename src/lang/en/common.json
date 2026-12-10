@@ -46,7 +46,7 @@
       "system": "System"
     },
     "weekStart": {
-      "title": "Week",
+      "title": "Week starts on",
       "label": "Week starts on",
       "sunday": "Sunday",
       "monday": "Monday"
