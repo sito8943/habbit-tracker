@@ -87,7 +87,11 @@
     "emptyHint": "Takes less than a minute. You can change it later.",
     "noStreak": "No streak yet",
     "markDone": "Mark {{name}} as done",
-    "markRelapse": "Mark a relapse on {{name}}"
+    "markRelapse": "Mark a relapse on {{name}}",
+    "heading": "Habits",
+    "others": "Other days",
+    "nothingDue": "Nothing due this day.",
+    "noMatch": "No habits match the filters."
   },
   "fab": {
     "label": "New habit"
@@ -238,5 +242,36 @@
     }
   },
   "streak_clean_one": "{{count}} day clean",
-  "streak_clean_other": "{{count}} days clean"
+  "streak_clean_other": "{{count}} days clean",
+  "listOptions": {
+    "label": "Sort and filter",
+    "labelActive_one": "Sort and filter, {{count}} filter on",
+    "labelActive_other": "Sort and filter, {{count}} filters on",
+    "reset": "Reset",
+    "sort": "Sort by",
+    "sortOptions": {
+      "Default": "Time",
+      "Name": "Name",
+      "Status": "Pending first",
+      "Frequency": "Frequency"
+    },
+    "status": "Status",
+    "statusOptions": {
+      "All": "All",
+      "Pending": "Pending",
+      "Done": "Done"
+    },
+    "frequency": "Frequency",
+    "frequencyOptions": {
+      "Daily": "Every day",
+      "Weekdays": "Some days",
+      "MinOfDays": "At least N days",
+      "EveryNDays": "Every N days",
+      "PerWeek": "Per week",
+      "PerMonth": "Per month"
+    },
+    "category": "Category",
+    "noCategory": "No category",
+    "group": "Group by category"
+  }
 }
