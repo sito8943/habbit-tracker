@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { findCategoryChip } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
 import { isSpanish } from "@/features/categories/utils";
+import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import type { UseHabitListResult } from "./types";
 import { mapHabitToListItem } from "./utils";
@@ -11,6 +12,7 @@ export const useHabitList = (): UseHabitListResult => {
   const { t, i18n } = useTranslation("habits");
   const { categories } = useCategoriesContext();
   const spanish = isSpanish(i18n.resolvedLanguage);
+  const { weekStart } = useWeekStart();
   const { habits, logs, selectedDate, selectedHabitId, toggleLog, selectHabit, error, isSyncing } =
     useHabitsContext();
 
@@ -23,10 +25,11 @@ export const useHabitList = (): UseHabitListResult => {
           selectedDate,
           selectedHabitId,
           t,
+          weekStart,
           findCategoryChip(categories, habit.categoryId, spanish)
         )
       ),
-    [habits, logs, selectedDate, selectedHabitId, t, categories, spanish]
+    [habits, logs, selectedDate, selectedHabitId, t, weekStart, categories, spanish]
   );
 
   return {

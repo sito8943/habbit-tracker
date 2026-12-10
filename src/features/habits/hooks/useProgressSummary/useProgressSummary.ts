@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { addDays, today } from "@/features/habits/utils/habits";
 import {
@@ -16,13 +17,17 @@ import { getHeatLevel } from "./utils";
  */
 export const useProgressSummary = (columns: number): UseProgressSummaryResult => {
   const { habits, logs, selectedDate } = useHabitsContext();
+  const { weekStart } = useWeekStart();
   const [expanded, setExpanded] = useState(true);
 
   const toggleExpanded = useCallback(() => {
     setExpanded((current) => !current);
   }, []);
 
-  const schedules = useMemo(() => createSchedules(habits, logs), [habits, logs]);
+  const schedules = useMemo(
+    () => createSchedules(habits, logs, weekStart),
+    [habits, logs, weekStart]
+  );
   const due = useMemo(
     () => schedules.filter((schedule) => schedule.isDue(selectedDate)),
     [schedules, selectedDate]

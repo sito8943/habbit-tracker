@@ -28,11 +28,11 @@ describe("Calendar view", () => {
     vi.useRealTimers();
   });
 
-  it("shows the current month, Monday first, with today selected", async () => {
+  it("shows the current month, Sunday first by default, with today selected", async () => {
     renderCalendar({ habits: [{ id: 1, name: "Read", color: "#3498db" }] });
 
     expect(screen.getByRole("heading", { level: 1, name: "December 2026" })).toBeInTheDocument();
-    expect(screen.getAllByText(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/)[0]).toHaveTextContent("Mon");
+    expect(screen.getAllByText(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/)[0]).toHaveTextContent("Sun");
     const todayCell = await screen.findByRole("button", {
       name: /Friday, December 4.*0 of 1 done/,
     });

@@ -1,4 +1,11 @@
-import { HabitKind, type Habit, type LogEntry } from "@/features/habits/models";
+import {
+  DEFAULT_WEEK_START,
+  HabitKind,
+  WeekStart,
+  type Habit,
+  type LogEntry,
+} from "@/features/habits/models";
+import { WEEKDAYS, type Weekday } from "./constants";
 
 /**
  * @param date - any date
@@ -64,13 +71,28 @@ export function getActiveHabits(habits: Habit[], day: string): Habit[] {
 }
 
 /**
- * @param day - `YYYY-MM-DD`
- * @returns the seven days (Monday first) of the week holding `day`
+ * @param jsDay - `Date#getDay()`: Sunday = 0 ... Saturday = 6
+ * @returns days elapsed since the week started (0 when `jsDay` is the first day)
  */
-export function getWeekDays(day: string): string[] {
-  const offset = (parseDate(day).getDay() + 6) % 7;
-  const monday = addDays(day, -offset);
-  return Array.from({ length: 7 }, (_, index) => addDays(monday, index));
+export function getWeekStartOffset(jsDay: number, weekStart: WeekStart): number {
+  const first = weekStart === WeekStart.Monday ? 1 : 0;
+  return (jsDay - first + 7) % 7;
+}
+
+/** @returns the weekdays in the order a week laid out from `weekStart` shows them */
+export function getWeekdaysFrom(weekStart: WeekStart): Weekday[] {
+  const shift = weekStart === WeekStart.Monday ? 0 : 6;
+  return WEEKDAYS.map((_, index) => WEEKDAYS[(index + shift) % 7]);
+}
+
+/**
+ * @param day - `YYYY-MM-DD`
+ * @param weekStart - first day of the week
+ * @returns the seven days of the week holding `day`, starting on `weekStart`
+ */
+export function getWeekDays(day: string, weekStart: WeekStart = DEFAULT_WEEK_START): string[] {
+  const first = addDays(day, -getWeekStartOffset(parseDate(day).getDay(), weekStart));
+  return Array.from({ length: 7 }, (_, index) => addDays(first, index));
 }
 
 export function getMonthDays(year: number, month: number): Date[] {

@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { getFrequencyLabel } from "@/features/habits/utils/frequency";
 import { getLoggedDays, isLogged, isQuitHabit, today } from "@/features/habits/utils/habits";
@@ -11,6 +12,7 @@ import { getActionText } from "./utils";
 /** The habit shown in the side card of Today, with its streaks and main action */
 export const useSelectedHabit = (): UseSelectedHabitResult => {
   const { t } = useTranslation("habits");
+  const { weekStart } = useWeekStart();
   const {
     habits,
     logs,
@@ -29,7 +31,7 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
       current: streak,
       best: bestStreak,
       unit,
-    } = createHabitSchedule(found, getLoggedDays(logs, found.id)).streak();
+    } = createHabitSchedule(found, getLoggedDays(logs, found.id), weekStart).streak();
     const logged = isLogged(logs, found.id, selectedDate);
     const isQuit = isQuitHabit(found);
     const action = getActionText({ logged, isToday: selectedDate === today(), isQuit }, t);
@@ -46,7 +48,7 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
       actionLabel: action,
       style: createHabitStyle(found.color),
     };
-  }, [habits, logs, selectedDate, selectedHabitId, t]);
+  }, [habits, logs, selectedDate, selectedHabitId, weekStart, t]);
 
   const onToggle = useCallback(() => {
     if (selectedHabitId !== null) toggleLog(selectedHabitId);

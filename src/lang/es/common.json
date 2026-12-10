@@ -45,6 +45,12 @@
       "dark": "Oscuro",
       "system": "Sistema"
     },
+    "weekStart": {
+      "title": "La semana empieza en",
+      "label": "La semana empieza en",
+      "sunday": "Domingo",
+      "monday": "Lunes"
+    },
     "language": {
       "title": "Idioma",
       "label": "Idioma"

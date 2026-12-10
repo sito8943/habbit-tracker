@@ -4,11 +4,12 @@ import {
   formatDate,
   getMonthDays,
   getWeekDays,
+  getWeekdaysFrom,
   hasAnyLog,
   isLogged,
   today,
 } from "./habits";
-import type { LogEntry } from "@/features/habits/models";
+import { WeekStart, type LogEntry } from "@/features/habits/models";
 
 const log = (habitId: number, logDate: string): LogEntry => ({
   id: habitId * 1000 + Number(logDate.slice(-2)),
@@ -47,7 +48,7 @@ describe("habits utils", () => {
     expect(addDays("2026-02-28", 1)).toBe("2026-03-01");
     expect(addDays("2026-03-01", -1)).toBe("2026-02-28");
     // 2026-03-06 is a Friday
-    expect(getWeekDays("2026-03-06")).toEqual([
+    expect(getWeekDays("2026-03-06", WeekStart.Monday)).toEqual([
       "2026-03-02",
       "2026-03-03",
       "2026-03-04",
@@ -55,6 +56,44 @@ describe("habits utils", () => {
       "2026-03-06",
       "2026-03-07",
       "2026-03-08",
+    ]);
+  });
+
+  it("returns the Sunday-first week, the default", () => {
+    const sunday = [
+      "2026-03-01",
+      "2026-03-02",
+      "2026-03-03",
+      "2026-03-04",
+      "2026-03-05",
+      "2026-03-06",
+      "2026-03-07",
+    ];
+    expect(getWeekDays("2026-03-06")).toEqual(sunday);
+    // a Sunday opens its own week; a Saturday closes it
+    expect(getWeekDays("2026-03-01", WeekStart.Sunday)).toEqual(sunday);
+    expect(getWeekDays("2026-03-07", WeekStart.Sunday)).toEqual(sunday);
+    expect(getWeekDays("2026-03-01", WeekStart.Monday)[0]).toBe("2026-02-23");
+  });
+
+  it("orders the weekdays from the week start", () => {
+    expect(getWeekdaysFrom(WeekStart.Monday)).toEqual([
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun",
+    ]);
+    expect(getWeekdaysFrom(WeekStart.Sunday)).toEqual([
+      "sun",
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
     ]);
   });
 

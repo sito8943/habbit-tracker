@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import type { Habit } from "@/features/habits/models";
+import type { Habit, WeekStart } from "@/features/habits/models";
 import { getFrequencyLabel } from "@/features/habits/utils/frequency";
 import { WEEKDAYS } from "@/features/habits/utils/constants";
 import { addDays, getWeekDays, parseDate } from "@/features/habits/utils/habits";
@@ -16,13 +16,15 @@ export const getHabitSubtitle = (habit: Habit, t: TFunction<"habits">): string =
  * @param isGoodDay - whether the day counts: done for a build habit, clean for a quit one
  * @param todayDate - `YYYY-MM-DD`
  * @param weeks - columns to show; the last one holds today
+ * @param weekStart - first day of each column
  */
 export const buildHabitHeat = (
   isGoodDay: (day: string) => boolean,
   todayDate: string,
-  weeks: number
+  weeks: number,
+  weekStart: WeekStart
 ): HeatCell[] => {
-  const firstDay = addDays(getWeekDays(todayDate)[0], -7 * (weeks - 1));
+  const firstDay = addDays(getWeekDays(todayDate, weekStart)[0], -7 * (weeks - 1));
   return Array.from({ length: weeks * 7 }, (_, index) => {
     const date = addDays(firstDay, index);
     const isFuture = date > todayDate;

@@ -1,28 +1,33 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
-import { getWeekDays, parseDate, today } from "@/features/habits/utils/habits";
+import { getWeekdaysFrom, getWeekDays, parseDate, today } from "@/features/habits/utils/habits";
 import { createSchedules, dayCompletion } from "@/features/habits/utils/schedule";
-import { WEEKDAYS } from "@/features/habits/utils/constants";
 import { DAY_LABEL_FORMAT } from "./constants";
 import type { UseDayStripResult } from "./types";
 import { getDayFill } from "./utils";
 
-/** The week of the selected day, Monday first, with how much got done each day */
+/** The week of the selected day, starting on the chosen day, with how much got done each day */
 export const useDayStrip = (): UseDayStripResult => {
   const { t, i18n } = useTranslation("habits");
   const { habits, logs, selectedDate, selectDate } = useHabitsContext();
+  const { weekStart } = useWeekStart();
 
-  const schedules = useMemo(() => createSchedules(habits, logs), [habits, logs]);
+  const schedules = useMemo(
+    () => createSchedules(habits, logs, weekStart),
+    [habits, logs, weekStart]
+  );
 
   const days = useMemo(() => {
     const todayDate = today();
-    return getWeekDays(selectedDate).map((date, index) => {
+    const weekdays = getWeekdaysFrom(weekStart);
+    return getWeekDays(selectedDate, weekStart).map((date, index) => {
       const isFuture = date > todayDate;
       return {
         date,
         dayOfMonth: parseDate(date).getDate(),
-        weekday: t(`weekdays.short.${WEEKDAYS[index]}`),
+        weekday: t(`weekdays.short.${weekdays[index]}`),
         label: parseDate(date).toLocaleDateString(i18n.resolvedLanguage, DAY_LABEL_FORMAT),
         isToday: date === todayDate,
         isSelected: date === selectedDate,
@@ -30,7 +35,7 @@ export const useDayStrip = (): UseDayStripResult => {
         fill: isFuture ? "none" : getDayFill(dayCompletion(schedules, date) ?? 0),
       } as const;
     });
-  }, [schedules, selectedDate, t, i18n.resolvedLanguage]);
+  }, [schedules, selectedDate, weekStart, t, i18n.resolvedLanguage]);
 
   return { days, onPick: selectDate };
 };

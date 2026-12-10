@@ -53,4 +53,24 @@ describe("Settings", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Ajustes" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Español" })).toHaveAttribute("aria-checked", "true");
   });
+
+  it("defaults the week start to Sunday and remembers a change", () => {
+    const { unmount } = renderSettings();
+    expect(screen.getByRole("radio", { name: "Sunday" })).toHaveAttribute("aria-checked", "true");
+
+    fireEvent.click(screen.getByRole("radio", { name: "Monday" }));
+    expect(screen.getByRole("radio", { name: "Monday" })).toHaveAttribute("aria-checked", "true");
+    expect(JSON.parse(localStorage.getItem("focus_habit_week_start") ?? "")).toBe("monday");
+
+    unmount();
+    renderSettings();
+    expect(screen.getByRole("radio", { name: "Monday" })).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("falls back to Sunday on an unknown stored value", () => {
+    localStorage.setItem("focus_habit_week_start", JSON.stringify("friday"));
+    renderSettings();
+
+    expect(screen.getByRole("radio", { name: "Sunday" })).toHaveAttribute("aria-checked", "true");
+  });
 });
