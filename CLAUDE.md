@@ -6,7 +6,7 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 ## Hard rules (always)
 
 - Workspace `../ARCHITECTURE_RULES.md` applies in full, including Tailwind CSS for styling.
-- Styling: Tailwind through semantic classes (`className="habit-card"`), styles in a `styles.css` next to the component with `@reference "<path>/index.css";` + `@apply`. No utility lists inline in JSX. BEM names prefixed by the component (`habit-card__title`, `habit-card--done`).
+- Styling: Tailwind through semantic classes (`className="habit-card"`), styles in a `styles.css` next to the component with `@reference "@/index.css";` + `@apply`. No utility lists inline in JSX. BEM names prefixed by the component (`habit-card__title`, `habit-card--done`).
 - Don't add `*.module.css` files.
 - Tailwind CSS 4, CSS-first: tokens in `@theme static` in `src/index.css` (no `tailwind.config`). Preflight is off (styles are written without it).
 - Tokens are the FocusHabit design system roles: `background`, `surface`, `on-surface-variant`, `primary`, `tertiary`, `outline`… with a dark theme (system, or `data-theme` on `<html>`). Keep contrast ≥ 4.5:1 text, ≥ 3:1 borders/icons.
@@ -43,6 +43,7 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 - `src/features/{auth,calendar,habits,sync}` feature slices (`components`, `hooks`, `views`, `providers`, `entities`, `utils`)
 - `src/shared` components, hooks, `layouts/View`, `lib/{api,http,query}`, providers (`AppProviders`, `Api`), `utils/constants.ts`
 - `src/test` setup, `renderWithProviders`, `mockApi` (fake servers/habits over fetch)
+- Imports: `@/…` alias (= `src/`) for anything outside the folder; `../` is banned by ESLint
 
 ## Don't read
 
