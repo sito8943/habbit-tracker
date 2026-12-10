@@ -1,6 +1,6 @@
 import type { IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { FA_ICONS } from "./constants";
-import type { FaIconEntry } from "./types";
+import type { FaIconEntry, FullCatalogEntry } from "./types";
 
 const ICONS_BY_NAME: ReadonlyMap<string, FaIconEntry> = new Map(
   FA_ICONS.map((entry) => [entry.name, entry])
@@ -31,4 +31,23 @@ export const searchFaIcons = (query: string): readonly FaIconEntry[] => {
   });
   const byName = (entry: FaIconEntry) => (entry.name.startsWith(words[0]) ? 0 : 1);
   return matches.sort((a, b) => byName(a) - byName(b));
+};
+
+/**
+ * @param query - words to look for; case and accents are ignored
+ * @param entries - the full catalog
+ * @returns the names whose name or English terms contain every word, name matches first
+ */
+export const searchFullCatalog = (
+  query: string,
+  entries: readonly FullCatalogEntry[]
+): string[] => {
+  const words = foldText(query).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+  const matches = entries.filter(([name, terms]) => {
+    const haystack = `${name} ${foldText(terms)}`;
+    return words.every((word) => haystack.includes(word));
+  });
+  const byName = ([name]: FullCatalogEntry) => (name.startsWith(words[0]) ? 0 : 1);
+  return matches.sort((a, b) => byName(a) - byName(b)).map(([name]) => name);
 };

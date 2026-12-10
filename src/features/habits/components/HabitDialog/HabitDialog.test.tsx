@@ -188,7 +188,7 @@ describe("HabitDialog", () => {
       const { requests, onClose } = renderDialog();
 
       fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Gym" } });
-      expect(screen.getByRole("radio", { name: "Default icon" })).toHaveAttribute(
+      expect(screen.getByRole("radio", { name: "No icon, use the initial" })).toHaveAttribute(
         "aria-checked",
         "true"
       );
@@ -214,7 +214,7 @@ describe("HabitDialog", () => {
       expect(state.habits[0].icon).toBe("brain");
 
       onClose.mockClear();
-      fireEvent.click(screen.getByRole("radio", { name: "Default icon" }));
+      fireEvent.click(screen.getByRole("radio", { name: "No icon, use the initial" }));
       fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
       await waitFor(() => expect(onClose).toHaveBeenCalled());
       const patches = requests.filter((request) => request.method === "PATCH");

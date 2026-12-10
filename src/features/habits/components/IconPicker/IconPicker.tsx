@@ -1,10 +1,9 @@
-import { faListCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { createHabitStyle } from "@/features/habits/hooks";
 import { HabitField } from "@/features/habits/components/HabitField";
-import { searchFaIcons } from "@/shared/lib/icons";
+import { useFaIconSearch } from "@/shared/lib/icons";
 import type { IconPickerProps } from "./types";
 import { getIconLabel, getNextIndex } from "./utils";
 import "./styles.css";
@@ -19,7 +18,7 @@ const IconPicker = ({ value, color, onSelect }: IconPickerProps) => {
   const searchId = useId();
   const [query, setQuery] = useState("");
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
-  const results = useMemo(() => searchFaIcons(query), [query]);
+  const { results, isLoading } = useFaIconSearch(query);
   // The default icon is option 0; a name the catalog lacks leaves no option checked
   const options = useMemo(() => [null, ...results.map((entry) => entry.name)], [results]);
   const checkedIndex = options.indexOf(value);
@@ -67,14 +66,14 @@ const IconPicker = ({ value, color, onSelect }: IconPickerProps) => {
               onClick={() => onSelect(name)}
               onKeyDown={(event) => onKeyDown(event, index)}
             >
-              <FontAwesomeIcon icon={entry ? entry.icon : faListCheck} />
+              {entry ? <FontAwesomeIcon icon={entry.icon} /> : t("iconField.initial")}
             </button>
           );
         })}
       </div>
-      {results.length === 0 ? (
+      {isLoading || results.length === 0 ? (
         <p role="status" className="icon-picker__hint">
-          {t("iconField.noResults")}
+          {isLoading ? t("iconField.searching") : t("iconField.noResults")}
         </p>
       ) : null}
       <p className="icon-picker__hint">{t("iconField.credit")}</p>

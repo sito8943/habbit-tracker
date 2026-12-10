@@ -36,7 +36,7 @@ describe("HabitList", () => {
     expect(screen.getByText("Paint").closest("li")).not.toHaveTextContent("Health");
   });
 
-  it("shows each habit's icon, the default one for none or an unknown name", async () => {
+  it("shows each habit's icon, or its first letter for none or an unknown name", async () => {
     const { apiManager } = createMockApi({
       habits: [
         { id: 1, name: "Gym", color: "#3498db", icon: "dumbbell" },
@@ -47,13 +47,11 @@ describe("HabitList", () => {
 
     renderWithProviders(<HabitList />, { apiManager });
 
-    const iconOf = async (name: string) =>
-      (await screen.findByText(name))
-        .closest("li")
-        ?.querySelector(".habit-tile svg")
-        ?.getAttribute("data-icon");
-    expect(await iconOf("Gym")).toBe("dumbbell");
-    expect(await iconOf("Read")).toBe("list-check");
-    expect(await iconOf("Paint")).toBe("list-check");
+    const tileOf = async (name: string) =>
+      (await screen.findByText(name)).closest("li")?.querySelector(".habit-tile");
+    expect((await tileOf("Gym"))?.querySelector("svg")).toHaveAttribute("data-icon", "dumbbell");
+    expect((await tileOf("Read"))?.querySelector("svg")).toBeNull();
+    expect(await tileOf("Read")).toHaveTextContent("R");
+    expect(await tileOf("Paint")).toHaveTextContent("P");
   });
 });

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import IconPicker from "./IconPicker";
@@ -14,7 +14,7 @@ describe("IconPicker", () => {
   it("starts with the default icon checked and picks an icon on click", () => {
     render(<Harness />);
 
-    expect(checked()).toHaveAccessibleName("Default icon");
+    expect(checked()).toHaveAccessibleName("No icon, use the initial");
     fireEvent.click(screen.getByRole("radio", { name: "book open" }));
     expect(checked()).toHaveAccessibleName("book open");
   });
@@ -41,13 +41,13 @@ describe("IconPicker", () => {
 
     fireEvent.keyDown(checked(), { key: "ArrowLeft" });
     fireEvent.keyDown(checked(), { key: "ArrowUp" });
-    expect(checked()).toHaveAccessibleName("Default icon");
+    expect(checked()).toHaveAccessibleName("No icon, use the initial");
 
     fireEvent.keyDown(checked(), { key: "ArrowLeft" });
     expect(checked()).toBe(cells().at(-1));
 
     fireEvent.keyDown(checked(), { key: "Home" });
-    expect(checked()).toHaveAccessibleName("Default icon");
+    expect(checked()).toHaveAccessibleName("No icon, use the initial");
     fireEvent.keyDown(checked(), { key: "End" });
     expect(checked()).toBe(cells().at(-1));
     expect(checked()).toHaveFocus();
@@ -61,7 +61,7 @@ describe("IconPicker", () => {
     expect(onSelect).not.toHaveBeenCalled();
   });
 
-  it("filters by name and by Spanish terms, and reports when nothing matches", () => {
+  it("filters by name and by Spanish terms, and reports when nothing matches", async () => {
     render(<Harness />);
     const search = screen.getByLabelText("Search icons");
 
@@ -69,13 +69,14 @@ describe("IconPicker", () => {
     expect(screen.getByRole("radio", { name: "person running" })).toBeInTheDocument();
     expect(screen.queryByRole("radio", { name: "dumbbell" })).not.toBeInTheDocument();
     // The default stays available
-    expect(screen.getByRole("radio", { name: "Default icon" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "No icon, use the initial" })).toBeInTheDocument();
 
     fireEvent.change(search, { target: { value: "lectura" } });
     expect(screen.getByRole("radio", { name: "book open" })).toBeInTheDocument();
 
     fireEvent.change(search, { target: { value: "zzzzzz" } });
-    expect(screen.getByRole("status")).toHaveTextContent("No icons found.");
+    expect(screen.getByRole("status")).toHaveTextContent("Searching all icons…");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("No icons found."));
     expect(screen.getAllByRole("radio")).toHaveLength(1);
   });
 
@@ -83,6 +84,15 @@ describe("IconPicker", () => {
     render(<Harness initial="some-future-icon" />);
 
     expect(screen.queryByRole("radio", { checked: true })).not.toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "Default icon" }).tabIndex).toBe(0);
+    expect(screen.getByRole("radio", { name: "No icon, use the initial" }).tabIndex).toBe(0);
+  });
+
+  it("searches the full catalog after the curated icons and picks one of them", async () => {
+    render(<Harness />);
+
+    fireEvent.change(screen.getByLabelText("Search icons"), { target: { value: "rocket" } });
+    const rocket = await screen.findByRole("radio", { name: "rocket" });
+    fireEvent.click(rocket);
+    expect(checked()).toHaveAccessibleName("rocket");
   });
 });

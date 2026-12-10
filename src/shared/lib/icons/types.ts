@@ -10,3 +10,12 @@ export type FaIconEntry = {
   /** Spanish search terms (no accents) */
   termsEs: string;
 };
+
+/** An icon to show in a picker: its name and definition */
+export type FaIconResult = {
+  name: string;
+  icon: IconDefinition;
+};
+
+/** One icon of the full catalog: Font Awesome name and English search terms */
+export type FullCatalogEntry = readonly [name: string, terms: string];

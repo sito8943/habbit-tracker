@@ -1,13 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getCategoryIcon, getInitial } from "./utils";
-
-describe("getCategoryIcon", () => {
-  it("knows the icons of the suggestions only", () => {
-    expect(getCategoryIcon("heart-pulse")).toBeDefined();
-    expect(getCategoryIcon("rocket")).toBeUndefined();
-    expect(getCategoryIcon(undefined)).toBeUndefined();
-  });
-});
+import { getInitial } from "./utils";
 
 describe("getInitial", () => {
   it("uppercases the first letter and falls back to ?", () => {

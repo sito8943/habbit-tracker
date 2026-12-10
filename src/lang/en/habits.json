@@ -130,9 +130,11 @@
     "legend": "Icon",
     "searchLabel": "Search icons",
     "searchPlaceholder": "Water, read, run…",
-    "default": "Default icon",
+    "default": "No icon, use the initial",
     "noResults": "No icons found.",
-    "credit": "Icons: Font Awesome Free (CC BY 4.0)"
+    "credit": "Icons: Font Awesome Free (CC BY 4.0)",
+    "initial": "Aa",
+    "searching": "Searching all icons…"
   },
   "categoryField": {
     "legend": "Category",
