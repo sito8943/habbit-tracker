@@ -1,0 +1,42 @@
+@reference "@/index.css";
+
+.category-suggestions {
+  @apply flex flex-col gap-1;
+}
+
+.category-suggestions__title {
+  @apply m-0 font-sans text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+.category-suggestions__hint {
+  @apply m-0 mb-2 text-sm text-on-surface-variant;
+}
+
+.category-suggestions__list {
+  @apply m-0 flex list-none flex-wrap gap-2 p-0;
+}
+
+/* --category-color is set per item; the chip border keeps >= 3:1 on the page in both themes */
+.category-suggestions__chip {
+  @apply flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-solid border-outline bg-transparent py-1 pr-3 pl-1 text-sm font-medium text-on-surface transition-colors duration-200 ease-out;
+
+  &:hover:enabled {
+    @apply bg-surface-container-high;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  &:disabled {
+    @apply cursor-wait opacity-60;
+  }
+}
+
+.category-suggestions__tile {
+  @apply size-8 rounded-md text-sm;
+}
+
+.category-suggestions__plus {
+  @apply text-xs text-on-surface-variant;
+}

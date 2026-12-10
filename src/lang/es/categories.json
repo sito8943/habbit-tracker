@@ -1,0 +1,36 @@
+{
+  "title": "Categorías",
+  "new": "Nueva categoría",
+  "actions": {
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "deleting": "Eliminando..."
+  },
+  "empty": "Aún no hay categorías. Añade una con el botón de arriba o elige una sugerida.",
+  "list": {
+    "ariaLabel": "Categorías",
+    "habitCount_one": "{{count}} hábito",
+    "habitCount_many": "{{count}} hábitos",
+    "habitCount_other": "{{count}} hábitos",
+    "edit": "Editar {{name}}",
+    "delete": "Eliminar {{name}}"
+  },
+  "suggestions": {
+    "title": "Sugeridas",
+    "hint": "Haz clic en una para añadirla.",
+    "add": "Añadir {{name}}"
+  },
+  "dialog": {
+    "titleNew": "Nueva categoría",
+    "titleEdit": "Editar categoría",
+    "name": "Nombre",
+    "namePlaceholder": "Nombre, p. ej. Salud",
+    "save": "Guardar categoría",
+    "saving": "Guardando..."
+  },
+  "deleteDialog": {
+    "title": "¿Eliminar «{{name}}»?",
+    "body": "Sus hábitos se quedan, sin categoría.",
+    "confirm": "Eliminar categoría"
+  }
+}

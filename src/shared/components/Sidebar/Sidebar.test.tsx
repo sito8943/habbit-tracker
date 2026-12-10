@@ -24,6 +24,7 @@ describe("Sidebar", () => {
 
     expect(screen.getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Calendar" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "Categories" })).toHaveAttribute("href", "/categories");
     expect(screen.queryByText("tester@example.com")).not.toBeInTheDocument();
   });
 

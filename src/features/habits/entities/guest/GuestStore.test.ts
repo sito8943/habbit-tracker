@@ -14,7 +14,12 @@ const memoryStorage = (initial?: string): GuestStorage => {
 
 describe("GuestStore", () => {
   it("starts empty when nothing is stored", () => {
-    expect(new GuestStore(memoryStorage()).read()).toEqual({ habits: [], logs: [], nextId: 1 });
+    expect(new GuestStore(memoryStorage()).read()).toEqual({
+      categories: [],
+      habits: [],
+      logs: [],
+      nextId: 1,
+    });
   });
 
   it("starts empty when the stored JSON is broken", () => {

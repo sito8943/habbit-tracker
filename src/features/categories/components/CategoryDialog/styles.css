@@ -1,0 +1,13 @@
+@reference "@/index.css";
+
+.category-dialog__sections {
+  @apply flex flex-col gap-6;
+}
+
+.category-dialog__error {
+  @apply mx-0 mt-4 mb-0 text-sm text-error;
+}
+
+.category-dialog__actions {
+  @apply mt-6 flex flex-wrap justify-end gap-2;
+}

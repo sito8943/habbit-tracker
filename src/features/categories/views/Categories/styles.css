@@ -1,0 +1,25 @@
+@reference "@/index.css";
+
+.categories-view {
+  @apply flex max-w-2xl flex-col gap-6 pb-12;
+}
+
+.categories-view__header {
+  @apply flex flex-wrap items-center justify-between gap-4;
+}
+
+.categories-view__title {
+  @apply m-0 text-5xl leading-none;
+}
+
+.categories-view__new {
+  @apply gap-2;
+}
+
+.categories-view__list {
+  @apply m-0 flex list-none flex-col gap-2.5 p-0;
+}
+
+.categories-view__empty {
+  @apply m-0 text-base text-on-surface-variant;
+}

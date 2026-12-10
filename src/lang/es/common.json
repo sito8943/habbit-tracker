@@ -4,7 +4,8 @@
     "home": "Focus Habit, ir a Hoy",
     "sections": {
       "today": "Hoy",
-      "calendar": "Calendario"
+      "calendar": "Calendario",
+      "categories": "Categorías"
     },
     "footerAriaLabel": "Navegación de cuenta",
     "settings": "Ajustes",

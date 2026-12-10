@@ -1,0 +1,8 @@
+@reference "@/index.css";
+
+/* Icon or initial mixed toward the text color so it keeps >= 3:1 on the tinted tile in both themes */
+.category-tile {
+  @apply flex size-10 shrink-0 items-center justify-center rounded-xl text-lg font-semibold;
+  background-color: color-mix(in srgb, var(--category-color) 18%, var(--color-surface));
+  color: color-mix(in srgb, var(--category-color) 60%, var(--color-on-surface));
+}
