@@ -220,6 +220,14 @@
   --sito-ui-shadow-dialog: var(--shadow-8);
 }
 
+/* Dialogs: no outline, the surface and the shadow set them apart (in the sito-ui layer so it stays
+   below app styles; @sito/ui has no dialog border token) */
+@layer sito-ui {
+  .sito-ui-dialog {
+    border: 0;
+  }
+}
+
 /* Base reset */
 *,
 *::before,
