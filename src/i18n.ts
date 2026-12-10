@@ -7,11 +7,13 @@ import { DEFAULT_NAMESPACE, namespaces } from "./lang/nameSpaces";
 // en
 import enAuth from "./lang/en/auth.json";
 import enCalendar from "./lang/en/calendar.json";
+import enCategories from "./lang/en/categories.json";
 import enCommon from "./lang/en/common.json";
 import enHabits from "./lang/en/habits.json";
 // es
 import esAuth from "./lang/es/auth.json";
 import esCalendar from "./lang/es/calendar.json";
+import esCategories from "./lang/es/categories.json";
 import esCommon from "./lang/es/common.json";
 import esHabits from "./lang/es/habits.json";
 
@@ -19,8 +21,20 @@ export default createI18n({
   i18n,
   use: [LanguageDetector, initReactI18next],
   resources: {
-    en: { common: enCommon, auth: enAuth, habits: enHabits, calendar: enCalendar },
-    es: { common: esCommon, auth: esAuth, habits: esHabits, calendar: esCalendar },
+    en: {
+      common: enCommon,
+      auth: enAuth,
+      habits: enHabits,
+      calendar: enCalendar,
+      categories: enCategories,
+    },
+    es: {
+      common: esCommon,
+      auth: esAuth,
+      habits: esHabits,
+      calendar: esCalendar,
+      categories: esCategories,
+    },
   },
   namespaces,
   defaultNS: DEFAULT_NAMESPACE,

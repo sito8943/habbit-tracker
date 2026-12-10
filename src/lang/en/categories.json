@@ -1,0 +1,35 @@
+{
+  "title": "Categories",
+  "new": "New category",
+  "actions": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "deleting": "Deleting..."
+  },
+  "empty": "No categories yet. Add one with the button above or pick a suggestion.",
+  "list": {
+    "ariaLabel": "Categories",
+    "habitCount_one": "{{count}} habit",
+    "habitCount_other": "{{count}} habits",
+    "edit": "Edit {{name}}",
+    "delete": "Delete {{name}}"
+  },
+  "suggestions": {
+    "title": "Suggestions",
+    "hint": "Click one to add it.",
+    "add": "Add {{name}}"
+  },
+  "dialog": {
+    "titleNew": "New category",
+    "titleEdit": "Edit category",
+    "name": "Name",
+    "namePlaceholder": "Name, e.g. Health",
+    "save": "Save category",
+    "saving": "Saving..."
+  },
+  "deleteDialog": {
+    "title": "Delete “{{name}}”?",
+    "body": "Its habits stay, without a category.",
+    "confirm": "Delete category"
+  }
+}

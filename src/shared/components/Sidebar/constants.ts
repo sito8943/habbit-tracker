@@ -4,6 +4,7 @@ import {
   faCalendarDays,
   faCircleCheck,
   faGear,
+  faTags,
 } from "@fortawesome/free-solid-svg-icons";
 import { AppRoute } from "@/shared/utils/routes";
 import type { SidebarItem } from "./types";
@@ -21,6 +22,12 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     labelKey: "sidebar.sections.calendar",
     icon: faCalendarDays,
     route: AppRoute.Calendar,
+  },
+  {
+    id: "categories",
+    labelKey: "sidebar.sections.categories",
+    icon: faTags,
+    route: AppRoute.Categories,
   },
 ];
 

@@ -2,6 +2,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { createQueryClient, ThemeProvider } from "@sito/app-core/react";
 import { AccountProvider } from "@/features/auth/providers/AccountProvider";
+import { CategoriesProvider } from "@/features/categories/providers/Categories";
 import { HabitsProvider } from "@/features/habits/providers/Habits";
 import { ApiProvider } from "./Api";
 import { SidebarProvider } from "./Sidebar";
@@ -22,7 +23,9 @@ export const AppProviders = ({
         <ApiProvider manager={apiManager}>
           <AccountProvider initialAccount={initialAccount}>
             <HabitsProvider>
-              <SidebarProvider>{children}</SidebarProvider>
+              <CategoriesProvider>
+                <SidebarProvider>{children}</SidebarProvider>
+              </CategoriesProvider>
             </HabitsProvider>
           </AccountProvider>
         </ApiProvider>
