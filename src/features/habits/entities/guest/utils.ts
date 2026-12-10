@@ -1,5 +1,5 @@
-import { parseHabit } from "../habits/utils";
-import { parseLog } from "../habitLogs/utils";
+import { parseHabit } from "@/features/habits/entities/habits/utils";
+import { parseLog } from "@/features/habits/entities/habitLogs/utils";
 import type { GuestData } from "./types";
 
 export const emptyGuestData = (): GuestData => ({ habits: [], logs: [], nextId: 1 });

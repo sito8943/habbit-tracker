@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { WEEKDAYS } from "../../utils/constants";
+import { WEEKDAYS } from "@/features/habits/utils/constants";
 import type { WeekdayTogglesProps } from "./types";
 import "./styles.css";
 

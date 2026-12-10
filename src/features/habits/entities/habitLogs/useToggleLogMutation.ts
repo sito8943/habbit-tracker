@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useDataScope } from "../../../auth/hooks";
-import { queryKeys } from "../../../../shared/lib/query/queryKeys";
-import type { LogEntry } from "../../models";
+import { useDataScope } from "@/features/auth/hooks";
+import { queryKeys } from "@/shared/lib/query/queryKeys";
+import type { LogEntry } from "@/features/habits/models";
 import type { ToggleLogInput } from "./types";
 import { useLogsClient } from "./useLogsClient";
 import { findLogId } from "./utils";

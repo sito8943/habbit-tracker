@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Navigate } from "react-router";
-import { Button } from "../../../../shared/components";
-import { AppRoute } from "../../../../shared/utils/routes";
-import { AuthField, AuthForm, AuthLink, PasswordField } from "../../components";
+import { Button } from "@/shared/components";
+import { AppRoute } from "@/shared/utils/routes";
+import { AuthField, AuthForm, AuthLink, PasswordField } from "@/features/auth/components";
 import { useSignIn } from "./useSignIn";
 import "./styles.css";
 

@@ -1,4 +1,4 @@
-@reference "../../../index.css";
+@reference "@/index.css";
 
 /* Two columns from lg, like Today; the day panel stacks under the month below that */
 .calendar-view {

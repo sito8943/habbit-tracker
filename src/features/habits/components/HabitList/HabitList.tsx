@@ -2,10 +2,10 @@ import { faFire } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { useHabitList } from "../../hooks";
-import { Notice } from "../../../../shared/components/Notice";
-import { HabitCheck } from "../HabitCheck";
-import { HabitTile } from "../HabitTile";
+import { useHabitList } from "@/features/habits/hooks";
+import { Notice } from "@/shared/components/Notice";
+import { HabitCheck } from "@/features/habits/components/HabitCheck";
+import { HabitTile } from "@/features/habits/components/HabitTile";
 import "./styles.css";
 
 /** Habits of the selected day: pick one to see it in the side card, check it to log the day */

@@ -5,7 +5,7 @@ import {
   faCircleCheck,
   faGear,
 } from "@fortawesome/free-solid-svg-icons";
-import { AppRoute } from "../../utils/routes";
+import { AppRoute } from "@/shared/utils/routes";
 import type { SidebarItem } from "./types";
 
 export const SIDEBAR_ITEMS: SidebarItem[] = [

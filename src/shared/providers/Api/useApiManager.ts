@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import type { ApiManager } from "../../lib/api";
+import type { ApiManager } from "@/shared/lib/api";
 import { ApiContext } from "./ApiContext";
 
 export const useApiManager = (): ApiManager => {

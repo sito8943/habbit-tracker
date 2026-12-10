@@ -1,4 +1,4 @@
-import type { Habit, HabitFrequency } from "../../models";
+import type { Habit, HabitFrequency } from "@/features/habits/models";
 import type { CountedFrequency } from "./constants";
 
 /** Raw field values; numbers stay text while the user types */

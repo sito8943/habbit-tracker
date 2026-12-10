@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import type { Account } from "@sito/app-core";
-import type { ApiManager } from "../lib/api";
+import type { ApiManager } from "@/shared/lib/api";
 
 export type AppProvidersProps = {
   children: ReactNode;

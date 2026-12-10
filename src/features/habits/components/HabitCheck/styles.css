@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 /* Outlined in the habit color (mixed toward the text color for >= 3:1),
    filled when the day is logged. The tick uses a fixed dark ink: >= 3:1 on every

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Logo } from "../Logo";
+import { Logo } from "@/shared/components/Logo";
 import "./styles.css";
 
 /**

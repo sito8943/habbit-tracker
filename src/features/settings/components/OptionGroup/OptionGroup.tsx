@@ -1,4 +1,4 @@
-import { Button } from "../../../../shared/components/Button";
+import { Button } from "@/shared/components/Button";
 import type { OptionGroupProps } from "./types";
 import "./styles.css";
 

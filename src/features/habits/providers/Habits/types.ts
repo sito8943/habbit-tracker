@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { CreateHabitInput, UpdateHabitInput } from "../../entities";
-import type { Habit, LogEntry } from "../../models";
+import type { CreateHabitInput, UpdateHabitInput } from "@/features/habits/entities";
+import type { Habit, LogEntry } from "@/features/habits/models";
 
 export type HabitsContextType = {
   habits: Habit[];

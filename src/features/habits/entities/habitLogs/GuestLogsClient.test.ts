@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { GuestStore } from "../guest";
+import { GuestStore } from "@/features/habits/entities/guest";
 import { GuestLogsClient } from "./GuestLogsClient";
 
 describe("GuestLogsClient", () => {

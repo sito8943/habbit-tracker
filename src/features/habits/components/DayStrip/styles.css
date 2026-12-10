@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .day-strip {
   @apply grid w-full max-w-md grid-cols-7 gap-2 xl:shrink-0;

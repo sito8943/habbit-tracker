@@ -2,8 +2,8 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router";
 import Calendar from "./Calendar";
-import { createMockApi, type MockApiSeed } from "../../../test/mockApi";
-import { renderWithProviders } from "../../../test/renderWithProviders";
+import { createMockApi, type MockApiSeed } from "@/test/mockApi";
+import { renderWithProviders } from "@/test/renderWithProviders";
 
 const renderCalendar = (seed: MockApiSeed = {}) => {
   const { apiManager } = createMockApi(seed);

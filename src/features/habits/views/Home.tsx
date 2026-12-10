@@ -1,7 +1,7 @@
 import { faRotateLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../shared/components/Button";
+import { Button } from "@/shared/components/Button";
 import {
   DayStrip,
   HabitDialog,
@@ -9,8 +9,8 @@ import {
   NewHabitFab,
   ProgressSummary,
   SelectedHabitCard,
-} from "../components";
-import { useTodayView } from "../hooks";
+} from "@/features/habits/components";
+import { useTodayView } from "@/features/habits/hooks";
 import "./styles.css";
 
 /** Today: the week strip and progress on top, habits on the left, the picked habit on the right */

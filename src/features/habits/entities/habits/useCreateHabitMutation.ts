@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useDataScope } from "../../../auth/hooks";
-import { queryKeys } from "../../../../shared/lib/query/queryKeys";
+import { useDataScope } from "@/features/auth/hooks";
+import { queryKeys } from "@/shared/lib/query/queryKeys";
 import type { CreateHabitInput } from "./types";
 import { useHabitsClient } from "./useHabitsClient";
 

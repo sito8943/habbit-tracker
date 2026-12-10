@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ApiManager } from "../../lib/api";
+import { ApiManager } from "@/shared/lib/api";
 import { ApiContext } from "./ApiContext";
 import type { ApiProviderProps } from "./types";
 

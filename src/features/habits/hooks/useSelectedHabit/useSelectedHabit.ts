@@ -1,10 +1,10 @@
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useHabitsContext } from "../../providers/Habits";
-import { getFrequencyLabel } from "../../utils/frequency";
-import { getLoggedDays, isLogged, today } from "../../utils/habits";
-import { createHabitSchedule } from "../../utils/schedule";
-import { createHabitStyle } from "../useHabitList";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
+import { getFrequencyLabel } from "@/features/habits/utils/frequency";
+import { getLoggedDays, isLogged, today } from "@/features/habits/utils/habits";
+import { createHabitSchedule } from "@/features/habits/utils/schedule";
+import { createHabitStyle } from "@/features/habits/hooks/useHabitList";
 import type { SelectedHabitViewModel, UseSelectedHabitResult } from "./types";
 import { getActionText } from "./utils";
 

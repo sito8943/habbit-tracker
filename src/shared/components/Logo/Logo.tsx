@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { LogoMark } from "../LogoMark";
+import { LogoMark } from "@/shared/components/LogoMark";
 import { APP_NAME } from "./constants";
 import type { LogoProps } from "./types";
 import "./styles.css";

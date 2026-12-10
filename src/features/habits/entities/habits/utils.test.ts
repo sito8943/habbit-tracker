@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Habit } from "../../models";
-import { today } from "../../utils/habits";
+import type { Habit } from "@/features/habits/models";
+import { today } from "@/features/habits/utils/habits";
 import { buildCreateHabitPayload, buildUpdateHabitPayload } from "./utils";
 
 const habit: Habit = {

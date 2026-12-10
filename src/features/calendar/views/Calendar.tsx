@@ -1,9 +1,9 @@
 import { faChevronLeft, faChevronRight, faRotateLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
-import { Button, IconButton } from "../../../shared/components/Button";
-import { DayPanel, MonthGrid } from "../components";
-import { useCalendarView } from "../hooks";
+import { Button, IconButton } from "@/shared/components/Button";
+import { DayPanel, MonthGrid } from "@/features/calendar/components";
+import { useCalendarView } from "@/features/calendar/hooks";
 import "./styles.css";
 
 /** Calendar: the month on the left, the picked day and its habits on the right */

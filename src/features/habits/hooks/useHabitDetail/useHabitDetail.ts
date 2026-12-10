@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
-import { AppRoute, RouteParam } from "../../../../shared/utils/routes";
-import { useHabitsContext } from "../../providers/Habits";
-import { getLoggedDays, today } from "../../utils/habits";
-import { createHabitSchedule } from "../../utils/schedule";
-import { createHabitStyle } from "../useHabitList";
-import { getActionText } from "../useSelectedHabit";
+import { AppRoute, RouteParam } from "@/shared/utils/routes";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
+import { getLoggedDays, today } from "@/features/habits/utils/habits";
+import { createHabitSchedule } from "@/features/habits/utils/schedule";
+import { createHabitStyle } from "@/features/habits/hooks/useHabitList";
+import { getActionText } from "@/features/habits/hooks/useSelectedHabit";
 import { HABIT_HEAT_WEEKS, WEEKLY_ACTIVITY_WEEKS } from "./constants";
 import type { HabitDetailViewModel, UseHabitDetailResult } from "./types";
 import { buildHabitHeat, getGoalProgress, getHabitSubtitle, getWeekdayBars } from "./utils";

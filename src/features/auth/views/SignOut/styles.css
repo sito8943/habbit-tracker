@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .sign-out__label {
   @apply text-sm text-on-surface-variant;

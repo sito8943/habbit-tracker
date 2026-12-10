@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .sign-in__remember {
   @apply flex cursor-pointer items-center gap-2 text-sm text-on-surface select-none;

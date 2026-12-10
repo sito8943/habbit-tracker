@@ -1,4 +1,4 @@
-import type { Habit, LogEntry } from "../models";
+import type { Habit, LogEntry } from "@/features/habits/models";
 
 /**
  * @param date - any date

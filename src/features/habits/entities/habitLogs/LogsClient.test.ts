@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { ApiValidationError } from "../../../../shared/lib/api";
+import { ApiValidationError } from "@/shared/lib/api";
 import { HttpClient } from "@sito/app-core";
-import { jsonResponse } from "../../../../test/http";
+import { jsonResponse } from "@/test/http";
 import { LogsClient } from "./LogsClient";
 import { filterLogsByRange, findLogId, parseLog } from "./utils";
 

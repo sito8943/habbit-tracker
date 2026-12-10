@@ -1,9 +1,9 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import HabitDialog from "./HabitDialog";
-import { createMockApi } from "../../../../test/mockApi";
-import { renderWithProviders } from "../../../../test/renderWithProviders";
-import { today } from "../../utils/habits";
+import { createMockApi } from "@/test/mockApi";
+import { renderWithProviders } from "@/test/renderWithProviders";
+import { today } from "@/features/habits/utils/habits";
 
 const renderDialog = (props: Partial<Parameters<typeof HabitDialog>[0]> = {}) => {
   const api = createMockApi();

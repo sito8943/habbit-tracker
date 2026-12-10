@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { isHttpError } from "@sito/app-core";
-import { useAccount } from "../../providers/AccountProvider";
-import { getAuthErrorMessage } from "../../utils";
+import { useAccount } from "@/features/auth/providers/AccountProvider";
+import { getAuthErrorMessage } from "@/features/auth/utils";
 import { SIGN_IN_INITIAL_VALUES } from "./constants";
 import type { SignInFormErrors, SignInFormValues } from "./types";
 import { validateSignIn } from "./utils";

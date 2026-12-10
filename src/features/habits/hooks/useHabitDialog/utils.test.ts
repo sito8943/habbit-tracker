@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Habit } from "../../models";
+import type { Habit } from "@/features/habits/models";
 import { DEFAULT_WEEKDAYS_MASK } from "./constants";
 import {
   buildHabitFields,

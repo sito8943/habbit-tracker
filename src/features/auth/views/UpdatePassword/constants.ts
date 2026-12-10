@@ -1,4 +1,4 @@
-import { AuthRouteQueryParam } from "../../../../shared/utils/routes";
+import { AuthRouteQueryParam } from "@/shared/utils/routes";
 
 /** Time to read the success message before leaving the screen */
 export const SIGN_OUT_DELAY_MS = 2000;

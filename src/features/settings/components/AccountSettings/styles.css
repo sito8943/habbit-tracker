@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .account-settings__user {
   @apply flex min-w-0 items-center gap-3;

@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from "react-router";
-import { SplashScreen } from "../../../../shared/components";
-import { AppRoute } from "../../../../shared/utils/routes";
-import { useAccount } from "../../providers/AccountProvider";
+import { SplashScreen } from "@/shared/components";
+import { AppRoute } from "@/shared/utils/routes";
+import { useAccount } from "@/features/auth/providers/AccountProvider";
 
 /**
  * Route guard: renders the nested routes only with a session or in guest mode

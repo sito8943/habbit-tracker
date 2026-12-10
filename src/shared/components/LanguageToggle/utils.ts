@@ -1,4 +1,4 @@
-import { FALLBACK_LANGUAGE, Language } from "../../../lang/constants";
+import { FALLBACK_LANGUAGE, Language } from "@/lang/constants";
 
 /**
  * @param language - i18next language ("es", "es-ES"…)

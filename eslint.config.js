@@ -23,6 +23,17 @@ export default defineConfig([
     },
     rules: {
       semi: ["error", "always"],
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["../*"],
+              message: "Use the @/ alias instead of parent-relative imports.",
+            },
+          ],
+        },
+      ],
     },
   },
 ]);

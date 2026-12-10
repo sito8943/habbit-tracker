@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { HeatCell } from "../../hooks";
+import type { HeatCell } from "@/features/habits/hooks";
 import { COMPACT_HEATMAP_ROWS, MONTH_LABEL_MIN_GAP } from "./constants";
 import type { MonthLabel } from "./types";
 

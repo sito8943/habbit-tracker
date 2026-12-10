@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useHabitsContext } from "../../providers/Habits";
-import { parseDate, today } from "../../utils/habits";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
+import { parseDate, today } from "@/features/habits/utils/habits";
 import { DATE_LABEL_FORMAT } from "./constants";
 import type { UseTodayViewResult } from "./types";
 import { getGreeting } from "./utils";

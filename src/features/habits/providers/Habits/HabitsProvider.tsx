@@ -6,9 +6,9 @@ import {
   useLogsQuery,
   useToggleLogMutation,
   useUpdateHabitMutation,
-} from "../../entities";
-import type { CreateHabitInput, UpdateHabitInput } from "../../entities";
-import { today } from "../../utils/habits";
+} from "@/features/habits/entities";
+import type { CreateHabitInput, UpdateHabitInput } from "@/features/habits/entities";
+import { today } from "@/features/habits/utils/habits";
 import type { HabitsContextType, HabitsProviderProps } from "./types";
 import { mergeErrors, resolveSelectedHabitId } from "./utils";
 import { HabitsContext } from "./useHabitsContext";

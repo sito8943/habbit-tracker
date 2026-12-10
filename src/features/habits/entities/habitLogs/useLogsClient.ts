@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { useAccount } from "../../../auth/providers/AccountProvider";
-import { useApiManager } from "../../../../shared/providers/Api";
-import { GuestStore } from "../guest";
+import { useAccount } from "@/features/auth/providers/AccountProvider";
+import { useApiManager } from "@/shared/providers/Api";
+import { GuestStore } from "@/features/habits/entities/guest";
 import { GuestLogsClient } from "./GuestLogsClient";
 import { LogsClient } from "./LogsClient";
 import type { LogsClientContract } from "./types";

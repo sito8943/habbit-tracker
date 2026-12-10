@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { useDayStrip } from "../../hooks";
+import { useDayStrip } from "@/features/habits/hooks";
 import "./styles.css";
 
 /** Week of the selected day; picking a day shows and logs that day */

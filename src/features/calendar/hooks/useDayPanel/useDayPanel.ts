@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { createHabitStyle } from "../../../habits/hooks";
-import { useHabitsContext } from "../../../habits/providers/Habits";
-import { getActiveHabits, isLogged, parseDate, today } from "../../../habits/utils/habits";
+import { createHabitStyle } from "@/features/habits/hooks";
+import { useHabitsContext } from "@/features/habits/providers/Habits";
+import { getActiveHabits, isLogged, parseDate, today } from "@/features/habits/utils/habits";
 import { DATE_FORMAT, WEEKDAY_FORMAT } from "./constants";
 import type { UseDayPanelResult } from "./types";
 import { getDaySummary } from "./utils";

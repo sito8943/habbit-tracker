@@ -1,10 +1,10 @@
 import type { TFunction } from "i18next";
-import type { Habit } from "../../models";
-import { getFrequencyLabel } from "../../utils/frequency";
-import { WEEKDAYS } from "../../utils/constants";
-import { addDays, getWeekDays, parseDate } from "../../utils/habits";
-import { weekdayCounts } from "../../utils/schedule";
-import type { HeatCell } from "../useProgressSummary";
+import type { Habit } from "@/features/habits/models";
+import { getFrequencyLabel } from "@/features/habits/utils/frequency";
+import { WEEKDAYS } from "@/features/habits/utils/constants";
+import { addDays, getWeekDays, parseDate } from "@/features/habits/utils/habits";
+import { weekdayCounts } from "@/features/habits/utils/schedule";
+import type { HeatCell } from "@/features/habits/hooks/useProgressSummary";
 import { HABIT_SUBTITLE_SEPARATOR, LOGGED_HEAT_LEVEL } from "./constants";
 import type { HabitGoalProgress, WeekdayBar } from "./types";
 

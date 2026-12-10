@@ -1,4 +1,4 @@
-import { expectArray, expectRecord, readNumber } from "../validation";
+import { expectArray, expectRecord, readNumber } from "@/shared/lib/api/validation";
 import type { Page } from "./types";
 
 /**

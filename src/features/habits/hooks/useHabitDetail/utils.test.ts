@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import i18n from "../../../../i18n";
-import type { Habit } from "../../models";
+import i18n from "@/i18n";
+import type { Habit } from "@/features/habits/models";
 import { buildHabitHeat, getGoalProgress, getHabitSubtitle, getWeekdayBars } from "./utils";
 
 const t = i18n.getFixedT("en", "habits");

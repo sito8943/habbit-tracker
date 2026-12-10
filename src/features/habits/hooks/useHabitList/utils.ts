@@ -1,9 +1,9 @@
 import type { TFunction } from "i18next";
 import type { CSSProperties } from "react";
-import type { Habit, LogEntry } from "../../models";
-import type { StreakUnit } from "../../models";
-import { getLoggedDays, isLogged } from "../../utils/habits";
-import { createHabitSchedule } from "../../utils/schedule";
+import type { Habit, LogEntry } from "@/features/habits/models";
+import type { StreakUnit } from "@/features/habits/models";
+import { getLoggedDays, isLogged } from "@/features/habits/utils/habits";
+import { createHabitSchedule } from "@/features/habits/utils/schedule";
 import type { HabitListItemViewModel } from "./types";
 
 /** Habit color as a CSS variable, so styles.css decides where it goes */

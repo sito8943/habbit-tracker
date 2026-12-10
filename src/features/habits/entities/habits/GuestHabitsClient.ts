@@ -1,5 +1,5 @@
-import type { Habit } from "../../models";
-import type { GuestStore } from "../guest";
+import type { Habit } from "@/features/habits/models";
+import type { GuestStore } from "@/features/habits/entities/guest";
 import type { CreateHabitInput, HabitsClientContract, UpdateHabitInput } from "./types";
 import { buildCreateHabitPayload, buildUpdateHabitPayload } from "./utils";
 

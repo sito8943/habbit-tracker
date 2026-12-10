@@ -1,4 +1,4 @@
-import { Logo, Notice } from "../../../../shared/components";
+import { Logo, Notice } from "@/shared/components";
 import type { AuthFormProps } from "./types";
 import "./styles.css";
 

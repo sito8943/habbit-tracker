@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .auth-layout {
   @apply relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-4 py-16;

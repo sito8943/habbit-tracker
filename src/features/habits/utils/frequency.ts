@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { HabitFrequency, type Frequency, type Habit } from "../models";
+import { HabitFrequency, type Frequency, type Habit } from "@/features/habits/models";
 import { WEEKDAYS } from "./constants";
 
 /** `weekdays_min` packs the weekday bitmask (7 bits) and the times a week: mask + times x 128 */

@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "@/index.css";
 
 .habit-frequency-field {
   @apply m-0 flex min-w-0 flex-col gap-3 border-0 p-0;
