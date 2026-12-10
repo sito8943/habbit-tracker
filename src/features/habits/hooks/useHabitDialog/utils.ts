@@ -51,6 +51,7 @@ export const getInitialValues = (habit?: Habit): HabitFormValues => {
   const base: HabitFormValues = {
     name: "",
     color: DEFAULT_HABIT_COLOR,
+    icon: null,
     kind: DEFAULT_HABIT_KIND,
     frequency: HabitFrequency.Daily,
     weekdays: DEFAULT_WEEKDAYS_MASK,
@@ -67,6 +68,7 @@ export const getInitialValues = (habit?: Habit): HabitFormValues => {
     ...base,
     name: habit.name,
     color: habit.color,
+    icon: habit.icon ?? null,
     kind: habit.kind,
     frequency: habit.frequency,
     time: habit.time ?? "",
@@ -145,6 +147,7 @@ export const buildHabitFields = (values: HabitFormValues): HabitFields | null =>
   return {
     name,
     color: values.color,
+    icon: values.icon ?? undefined,
     kind: values.kind,
     frequency,
     frequencyValue,

@@ -36,6 +36,7 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
     return {
       id: found.id,
       name: found.name,
+      icon: found.icon,
       frequencyLabel: getFrequencyLabel(found, t),
       streak,
       bestStreak,

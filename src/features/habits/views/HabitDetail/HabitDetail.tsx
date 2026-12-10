@@ -49,7 +49,7 @@ const HabitDetail = () => {
           aria-label={t("detail.back")}
         />
         <div className="habit-detail__identity">
-          <HabitTile className="habit-detail__tile" />
+          <HabitTile name={habit.name} icon={habit.icon} className="habit-detail__tile" />
           <div className="habit-detail__titles">
             <h1 className="habit-detail__name">{habit.name}</h1>
             <p className="habit-detail__subtitle">{habit.subtitle}</p>

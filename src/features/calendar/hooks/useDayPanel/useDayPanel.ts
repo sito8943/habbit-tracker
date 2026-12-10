@@ -25,6 +25,7 @@ export const useDayPanel = (): UseDayPanelResult => {
       getActiveHabits(habits, selectedDate).map((habit) => ({
         id: habit.id,
         name: habit.name,
+        icon: habit.icon,
         logged: isLogged(logs, habit.id, selectedDate),
         isQuit: isQuitHabit(habit),
         checkLabel: tHabits(isQuitHabit(habit) ? "list.markRelapse" : "list.markDone", {

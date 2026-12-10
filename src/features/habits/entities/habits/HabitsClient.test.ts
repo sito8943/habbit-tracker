@@ -160,6 +160,7 @@ describe("HabitsClient", () => {
       fields: {
         name: "New",
         color: "#e74c3c",
+        icon: "book",
         kind: "quit",
         frequency: "weekdays",
         frequencyValue: 31,

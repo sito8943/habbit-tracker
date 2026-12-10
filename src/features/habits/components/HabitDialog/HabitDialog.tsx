@@ -10,12 +10,13 @@ import { HabitColorField } from "@/features/habits/components/HabitColorField";
 import { HabitField } from "@/features/habits/components/HabitField";
 import { HabitFrequencyField } from "@/features/habits/components/HabitFrequencyField";
 import { HabitKindField } from "@/features/habits/components/HabitKindField";
+import { IconPicker } from "@/features/habits/components/IconPicker";
 import { HabitKind } from "@/features/habits/models";
 import type { HabitDialogProps } from "./types";
 import { getActiveCount } from "./utils";
 import "./styles.css";
 
-/** Create a habit, or edit the one given: name, colour, category, kind, frequency, time and goal */
+/** Create a habit, or edit the one given: name, colour, icon, category, kind, frequency, time and goal */
 const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
   const {
     values,
@@ -26,6 +27,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
     error,
     onNameChange,
     onColorSelect,
+    onIconSelect,
     onKindSelect,
     onFrequencySelect,
     onWeekdayToggle,
@@ -63,6 +65,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
           onValueChange={onNameChange}
         />
         <HabitColorField value={values.color} onSelect={onColorSelect} />
+        <IconPicker value={values.icon} color={values.color} onSelect={onIconSelect} />
         <HabitCategoryField
           categories={categories}
           value={values.categoryId}

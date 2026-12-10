@@ -171,6 +171,70 @@ describe("HabitDialog", () => {
     expect(api.state.habits[0].goal).toBeUndefined();
   });
 
+  describe("icon", () => {
+    const seedHabit = { id: 5, name: "Read", color: "#2ecc71", startDate: "2026-01-01" };
+
+    const renderEdit = (extra: Record<string, unknown> = {}) => {
+      const api = createMockApi({ habits: [{ ...seedHabit, ...extra }] });
+      const onClose = vi.fn();
+      renderWithProviders(
+        <HabitDialog open habit={{ ...api.state.habits[0] }} onClose={onClose} />,
+        { apiManager: api.apiManager }
+      );
+      return { ...api, onClose };
+    };
+
+    it("creates a habit with the picked icon", async () => {
+      const { requests, onClose } = renderDialog();
+
+      fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Gym" } });
+      expect(screen.getByRole("radio", { name: "No icon, use the initial" })).toHaveAttribute(
+        "aria-checked",
+        "true"
+      );
+      fireEvent.click(screen.getByRole("radio", { name: "dumbbell" }));
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      expect(requests.find((request) => request.path === "/habits/batch")?.body).toEqual([
+        expect.objectContaining({ name: "Gym", icon: "dumbbell" }),
+      ]);
+    });
+
+    it("prefills the icon, changes it and clears it with the default", async () => {
+      const { requests, state, onClose } = renderEdit({ icon: "book-open" });
+
+      expect(await screen.findByRole("radio", { name: "book open" })).toHaveAttribute(
+        "aria-checked",
+        "true"
+      );
+      fireEvent.click(screen.getByRole("radio", { name: "brain" }));
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      expect(state.habits[0].icon).toBe("brain");
+
+      onClose.mockClear();
+      fireEvent.click(screen.getByRole("radio", { name: "No icon, use the initial" }));
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      const patches = requests.filter((request) => request.method === "PATCH");
+      expect(patches.at(-1)?.body).toEqual([expect.objectContaining({ icon: null })]);
+      expect(state.habits[0].icon).toBeUndefined();
+    });
+
+    it("keeps an icon name this app does not know", async () => {
+      const { state, onClose } = renderEdit({ icon: "some-future-icon" });
+
+      await screen.findByRole("dialog", { name: "Edit habit" });
+      expect(screen.queryByRole("radio", { checked: true, name: /icon/i })).toBeNull();
+      fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Read more" } });
+      fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+      expect(state.habits[0]).toMatchObject({ name: "Read more", icon: "some-future-icon" });
+    });
+  });
+
   it("stays open and shows the error when saving fails", async () => {
     const { fetchFn, onClose } = renderDialog();
     fetchFn.mockImplementation(async (_input, init) =>

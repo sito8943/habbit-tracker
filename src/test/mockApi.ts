@@ -196,6 +196,7 @@ export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
           deletedAt: known.deletedAt,
           updatedAt: now(),
         };
+        if ((replaced.icon as unknown) === null) delete replaced.icon;
         state.habits[index] = replaced;
         return replaced;
       });

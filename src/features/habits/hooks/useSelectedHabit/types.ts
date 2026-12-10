@@ -4,6 +4,8 @@ export type SelectedHabitViewModel = {
   id: number;
   name: string;
   frequencyLabel: string;
+  /** Font Awesome name; none = default icon */
+  icon?: string;
   streak: number;
   /** What the streak counts, e.g. "days", "weeks" */
   streakUnit: string;

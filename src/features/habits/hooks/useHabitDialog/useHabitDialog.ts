@@ -73,6 +73,7 @@ export const useHabitDialog = ({
     error: saveError,
     onNameChange: (name) => update({ name }),
     onColorSelect: (color) => update({ color }),
+    onIconSelect: (icon) => update({ icon }),
     onKindSelect: (kind: HabitKind) => update({ kind }),
     onFrequencySelect: (frequency: HabitFrequency) => update({ frequency }),
     onWeekdayToggle: (index) =>

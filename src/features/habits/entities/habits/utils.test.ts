@@ -114,6 +114,7 @@ describe("buildUpdateHabitPayload", () => {
         fields: {
           name: "Read more",
           color: "#2ecc71",
+          icon: "book",
           kind: "quit",
           frequency: "interval",
           frequencyValue: 3,
@@ -135,6 +136,20 @@ describe("buildUpdateHabitPayload", () => {
       endDate: null,
       categoryId: 7,
     });
+  });
+
+  it("sends icon null to clear the icon (PATCH replaces the row)", () => {
+    const payload = buildUpdateHabitPayload({
+      habit,
+      fields: {
+        name: "Read",
+        color: "#3498db",
+        kind: "quit",
+        frequency: "daily",
+        frequencyValue: 1,
+      },
+    });
+    expect(payload.icon).toBeNull();
   });
 
   it("sends categoryId null to clear the category (PATCH replaces the row)", () => {

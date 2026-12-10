@@ -31,7 +31,7 @@ const DayPanel = () => {
         <ul className="day-panel__habits" aria-label={t("panel.habitsLabel")}>
           {habits.map((habit) => (
             <li key={habit.id} className="day-panel__habit" style={habit.style}>
-              <HabitTile />
+              <HabitTile name={habit.name} icon={habit.icon} />
               <span className="day-panel__name">{habit.name}</span>
               <HabitCheck
                 checked={habit.logged}

@@ -6,6 +6,8 @@ import type { CountedFrequency } from "./constants";
 export type HabitFormValues = {
   name: string;
   color: string;
+  /** Font Awesome name; null = default (also any name this app does not know, kept as is) */
+  icon: string | null;
   kind: HabitKind;
   frequency: HabitFrequency;
   /** Weekday bitmask, Monday = bit 0 (also the days of "at least N of these days") */
@@ -39,6 +41,8 @@ export type UseHabitDialogResult = {
   error: Error | null;
   onNameChange: (name: string) => void;
   onColorSelect: (color: string) => void;
+  /** @param icon - the Font Awesome name to pick; null for the default */
+  onIconSelect: (icon: string | null) => void;
   onKindSelect: (kind: HabitKind) => void;
   onFrequencySelect: (frequency: HabitFrequency) => void;
   onWeekdayToggle: (index: number) => void;

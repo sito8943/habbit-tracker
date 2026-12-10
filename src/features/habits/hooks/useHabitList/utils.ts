@@ -39,6 +39,7 @@ export const mapHabitToListItem = (
   return {
     id: habit.id,
     name: habit.name,
+    icon: habit.icon,
     time: habit.time,
     category,
     streak,
