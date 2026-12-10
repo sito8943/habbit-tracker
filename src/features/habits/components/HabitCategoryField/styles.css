@@ -16,9 +16,9 @@
   @apply m-0 text-xs text-on-surface-variant;
 }
 
-/* Selected: a ring in the text colour (>= 3:1 on the surface in both themes) */
+/* Selected: strong border (>= 3:1 on the surface in both themes), no offset ring */
 .habit-category-field__option {
-  @apply inline-flex max-w-full min-w-0 cursor-pointer items-center rounded-lg border-0 bg-transparent p-0 transition-shadow duration-200 ease-out;
+  @apply inline-flex max-w-full min-w-0 cursor-pointer items-center rounded-xl border-2 border-solid border-transparent bg-transparent p-0.5 transition-colors duration-200 ease-out;
 
   &:hover {
     @apply shadow-1;
@@ -29,7 +29,7 @@
   }
 
   &[aria-checked="true"] {
-    @apply outline-2 outline-offset-2 outline-on-surface;
+    @apply border-on-surface;
   }
 }
 
@@ -38,5 +38,9 @@
 }
 
 .habit-category-field__none {
-  @apply border border-solid border-outline bg-surface px-3 py-2 text-sm font-medium text-on-surface;
+  @apply border-outline bg-surface px-3 py-2 text-sm font-medium text-on-surface;
+
+  &[aria-checked="true"] {
+    @apply border-primary bg-primary-container text-on-primary-container;
+  }
 }
