@@ -36,7 +36,7 @@ const SelectedHabitCard = () => {
       <dl className="selected-habit__stats">
         <div className="selected-habit__stat">
           <dt className="selected-habit__stat-label">
-            {t("selected.streakLabel", { count: habit.streak })}
+            {t("selected.streakLabel", { unit: habit.streakUnit })}
           </dt>
           <dd className="selected-habit__stat-value">{habit.streak}</dd>
         </div>

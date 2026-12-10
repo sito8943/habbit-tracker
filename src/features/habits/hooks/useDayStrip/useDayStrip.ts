@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useHabitsContext } from "../../providers/Habits";
-import { getCompletion, getWeekDays, parseDate, today } from "../../utils/habits";
+import { getWeekDays, parseDate, today } from "../../utils/habits";
+import { createSchedules, dayCompletion } from "../../utils/schedule";
 import { WEEKDAYS } from "../../utils/constants";
 import { DAY_LABEL_FORMAT } from "./constants";
 import type { UseDayStripResult } from "./types";
@@ -11,6 +12,8 @@ import { getDayFill } from "./utils";
 export const useDayStrip = (): UseDayStripResult => {
   const { t, i18n } = useTranslation("habits");
   const { habits, logs, selectedDate, selectDate } = useHabitsContext();
+
+  const schedules = useMemo(() => createSchedules(habits, logs), [habits, logs]);
 
   const days = useMemo(() => {
     const todayDate = today();
@@ -24,10 +27,10 @@ export const useDayStrip = (): UseDayStripResult => {
         isToday: date === todayDate,
         isSelected: date === selectedDate,
         isFuture,
-        fill: isFuture ? "none" : getDayFill(getCompletion(habits, logs, date)),
+        fill: isFuture ? "none" : getDayFill(dayCompletion(schedules, date) ?? 0),
       } as const;
     });
-  }, [habits, logs, selectedDate, t, i18n.resolvedLanguage]);
+  }, [schedules, selectedDate, t, i18n.resolvedLanguage]);
 
   return { days, onPick: selectDate };
 };

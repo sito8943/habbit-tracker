@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router";
 import { AppRoute, RouteParam } from "../../../../shared/utils/routes";
 import { useHabitsContext } from "../../providers/Habits";
 import { getLoggedDays, today } from "../../utils/habits";
-import { getHabitBestStreak, getHabitStreak } from "../../utils/schedule";
+import { createHabitSchedule } from "../../utils/schedule";
 import { createHabitStyle } from "../useHabitList";
 import { getActionText } from "../useSelectedHabit";
 import { HABIT_HEAT_WEEKS, WEEKLY_ACTIVITY_WEEKS } from "./constants";
@@ -30,8 +30,8 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     const logged = getLoggedDays(logs, found.id);
     const heat = buildHabitHeat(logged, todayDate, HABIT_HEAT_WEEKS);
     const completed = heat.filter((cell) => cell.level > 0).length;
-    const streak = getHabitStreak(found, logs, todayDate);
-    const bestStreak = getHabitBestStreak(found, logs, todayDate);
+    const schedule = createHabitSchedule(found, logged);
+    const { current: streak, best: bestStreak, unit } = schedule.streak(todayDate);
     const loggedToday = logged.has(todayDate);
     const action = getActionText({ logged: loggedToday, isToday: true }, t);
     return {
@@ -43,9 +43,9 @@ export const useHabitDetail = (): UseHabitDetailResult => {
       completedLabel: t("detail.completedDays", { count: completed }),
       bars: getWeekdayBars(logged, todayDate, WEEKLY_ACTIVITY_WEEKS, t),
       streak,
-      streakUnit: t("detail.streakUnit", { count: streak }),
+      streakUnit: t(`units.${unit}`, { count: streak }),
       bestStreak,
-      goal: getGoalProgress(found.goal, logged.size),
+      goal: getGoalProgress(found.goal, schedule.goalProgress(todayDate)),
       loggedToday,
       actionLabel: action,
     };

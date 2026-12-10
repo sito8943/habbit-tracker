@@ -48,38 +48,6 @@ export function getLoggedDays(logs: LogEntry[], habitId: number): Set<string> {
   return new Set(logs.filter((l) => l.habitId === habitId).map((l) => l.logDate));
 }
 
-/**
- * Consecutive logged days up to `day`. A streak is still alive while `day`
- * itself is not logged yet: it then counts from the day before.
- * @param logs - all logs
- * @param habitId - habit to count
- * @param day - `YYYY-MM-DD`, today by default
- */
-export function getStreak(logs: LogEntry[], habitId: number, day: string = today()): number {
-  const logged = getLoggedDays(logs, habitId);
-  let cursor = logged.has(day) ? day : addDays(day, -1);
-  let streak = 0;
-  while (logged.has(cursor)) {
-    streak++;
-    cursor = addDays(cursor, -1);
-  }
-  return streak;
-}
-
-/** Longest run of consecutive logged days for a habit */
-export function getBestStreak(logs: LogEntry[], habitId: number): number {
-  const days = [...getLoggedDays(logs, habitId)].sort();
-  let best = 0;
-  let run = 0;
-  let previous: string | undefined;
-  for (const day of days) {
-    run = previous !== undefined && addDays(previous, 1) === day ? run + 1 : 1;
-    best = Math.max(best, run);
-    previous = day;
-  }
-  return best;
-}
-
 /** Between the start and the end day, both included (no end = open) */
 export function isActive(habit: Pick<Habit, "startDate" | "endDate">, day: string): boolean {
   return (!habit.startDate || habit.startDate <= day) && (!habit.endDate || day <= habit.endDate);
@@ -88,36 +56,6 @@ export function isActive(habit: Pick<Habit, "startDate" | "endDate">, day: strin
 /** Habits that had started by `day` and are not over */
 export function getActiveHabits(habits: Habit[], day: string): Habit[] {
   return habits.filter((habit) => isActive(habit, day));
-}
-
-/**
- * @returns share of the habits active on `day` that were logged, 0..1 (0 with no habits)
- */
-export function getCompletion(habits: Habit[], logs: LogEntry[], day: string): number {
-  const active = getActiveHabits(habits, day);
-  if (active.length === 0) return 0;
-  const done = active.filter((habit) => isLogged(logs, habit.id, day)).length;
-  return done / active.length;
-}
-
-/**
- * Consecutive days, up to `day`, on which every active habit was logged.
- * Like {@link getStreak}, `day` itself may still be open.
- */
-export function getPerfectDaysStreak(
-  habits: Habit[],
-  logs: LogEntry[],
-  day: string = today()
-): number {
-  const isPerfect = (d: string) =>
-    getActiveHabits(habits, d).length > 0 && getCompletion(habits, logs, d) === 1;
-  let cursor = isPerfect(day) ? day : addDays(day, -1);
-  let streak = 0;
-  while (isPerfect(cursor)) {
-    streak++;
-    cursor = addDays(cursor, -1);
-  }
-  return streak;
 }
 
 /**

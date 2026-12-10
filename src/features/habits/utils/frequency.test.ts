@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import i18n from "../../../i18n";
-import { getFrequencyLabel, getWeekdaysFromMask } from "./frequency";
+import {
+  countWeekdays,
+  decodeWeekdaysMin,
+  encodeWeekdaysMin,
+  getFrequencyLabel,
+  getWeekdaysFromMask,
+} from "./frequency";
 
 const t = i18n.getFixedT("en", "habits");
 const tEs = i18n.getFixedT("es", "habits");
@@ -53,5 +59,25 @@ describe("frequency utils", () => {
     const date = new Date(2026, 11, 3, 12);
     expect(date.toLocaleDateString("en", format)).toBe("Thursday, December 3");
     expect(date.toLocaleDateString("es", format)).toBe("jueves, 3 de diciembre");
+  });
+});
+
+describe("weekdays_min encoding", () => {
+  it("packs the weekday mask and the times as mask + times x 128", () => {
+    expect(encodeWeekdaysMin(0b0010101, 2)).toBe(21 + 256);
+    expect(decodeWeekdaysMin(21 + 256)).toEqual({ mask: 0b0010101, times: 2 });
+  });
+
+  it("round-trips every mask and times", () => {
+    for (let mask = 1; mask < 128; mask += 7) {
+      for (let times = 1; times <= 7; times++) {
+        expect(decodeWeekdaysMin(encodeWeekdaysMin(mask, times))).toEqual({ mask, times });
+      }
+    }
+  });
+
+  it("counts the days in a mask", () => {
+    expect(countWeekdays(0b0010101)).toBe(3);
+    expect(countWeekdays(0b1111111)).toBe(7);
   });
 });

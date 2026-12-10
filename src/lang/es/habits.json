@@ -42,6 +42,12 @@
   },
   "streak_one": "Racha de {{count}} día",
   "streak_other": "Racha de {{count}} días",
+  "streak_times_one": "Racha de {{count}} vez",
+  "streak_times_other": "Racha de {{count}} veces",
+  "streak_weeks_one": "Racha de {{count}} semana",
+  "streak_weeks_other": "Racha de {{count}} semanas",
+  "streak_months_one": "Racha de {{count}} mes",
+  "streak_months_other": "Racha de {{count}} meses",
   "actions": {
     "cancel": "Cancelar",
     "close": "Cerrar",
@@ -87,8 +93,7 @@
   },
   "selected": {
     "ariaLabel": "Hábito seleccionado",
-    "streakLabel_one": "Racha (día)",
-    "streakLabel_other": "Racha (días)",
+    "streakLabel": "Racha ({{unit}})",
     "bestStreak": "Mejor racha",
     "openDetails": "Ver detalles",
     "delete": "Eliminar hábito"
@@ -124,9 +129,18 @@
       "weekdays_min": "Al menos N de ciertos días"
     },
     "count": {
-      "interval": { "label": "Repetir cada N días", "hint": "De {{min}} a {{max}} días." },
-      "week": { "label": "Veces por semana", "hint": "De {{min}} a {{max}}." },
-      "month": { "label": "Veces al mes", "hint": "De {{min}} a {{max}}." },
+      "interval": {
+        "label": "Repetir cada N días",
+        "hint": "De {{min}} a {{max}} días."
+      },
+      "week": {
+        "label": "Veces por semana",
+        "hint": "De {{min}} a {{max}}."
+      },
+      "month": {
+        "label": "Veces al mes",
+        "hint": "De {{min}} a {{max}}."
+      },
       "weekdays_min": {
         "label": "Al menos N de estos días",
         "hint": "De {{min}} a los días elegidos."
@@ -165,11 +179,19 @@
     "heatAriaLabel": "Días en que se hizo este hábito en los últimos 6 meses",
     "stats": "Rachas",
     "streak": "Racha",
-    "streakUnit_one": "día",
-    "streakUnit_other": "días",
     "bestStreak": "Mejor racha",
     "bestStreakCaption": "Récord histórico",
     "completedDays_one": "{{count}} día completado",
     "completedDays_other": "{{count}} días completados"
+  },
+  "units": {
+    "days_one": "día",
+    "days_other": "días",
+    "times_one": "vez",
+    "times_other": "veces",
+    "weeks_one": "semana",
+    "weeks_other": "semanas",
+    "months_one": "mes",
+    "months_other": "meses"
   }
 }

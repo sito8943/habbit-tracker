@@ -26,7 +26,7 @@ describe("HabitDialog", () => {
     expect(save).toBeEnabled();
   });
 
-  it("creates a habit with the defaults: blue, every day, starting today", async () => {
+  it("creates a habit with the defaults: red, every day, starting today", async () => {
     const { requests, onClose } = renderDialog();
 
     fireEvent.change(await screen.findByLabelText("Name"), { target: { value: " Read book " } });
@@ -39,10 +39,10 @@ describe("HabitDialog", () => {
       {
         clientId: expect.any(String),
         name: "Read book",
-        color: "#3498db",
+        color: "#e74c3c",
         kind: "build",
         frequency: "daily",
-        frequencyValue: 0,
+        frequencyValue: 1,
         startDate: today(),
       },
     ]);
@@ -162,7 +162,7 @@ describe("HabitDialog", () => {
     expect(api.state.habits[0]).toMatchObject({
       name: "Read more",
       frequency: "daily",
-      frequencyValue: 0,
+      frequencyValue: 1,
       startDate: "2026-01-01",
     });
     expect(api.state.habits[0].goal).toBeUndefined();

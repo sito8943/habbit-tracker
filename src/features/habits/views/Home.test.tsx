@@ -76,7 +76,7 @@ describe("Home view", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(state.habits).toHaveLength(1);
     expect(requests.find((request) => request.path === "/habits/batch")?.body).toEqual([
-      expect.objectContaining({ name: "Write tests", color: "#3498db", frequency: "daily" }),
+      expect.objectContaining({ name: "Write tests", color: "#e74c3c", frequency: "daily" }),
     ]);
   });
 

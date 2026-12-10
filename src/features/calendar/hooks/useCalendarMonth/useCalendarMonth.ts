@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useHabitsContext } from "../../../habits/providers/Habits";
 import { getMonthDays, today } from "../../../habits/utils/habits";
+import { createSchedules } from "../../../habits/utils/schedule";
 import type { UseCalendarMonthOptions, UseCalendarMonthResult } from "./types";
 import { getLeadingBlanks, toCalendarDay } from "./utils";
 
@@ -13,19 +14,20 @@ export const useCalendarMonth = ({
   const { t, i18n } = useTranslation("calendar");
   const { habits, logs, selectedDate, selectDate } = useHabitsContext();
 
+  const schedules = useMemo(() => createSchedules(habits, logs), [habits, logs]);
+
   const days = useMemo(() => {
     const todayDate = today();
     return getMonthDays(year, month).map((day) =>
       toCalendarDay(day, {
-        habits,
-        logs,
+        schedules,
         todayDate,
         selectedDate,
         language: i18n.resolvedLanguage,
         t,
       })
     );
-  }, [year, month, habits, logs, selectedDate, t, i18n.resolvedLanguage]);
+  }, [year, month, schedules, selectedDate, t, i18n.resolvedLanguage]);
 
   return { leadingBlanks: getLeadingBlanks(year, month), days, onPick: selectDate };
 };

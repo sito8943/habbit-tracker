@@ -1,13 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useHabitsContext } from "../../providers/Habits";
-import {
-  addDays,
-  getActiveHabits,
-  getCompletion,
-  getPerfectDaysStreak,
-  isLogged,
-  today,
-} from "../../utils/habits";
+import { addDays, today } from "../../utils/habits";
+import { createSchedules, dayCompletion, perfectDaysStreak } from "../../utils/schedule";
 import { HEATMAP_MAX_DAYS, HEATMAP_ROWS } from "./constants";
 import type { HeatCell, UseProgressSummaryResult } from "./types";
 import { getHeatLevel } from "./utils";
@@ -24,11 +18,18 @@ export const useProgressSummary = (columns: number): UseProgressSummaryResult =>
     setExpanded((current) => !current);
   }, []);
 
-  const active = useMemo(() => getActiveHabits(habits, selectedDate), [habits, selectedDate]);
-  const doneCount = active.filter((habit) => isLogged(logs, habit.id, selectedDate)).length;
-  const total = active.length;
+  const schedules = useMemo(() => createSchedules(habits, logs), [habits, logs]);
+  const due = useMemo(
+    () => schedules.filter((schedule) => schedule.isDue(selectedDate)),
+    [schedules, selectedDate]
+  );
+  const doneCount = due.filter((schedule) => schedule.isDone(selectedDate)).length;
+  const total = due.length;
 
-  const streak = useMemo(() => getPerfectDaysStreak(habits, logs), [habits, logs]);
+  const streak = useMemo(
+    () => perfectDaysStreak((day) => dayCompletion(schedules, day), today()),
+    [schedules]
+  );
 
   const heat = useMemo<HeatCell[]>(() => {
     if (!expanded) return [];
@@ -40,12 +41,12 @@ export const useProgressSummary = (columns: number): UseProgressSummaryResult =>
       const isFuture = date > todayDate;
       return {
         date,
-        level: isFuture ? 0 : getHeatLevel(getCompletion(habits, logs, date)),
+        level: isFuture ? 0 : getHeatLevel(dayCompletion(schedules, date) ?? 0),
         isToday: date === todayDate,
         isFuture,
       };
     });
-  }, [expanded, columns, habits, logs]);
+  }, [expanded, columns, schedules]);
 
   return {
     doneCount,
