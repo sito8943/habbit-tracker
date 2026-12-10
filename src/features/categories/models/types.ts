@@ -15,6 +15,16 @@ export interface Category {
   deletedAt?: string;
 }
 
+/** What a chip or picker option needs of a category: its name already in the current language */
+export interface CategoryChipData {
+  id: number;
+  name: string;
+  /** Font Awesome icon name */
+  icon?: string;
+  /** `#RRGGBB` */
+  color: string;
+}
+
 /** A ready-made category the user can add with one click */
 export interface CategoryPrefab {
   key: string;

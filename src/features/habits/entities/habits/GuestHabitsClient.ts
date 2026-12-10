@@ -41,7 +41,12 @@ export class GuestHabitsClient implements HabitsClientContract {
         ...data,
         habits: data.habits.map((habit) =>
           habit.id === payload.id
-            ? { ...habit, ...payload, updatedAt: new Date().toISOString() }
+            ? {
+                ...habit,
+                ...payload,
+                categoryId: payload.categoryId ?? undefined,
+                updatedAt: new Date().toISOString(),
+              }
             : habit
         ),
       },

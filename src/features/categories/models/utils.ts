@@ -1,5 +1,5 @@
 import { CATEGORY_PREFABS } from "./constants";
-import type { Category, CategoryPrefab } from "./types";
+import type { Category, CategoryChipData, CategoryPrefab } from "./types";
 
 /** @returns the prefab's name in the given language */
 export const prefabName = (prefab: CategoryPrefab, spanish: boolean): string =>
@@ -33,4 +33,22 @@ export const suggestions = (categories: readonly Category[]): CategoryPrefab[] =
     (prefab) =>
       !keys.has(prefab.key) && !categories.some((category) => prefabMatches(prefab, category.name))
   );
+};
+
+/** @returns the category as a chip: its name in the current language, color and icon */
+export const toCategoryChip = (category: Category, spanish: boolean): CategoryChipData => ({
+  id: category.id,
+  name: displayName(category, spanish),
+  icon: category.icon,
+  color: category.color,
+});
+
+/** @returns the chip of the category with that id, or undefined for no id or an unknown one */
+export const findCategoryChip = (
+  categories: readonly Category[],
+  categoryId: number | undefined,
+  spanish: boolean
+): CategoryChipData | undefined => {
+  const category = categories.find((candidate) => candidate.id === categoryId);
+  return category ? toCategoryChip(category, spanish) : undefined;
 };

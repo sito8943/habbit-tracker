@@ -156,7 +156,13 @@ describe("HabitsClient", () => {
 
     await createClient(fetchFn).updateHabit({
       habit,
-      fields: { name: "New", color: "#e74c3c", frequency: "weekdays", frequencyValue: 31 },
+      fields: {
+        name: "New",
+        color: "#e74c3c",
+        frequency: "weekdays",
+        frequencyValue: 31,
+        categoryId: 3,
+      },
     });
 
     const [url, init] = fetchFn.mock.calls[0];

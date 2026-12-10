@@ -20,6 +20,17 @@ const habit: Habit = {
   updatedAt: "2026-02-02T00:00:00.000000Z",
 };
 
+describe("buildCreateHabitPayload category", () => {
+  const base = { name: "Run", color: "#e74c3c", frequency: "daily", frequencyValue: 1 } as const;
+
+  it("sends the category when picked and leaves it out when none", () => {
+    expect(buildCreateHabitPayload({ ...base, categoryId: 3 }, "id").categoryId).toBe(3);
+    expect(JSON.parse(JSON.stringify(buildCreateHabitPayload(base, "id")))).not.toHaveProperty(
+      "categoryId"
+    );
+  });
+});
+
 describe("buildCreateHabitPayload", () => {
   it("starts today as a build habit with the chosen frequency, time and goal", () => {
     expect(
@@ -59,11 +70,17 @@ describe("buildUpdateHabitPayload", () => {
     expect(payload).not.toHaveProperty("createdAt");
   });
 
-  it("keeps id, kind, icon, category and start date; takes the edited fields", () => {
+  it("keeps id, kind, icon and start date; takes the edited fields and category", () => {
     expect(
       buildUpdateHabitPayload({
         habit,
-        fields: { name: "Read more", color: "#2ecc71", frequency: "interval", frequencyValue: 3 },
+        fields: {
+          name: "Read more",
+          color: "#2ecc71",
+          frequency: "interval",
+          frequencyValue: 3,
+          categoryId: 7,
+        },
       })
     ).toEqual({
       id: 9,
@@ -78,7 +95,16 @@ describe("buildUpdateHabitPayload", () => {
       startDate: "2026-02-02",
       time: undefined,
       endDate: null,
-      categoryId: 4,
+      categoryId: 7,
     });
+  });
+
+  it("sends categoryId null to clear the category (PATCH replaces the row)", () => {
+    const payload = buildUpdateHabitPayload({
+      habit,
+      fields: { name: "Read", color: "#3498db", frequency: "daily", frequencyValue: 1 },
+    });
+    expect(payload.categoryId).toBeNull();
+    expect(JSON.parse(JSON.stringify(payload))).toHaveProperty("categoryId", null);
   });
 });

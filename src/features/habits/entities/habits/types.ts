@@ -14,6 +14,8 @@ export type HabitFields = {
   goal?: number;
   /** `YYYY-MM-DD`, inclusive; none = no end */
   endDate?: string;
+  /** Id of one of the user's categories; none = no category */
+  categoryId?: number;
 };
 
 export type CreateHabitInput = HabitFields;
@@ -28,7 +30,13 @@ export type UpdateHabitInput = {
 export type HabitCreatePayload = Omit<Habit, "id" | "createdAt" | "updatedAt" | "deletedAt">;
 
 /** Item of PATCH /habits/batch: every field of the row except the server timestamps */
-export type HabitUpdatePayload = Omit<Habit, "createdAt" | "updatedAt" | "deletedAt">;
+export type HabitUpdatePayload = Omit<
+  Habit,
+  "createdAt" | "updatedAt" | "deletedAt" | "categoryId"
+> & {
+  /** null clears the category: PATCH replaces the whole row */
+  categoryId: number | null;
+};
 
 export interface HabitsClientContract {
   /** Live habits (soft-deleted rows are dropped) */
