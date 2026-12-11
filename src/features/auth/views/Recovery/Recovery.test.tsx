@@ -1,0 +1,34 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter, Route, Routes } from "react-router";
+import { describe, expect, it, vi } from "vitest";
+import { ApiManager } from "@/shared/lib/api";
+import { ApiProvider } from "@/shared/providers/Api";
+import { createTestQueryClient } from "@/test/renderWithProviders";
+import Recovery from "./Recovery";
+
+const renderRecovery = () =>
+  render(
+    <QueryClientProvider client={createTestQueryClient()}>
+      <ApiProvider
+        manager={new ApiManager({ authUrl: "https://auth.test", fetchFn: vi.fn<typeof fetch>() })}
+      >
+        <MemoryRouter initialEntries={["/auth/recovery"]}>
+          <Routes>
+            <Route path="/auth/recovery" element={<Recovery />} />
+            <Route path="/auth" element={<p>sign in page</p>} />
+          </Routes>
+        </MemoryRouter>
+      </ApiProvider>
+    </QueryClientProvider>
+  );
+
+describe("Recovery", () => {
+  it("shows a back arrow that falls back to sign in when opened directly", () => {
+    renderRecovery();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+
+    expect(screen.getByText("sign in page")).toBeInTheDocument();
+  });
+});

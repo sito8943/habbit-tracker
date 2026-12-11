@@ -25,6 +25,7 @@ const SignIn = () => {
 
   return (
     <AuthForm
+      backFallback={AppRoute.Home}
       title={t("signIn.title")}
       onSubmit={(event) => void handleSubmit(event)}
       error={formError}

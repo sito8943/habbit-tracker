@@ -1,3 +1,4 @@
+import { BackLink } from "@/shared/components/BackLink";
 import { Logo, Notice } from "@/shared/components";
 import type { AuthFormProps } from "./types";
 import "./styles.css";
@@ -5,6 +6,7 @@ import "./styles.css";
 /** Auth screen: logo, title, fields, helper links and actions, revealed in steps. */
 const AuthForm = ({
   title,
+  backFallback,
   onSubmit,
   children,
   actions,
@@ -16,7 +18,10 @@ const AuthForm = ({
     <form className="auth-form" onSubmit={onSubmit} noValidate>
       <div className="auth-form__header auth-form__block">
         <Logo />
-        <h1 className="auth-form__title">{title}</h1>
+        <div className="auth-form__heading">
+          {backFallback && <BackLink fallback={backFallback} />}
+          <h1 className="auth-form__title">{title}</h1>
+        </div>
       </div>
       <div className="auth-form__content auth-form__block">
         <div className="auth-form__fields">{children}</div>

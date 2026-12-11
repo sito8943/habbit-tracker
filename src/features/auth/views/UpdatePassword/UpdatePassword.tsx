@@ -11,6 +11,7 @@ const UpdatePassword = () => {
 
   return (
     <AuthForm
+      backFallback={AppRoute.Auth}
       title={t("updatePassword.title")}
       onSubmit={(event) => void handleSubmit(event)}
       error={formError}

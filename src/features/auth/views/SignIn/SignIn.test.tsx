@@ -59,6 +59,14 @@ describe("SignIn", () => {
     expect(localStorage.getItem("focus_habit_session")).not.toBeNull();
   });
 
+  it("shows a back arrow that falls back to Today when opened directly", () => {
+    renderSignIn(vi.fn<typeof fetch>());
+
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+
+    expect(screen.getByText("home page")).toBeInTheDocument();
+  });
+
   it("shows an error on invalid credentials", async () => {
     const fetchFn = vi
       .fn<typeof fetch>()
