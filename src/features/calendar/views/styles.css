@@ -2,7 +2,7 @@
 
 /* Two columns from lg, like Today; the day panel stacks under the month below that */
 .calendar-view {
-  @apply flex flex-col gap-8 lg:flex-row lg:items-start;
+  @apply flex flex-col gap-8 pb-28 lg:flex-row lg:items-start;
 }
 
 .calendar-view__month {

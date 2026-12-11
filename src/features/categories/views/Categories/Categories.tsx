@@ -1,8 +1,6 @@
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
 import { BackLink } from "@/shared/components/BackLink";
-import { Button } from "@/shared/components/Button";
+import { Fab } from "@/shared/components/Fab";
 import { Notice } from "@/shared/components/Notice";
 import {
   CategoryDialog,
@@ -43,10 +41,6 @@ const Categories = () => {
           <BackLink />
           <h1 className="categories-view__title">{t("title")}</h1>
         </div>
-        <Button variant="filled" color="primary" className="categories-view__new" onClick={openNew}>
-          <FontAwesomeIcon icon={faPlus} />
-          {t("new")}
-        </Button>
       </header>
       {error ? (
         <Notice role="alert" tone="error">
@@ -69,6 +63,7 @@ const Categories = () => {
       {isLoading ? null : (
         <CategorySuggestions items={suggestions} disabled={isSyncing} onAdd={addSuggestion} />
       )}
+      <Fab label={t("new")} onClick={openNew} />
       <CategoryDialog open={dialogOpen} category={dialogCategory} onClose={closeDialog} />
       <DeleteCategoryDialog
         open={deleting !== null}

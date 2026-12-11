@@ -75,6 +75,19 @@ describe("Categories view", () => {
     expect(screen.queryByRole("button", { name: "Add Fitness" })).not.toBeInTheDocument();
   });
 
+  it("opens the new category dialog from the floating button, not from the header", async () => {
+    renderCategories();
+
+    const fab = await screen.findByRole("button", { name: "New category" }, WAIT);
+    expect(fab).toHaveClass("fab");
+    expect(screen.getAllByRole("button", { name: "New category" })).toHaveLength(1);
+    expect(screen.getByRole("banner")).not.toContainElement(fab);
+
+    fireEvent.click(fab);
+
+    expect(await screen.findByRole("dialog", { name: "New category" })).toBeInTheDocument();
+  });
+
   it("creates a category from the dialog", async () => {
     const { requests, state } = renderCategories();
 

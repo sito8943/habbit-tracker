@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/Button";
 import {
   DayStrip,
-  HabitDialog,
   HabitList,
   NewHabitFab,
   ProgressSummary,
@@ -16,16 +15,7 @@ import "./styles.css";
 /** Today: the week strip and progress on top, habits on the left, the picked habit on the right */
 const Home = () => {
   const { t } = useTranslation("habits");
-  const {
-    greeting,
-    dateLabel,
-    isToday,
-    backToToday,
-    isEmpty,
-    newHabitOpen,
-    openNewHabit,
-    closeNewHabit,
-  } = useTodayView();
+  const { greeting, dateLabel, isToday, backToToday, isEmpty } = useTodayView();
 
   return (
     <div className="today">
@@ -58,8 +48,7 @@ const Home = () => {
           </div>
         )}
       </div>
-      <NewHabitFab onClick={openNewHabit} />
-      <HabitDialog open={newHabitOpen} onClose={closeNewHabit} />
+      <NewHabitFab />
     </div>
   );
 };

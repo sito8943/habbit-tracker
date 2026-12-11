@@ -6,7 +6,7 @@
     "close": "Cerrar",
     "deleting": "Eliminando..."
   },
-  "empty": "Aún no hay categorías. Añade una con el botón de arriba o elige una sugerida.",
+  "empty": "Aún no hay categorías. Añade una con el botón Nueva categoría o elige una sugerida.",
   "list": {
     "ariaLabel": "Categorías",
     "habitCount_one": "{{count}} hábito",

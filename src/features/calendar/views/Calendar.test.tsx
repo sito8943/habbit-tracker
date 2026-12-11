@@ -163,4 +163,13 @@ describe("Calendar view", () => {
       .map((box) => box.getAttribute("aria-label"));
     expect(listed).toEqual(["Mark Daily as done", "Mark Open week as done"]);
   });
+
+  it("opens the new habit dialog from the floating button", async () => {
+    renderCalendar({ habits: [{ id: 1, name: "Read", color: "#3498db" }] });
+
+    fireEvent.click(await screen.findByRole("button", { name: "New habit" }));
+
+    const dialog = await screen.findByRole("dialog", { name: "New habit" });
+    expect(within(dialog).getByLabelText("Name")).toBeInTheDocument();
+  });
 });
