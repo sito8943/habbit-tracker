@@ -9,7 +9,7 @@
 }
 
 .sidebar__brand {
-  @apply flex min-w-0 items-center gap-3 rounded-lg px-2 text-tertiary no-underline;
+  @apply flex min-w-0 items-center gap-2 rounded-lg px-1 text-tertiary no-underline;
 
   &:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
@@ -21,7 +21,7 @@
 }
 
 .sidebar__name {
-  @apply truncate font-display text-3xl leading-none;
+  @apply font-display text-2xl leading-none whitespace-nowrap;
 }
 
 /* The collapse toggle only exists beside the desktop column */
