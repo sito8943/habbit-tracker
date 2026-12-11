@@ -4,6 +4,8 @@ declare module "@fontsource-variable/*" {}
 interface ImportMetaEnv {
   readonly VITE_AUTH_URL?: string;
   readonly VITE_API_URL?: string;
+  readonly VITE_USAGE_URL?: string;
+  readonly VITE_USAGE_KEY?: string;
 }
 
 interface ImportMeta {

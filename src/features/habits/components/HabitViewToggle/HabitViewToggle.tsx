@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { IconButton } from "@/shared/components/Button";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { HabitView } from "@/features/habits/hooks";
 import type { HabitViewToggleProps } from "./types";
 import "./styles.css";
@@ -15,6 +16,7 @@ const VIEW_ICONS = {
 /** Two buttons to show the habits as rows or as a grid of cards */
 const HabitViewToggle = ({ value, onChange }: HabitViewToggleProps) => {
   const { t } = useTranslation("habits");
+  const track = useTrackFeature();
 
   return (
     <div role="group" className="habit-view-toggle" aria-label={t("listView.label")}>
@@ -27,7 +29,11 @@ const HabitViewToggle = ({ value, onChange }: HabitViewToggleProps) => {
           })}
           aria-label={t(`listView.${view}`)}
           aria-pressed={value === view}
-          onClick={() => onChange(view)}
+          onClick={() => {
+            if (view === value) return;
+            onChange(view);
+            track("view.toggle_grid");
+          }}
         >
           <FontAwesomeIcon icon={VIEW_ICONS[view]} />
         </IconButton>

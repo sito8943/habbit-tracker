@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { isHttpError } from "@sito/app-core";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useAccount } from "@/features/auth/providers/AccountProvider";
 import { getAuthErrorMessage } from "@/features/auth/utils";
 import { SIGN_IN_INITIAL_VALUES } from "./constants";
@@ -9,11 +10,17 @@ import { validateSignIn } from "./utils";
 
 export const useSignIn = () => {
   const { t } = useTranslation("auth");
-  const { hasAccess, signIn, continueAsGuest } = useAccount();
+  const { hasAccess, signIn, continueAsGuest: enterGuestMode } = useAccount();
+  const track = useTrackFeature();
   const [values, setValues] = useState<SignInFormValues>(SIGN_IN_INITIAL_VALUES);
   const [errors, setErrors] = useState<SignInFormErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const continueAsGuest = () => {
+    enterGuestMode();
+    track("auth.continue_as_guest");
+  };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, type, value, checked } = event.target;
@@ -30,6 +37,7 @@ export const useSignIn = () => {
     setIsSubmitting(true);
     try {
       await signIn(values.email.trim(), values.password, values.rememberMe);
+      track("auth.sign_in");
     } catch (error) {
       if (isHttpError(error, 401)) {
         setErrors({ password: t("errors.invalidCredentials") });

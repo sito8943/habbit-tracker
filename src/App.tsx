@@ -1,6 +1,7 @@
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { RequireAuth } from "./features/auth/components";
+import { DataChoices } from "./features/privacy";
 import { SplashScreen, UpdateDialog } from "./shared/components";
 import { AppRoute } from "./shared/utils/routes";
 
@@ -44,6 +45,7 @@ const App = () => {
         </Routes>
       </Suspense>
       <UpdateDialog />
+      <DataChoices />
     </BrowserRouter>
   );
 };

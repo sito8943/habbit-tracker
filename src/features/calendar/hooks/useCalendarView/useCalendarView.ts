@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { today } from "@/features/habits/utils/habits";
 import { MONTH_LABEL_FORMAT } from "./constants";
@@ -10,16 +11,24 @@ import { getMonthOf, shiftMonth } from "./utils";
 export const useCalendarView = (): UseCalendarViewResult => {
   const { i18n } = useTranslation();
   const { selectedDate, selectDate } = useHabitsContext();
+  const track = useTrackFeature();
   const [visible, setVisible] = useState(() => getMonthOf(selectedDate));
   const current = getMonthOf(today());
 
-  const onPrev = useCallback(() => setVisible((month) => shiftMonth(month, -1)), []);
-  const onNext = useCallback(() => setVisible((month) => shiftMonth(month, 1)), []);
+  const onPrev = useCallback(() => {
+    setVisible((month) => shiftMonth(month, -1));
+    track("calendar.change_month");
+  }, [track]);
+  const onNext = useCallback(() => {
+    setVisible((month) => shiftMonth(month, 1));
+    track("calendar.change_month");
+  }, [track]);
   const onToday = useCallback(() => {
     const todayDate = today();
     setVisible(getMonthOf(todayDate));
     selectDate(todayDate);
-  }, [selectDate]);
+    track("calendar.go_today");
+  }, [selectDate, track]);
 
   return {
     ...visible,

@@ -13,7 +13,8 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 - Primitives come from `@sito/ui` (exact version; CSS in the `sito-ui` layer, themed in `src/index.css`): Button, IconButton, Dialog, Toast… Don't hand-roll them.
 - Radius (same as Notes; Tailwind default scale, no `--radius-*` overrides): `rounded` inline code/tiny icon buttons, `rounded-md` kbd, `rounded-lg` controls (inputs, chips, tabs, nav/menu items, day cells), `rounded-xl` cards, tiles, popovers, inner panels, notices, `rounded-2xl` page panels, floating bars, dialogs, `rounded-xs`/`rounded-sm` thin bars (progress, chart bars). No pills: a stretched shape never gets `rounded-full`/`rounded-3xl` (soft-cornered square instead; `--sito-ui-radius-pill` is set to `--radius-lg` so @sito/ui buttons follow); `rounded-full` only for true circles (equal width/height: avatars, round FAB, checks, swatches, dots). Padding ≥ radius; nested radii concentric.
 - `@apply` uses tokens (`bg-primary`, `bg-surface`, `text-text-muted`), not arbitrary values; variants via modifier classes + `clsx` or `data-*`/`aria-*`; `prettier-plugin-tailwindcss` sorts `@apply`.
-- Env: `VITE_AUTH_URL` (sito-auth, default http://localhost:8081), `VITE_API_URL` (habits API, default http://localhost:8085) in `.env` (see `.env.example`); never commit `.env`.
+- Env: `VITE_AUTH_URL` (sito-auth, default http://localhost:8081), `VITE_API_URL` (habits API, default http://localhost:8085), `VITE_USAGE_URL` / `VITE_USAGE_KEY` (sito-feature-usage; empty URL = tracking off) in `.env` (see `.env.example`); never commit `.env`.
+- Feature usage (`@sito/feature-usage`, app `focus-habit`): count actions, never page views. Every new user-facing action gets a catalogue slug in `src/shared/lib/featureUsage/constants.ts` and a one-line `track("...")` where it succeeds; nothing is sent before the user accepts (`src/features/privacy`). Never name anything "cookie".
 
 ## Context (always)
 

@@ -13,6 +13,7 @@ import clsx from "clsx";
 import { useState, type MouseEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { IconButton } from "@/shared/components/Button";
+import { useTrackFeature, type FocusHabitFeature } from "@/shared/lib/featureUsage";
 import {
   DEFAULT_HABIT_LIST_OPTIONS,
   FREQUENCY_KINDS,
@@ -38,6 +39,7 @@ const HabitListOptions = ({
   isDefault,
 }: HabitListOptionsProps) => {
   const { t } = useTranslation("habits");
+  const track = useTrackFeature();
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -59,16 +61,21 @@ const HabitListOptions = ({
     if (open) event.stopPropagation();
   };
 
-  const pick = (next: Partial<typeof options>) => () => {
+  const pick = (next: Partial<typeof options>, feature: FocusHabitFeature) => () => {
     onChange({ ...options, ...next });
+    track(feature);
     close();
   };
 
   // Multiple choice: the menu stays open so several can be picked
-  const change = (next: Partial<typeof options>) => () => onChange({ ...options, ...next });
+  const change = (next: Partial<typeof options>, feature: FocusHabitFeature) => () => {
+    onChange({ ...options, ...next });
+    track(feature);
+  };
 
   const reset = () => {
     onChange({ ...DEFAULT_HABIT_LIST_OPTIONS, view: options.view });
+    track("habit.list.reset");
     close();
   };
 
@@ -107,7 +114,11 @@ const HabitListOptions = ({
           leading={<FontAwesomeIcon icon={faArrowDownWideShort} />}
         >
           {HABIT_SORTS.map((sort) => (
-            <ContextMenuItem key={sort} checked={options.sort === sort} onClick={pick({ sort })}>
+            <ContextMenuItem
+              key={sort}
+              checked={options.sort === sort}
+              onClick={pick({ sort }, "habit.list.sort")}
+            >
               {t(`listOptions.sortOptions.${sort}`)}
             </ContextMenuItem>
           ))}
@@ -120,7 +131,7 @@ const HabitListOptions = ({
             <ContextMenuItem
               key={status}
               checked={options.status === status}
-              onClick={pick({ status })}
+              onClick={pick({ status }, "habit.list.filter_status")}
             >
               {t(`listOptions.statusOptions.${status}`)}
             </ContextMenuItem>
@@ -134,7 +145,10 @@ const HabitListOptions = ({
             <ContextMenuItem
               key={kind}
               checked={options.frequencies.includes(kind)}
-              onClick={change({ frequencies: toggleValue(options.frequencies, kind) })}
+              onClick={change(
+                { frequencies: toggleValue(options.frequencies, kind) },
+                "habit.list.filter_frequency"
+              )}
             >
               {t(`listOptions.frequencyOptions.${kind}`)}
             </ContextMenuItem>
@@ -150,7 +164,10 @@ const HabitListOptions = ({
                 <ContextMenuItem
                   key={choice.id ?? "none"}
                   checked={options.categories.includes(choice.id)}
-                  onClick={change({ categories: toggleValue(options.categories, choice.id) })}
+                  onClick={change(
+                    { categories: toggleValue(options.categories, choice.id) },
+                    "habit.list.filter_category"
+                  )}
                 >
                   {choice.category?.name ?? t("listOptions.noCategory")}
                 </ContextMenuItem>
@@ -159,7 +176,10 @@ const HabitListOptions = ({
             <ContextMenuItem
               leading={<FontAwesomeIcon icon={faLayerGroup} />}
               checked={options.groupByCategory}
-              onClick={change({ groupByCategory: !options.groupByCategory })}
+              onClick={change(
+                { groupByCategory: !options.groupByCategory },
+                "habit.list.group_by_category"
+              )}
             >
               {t("listOptions.group")}
             </ContextMenuItem>

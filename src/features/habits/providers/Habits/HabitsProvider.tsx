@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TOAST_COLORS, useToast } from "@sito/ui";
 import {
@@ -10,15 +10,17 @@ import {
   useUpdateHabitMutation,
 } from "@/features/habits/entities";
 import type { CreateHabitInput, UpdateHabitInput } from "@/features/habits/entities";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { getConflictUpdatedAt, isSyncConflictError } from "@/shared/lib/api";
 import { today } from "@/features/habits/utils/habits";
 import type { HabitsContextType, HabitsProviderProps } from "./types";
-import { mergeErrors, resolveSelectedHabitId } from "./utils";
+import { getToggleFeature, mergeErrors, resolveSelectedHabitId } from "./utils";
 import { HabitsContext } from "./useHabitsContext";
 
 export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   const { t } = useTranslation("habits");
   const toast = useToast();
+  const track = useTrackFeature();
   const [selectedDate, setSelectedDate] = useState(() => today());
   const [pickedHabitId, setPickedHabitId] = useState<number | null>(null);
   const habitsQuery = useHabitsQuery();
@@ -46,17 +48,27 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
     isPending: isTogglingLog,
   } = useToggleLogMutation();
 
+  const habits = useMemo(() => habitsQuery.data ?? [], [habitsQuery.data]);
+
   const addHabit = useCallback(
     (input: CreateHabitInput, onDone?: () => void) => {
-      createHabit(input, { onSuccess: onDone });
+      createHabit(input, {
+        onSuccess: () => {
+          track("habit.create");
+          onDone?.();
+        },
+      });
     },
-    [createHabit]
+    [createHabit, track]
   );
 
   const updateHabit = useCallback(
     (input: UpdateHabitInput, onDone?: () => void, onConflict?: (updatedAt: string) => void) => {
       editHabit(input, {
-        onSuccess: onDone,
+        onSuccess: () => {
+          track("habit.update");
+          onDone?.();
+        },
         onError: (error) => {
           if (!isSyncConflictError(error)) return;
           // The dialog stays open to review a change; a habit deleted elsewhere is gone, so close
@@ -73,7 +85,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
         },
       });
     },
-    [editHabit, t, toast]
+    [editHabit, t, toast, track]
   );
 
   const clearSaveError = useCallback(() => {
@@ -83,27 +95,49 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
 
   const deleteHabit = useCallback(
     (id: number, onDeleted?: () => void) => {
-      removeHabit(id, { onSuccess: onDeleted });
+      removeHabit(id, {
+        onSuccess: () => {
+          track("habit.delete");
+          onDeleted?.();
+        },
+      });
     },
-    [removeHabit]
+    [removeHabit, track]
   );
 
   const toggleLog = useCallback(
     (habitId: number, date: string = selectedDate) => {
-      toggleHabitLog({ habitId, date });
+      toggleHabitLog(
+        { habitId, date },
+        {
+          onSuccess: (logId) =>
+            track(
+              getToggleFeature(
+                logId,
+                habits.find((habit) => habit.id === habitId)
+              )
+            ),
+        }
+      );
     },
-    [selectedDate, toggleHabitLog]
+    [selectedDate, toggleHabitLog, habits, track]
   );
 
   const selectDate = useCallback((date: string) => {
     setSelectedDate(date);
   }, []);
 
-  const selectHabit = useCallback((id: number) => {
-    setPickedHabitId(id);
-  }, []);
+  // Focusing and clicking a row both pick it: count a pick of another habit once
+  const lastPickedId = useRef<number | null>(null);
+  const selectHabit = useCallback(
+    (id: number) => {
+      if (lastPickedId.current !== id) track("habit.select");
+      lastPickedId.current = id;
+      setPickedHabitId(id);
+    },
+    [track]
+  );
 
-  const habits = useMemo(() => habitsQuery.data ?? [], [habitsQuery.data]);
   const selectedHabitId = resolveSelectedHabitId(habits, pickedHabitId);
 
   const error = mergeErrors(habitsQuery.error, logsQuery.error, deleteHabitError, toggleLogError);

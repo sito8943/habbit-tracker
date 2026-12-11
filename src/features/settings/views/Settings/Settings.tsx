@@ -8,6 +8,7 @@ import {
   LanguageSettings,
   WeekStartSettings,
 } from "@/features/settings/components";
+import { PrivacySettings } from "@/features/privacy";
 import "./styles.css";
 
 /** Settings: account, appearance, language first day of the week, data backup and about */
@@ -25,6 +26,7 @@ const Settings = () => {
       <LanguageSettings />
       <WeekStartSettings />
       <DataSettings />
+      <PrivacySettings />
       <AboutSettings />
     </div>
   );

@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useCategoriesClient } from "@/features/categories/entities/categories/useCategoriesClient";
 import { useHabitsClient } from "@/features/habits/entities/habits/useHabitsClient";
 import { useLogsClient } from "@/features/habits/entities/habitLogs/useLogsClient";
@@ -10,6 +11,7 @@ export const useExportBackup = () => {
   const habitsClient = useHabitsClient();
   const logsClient = useLogsClient();
   const categoriesClient = useCategoriesClient();
+  const track = useTrackFeature();
 
   return useMutation({
     mutationFn: async (): Promise<string> => {
@@ -27,5 +29,6 @@ export const useExportBackup = () => {
       );
       return fileName;
     },
+    onSuccess: () => track("data.export"),
   });
 };

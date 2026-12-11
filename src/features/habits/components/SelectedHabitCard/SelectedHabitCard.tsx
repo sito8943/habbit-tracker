@@ -4,6 +4,7 @@ import { Button as SitoButton } from "@sito/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Button } from "@/shared/components/Button";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { getHabitRoute } from "@/shared/utils/routes";
 import { useSelectedHabit } from "@/features/habits/hooks";
 import { HabitTile } from "@/features/habits/components/HabitTile";
@@ -13,6 +14,7 @@ import "./styles.css";
 const SelectedHabitCard = () => {
   const { t } = useTranslation("habits");
   const { habit, isSyncing, isDeletingHabit, onToggle, onDelete } = useSelectedHabit();
+  const track = useTrackFeature();
   if (!habit) return null;
 
   return (
@@ -54,6 +56,7 @@ const SelectedHabitCard = () => {
           variant="outlined"
           color="primary"
           className="selected-habit__details"
+          onClick={() => track("habit.open_detail")}
         >
           <FontAwesomeIcon icon={faChartColumn} />
           {t("selected.openDetails")}

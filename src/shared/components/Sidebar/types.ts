@@ -1,5 +1,6 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import type { ParseKeys } from "i18next";
+import type { FocusHabitFeature } from "@/shared/lib/featureUsage";
 
 export type SidebarProps = {
   /** Called when a link is followed: closes the mobile drawer */
@@ -13,6 +14,8 @@ export type SidebarItem = {
   icon: IconDefinition;
   route: string;
   end?: boolean;
+  /** Usage feature counted when the row is followed */
+  feature?: FocusHabitFeature;
 };
 
 export type SidebarNavItemProps = {

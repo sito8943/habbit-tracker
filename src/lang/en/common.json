@@ -103,5 +103,20 @@
   "toast": {
     "label": "Notifications",
     "close": "Close notification"
+  },
+  "privacy": {
+    "notice": {
+      "title": "Anonymous usage statistics",
+      "body": "Allow us to count which functions of Focus Habit are used, and on which day? We never receive who you are, your account, device, IP address or your habits. You can change this later in Settings.",
+      "accept": "Allow",
+      "decline": "Don't allow"
+    },
+    "settings": {
+      "title": "Privacy",
+      "hint": "Anonymous counts of which functions are used and on which day. No user, account, device, IP address or content is sent, and the counts go to our own service.",
+      "label": "Anonymous usage statistics",
+      "allowed": "Allow",
+      "declined": "Don't allow"
+    }
   }
 }
