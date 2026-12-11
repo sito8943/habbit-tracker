@@ -73,4 +73,18 @@ describe("Settings", () => {
 
     expect(screen.getByRole("radio", { name: "Sunday" })).toHaveAttribute("aria-checked", "true");
   });
+
+  it("shows the version and the about links", () => {
+    renderSettings();
+
+    expect(screen.getByRole("heading", { level: 2, name: "About" })).toBeInTheDocument();
+    expect(screen.getByText(`Focus Habit ${__APP_VERSION__}`)).toBeInTheDocument();
+    const source = screen.getByRole("link", { name: "Source code" });
+    expect(source).toHaveAttribute("href", "https://github.com/sito8943/habbit-tracker");
+    expect(source).toHaveAttribute("target", "_blank");
+    expect(source).toHaveAttribute("rel", "noopener noreferrer");
+    const feedback = screen.getByRole("link", { name: "Feedback and issues" });
+    expect(feedback).toHaveAttribute("href", "https://github.com/sito8943/habbit-tracker/issues");
+    expect(feedback).toHaveAttribute("rel", "noopener noreferrer");
+  });
 });
