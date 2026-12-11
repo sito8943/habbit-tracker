@@ -59,6 +59,12 @@ describe("SignIn", () => {
     expect(localStorage.getItem("focus_habit_session")).not.toBeNull();
   });
 
+  it("has no back arrow: sign in is the start of the auth flow", () => {
+    renderSignIn(vi.fn<typeof fetch>());
+
+    expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
+  });
+
   it("shows an error on invalid credentials", async () => {
     const fetchFn = vi
       .fn<typeof fetch>()

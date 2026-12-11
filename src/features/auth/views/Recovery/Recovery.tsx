@@ -11,6 +11,7 @@ const Recovery = () => {
 
   return (
     <AuthForm
+      backFallback={AppRoute.Auth}
       title={t("recovery.title")}
       onSubmit={(event) => void handleSubmit(event)}
       error={formError}
