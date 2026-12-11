@@ -92,5 +92,12 @@
       "iconCredit": "Icons: Font Awesome Free (CC BY 4.0)",
       "fontsCredit": "Fonts: Bebas Neue and Roboto (SIL OFL)"
     }
+  },
+  "pwaUpdate": {
+    "title": "New version available",
+    "description": "A new version of the app has been deployed. Update to get the latest changes.",
+    "update": "Update",
+    "later": "Later",
+    "close": "Close"
   }
 }
