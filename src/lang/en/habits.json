@@ -287,5 +287,15 @@
     "thisWeek": "{{done}}/{{target}} this week",
     "thisMonth": "{{done}}/{{target}} this month",
     "ariaLabel": "Progress this period"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "button": "Keyboard shortcuts",
+    "new": "New habit",
+    "next": "Next habit",
+    "previous": "Previous habit",
+    "toggle": "Mark done (relapse for quit habits)",
+    "details": "Open details",
+    "help": "Show this help"
   }
 }

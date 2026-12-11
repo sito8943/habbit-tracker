@@ -19,5 +19,6 @@ export { NewHabitFab } from "./NewHabitFab";
 export { PeriodBar } from "./PeriodBar";
 export { ProgressSummary } from "./ProgressSummary";
 export { SelectedHabitCard } from "./SelectedHabitCard";
+export { ShortcutsDialog } from "./ShortcutsDialog";
 export { WeekdayToggles } from "./WeekdayToggles";
 export { WeeklyActivity } from "./WeeklyActivity";

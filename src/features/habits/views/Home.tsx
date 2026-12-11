@@ -1,7 +1,8 @@
-import { faRotateLeft } from "@fortawesome/free-solid-svg-icons";
+import { faKeyboard, faRotateLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/shared/components/Button";
+import { Button, IconButton } from "@/shared/components/Button";
 import {
   DayCelebration,
   DayStrip,
@@ -9,14 +10,21 @@ import {
   NewHabitFab,
   ProgressSummary,
   SelectedHabitCard,
+  ShortcutsDialog,
 } from "@/features/habits/components";
-import { useTodayView } from "@/features/habits/hooks";
+import { useTodayShortcuts, useTodayView } from "@/features/habits/hooks";
 import "./styles.css";
 
 /** Today: the week strip and progress on top, habits on the left, the picked habit on the right */
 const Home = () => {
   const { t } = useTranslation("habits");
   const { greeting, dateLabel, isToday, backToToday, isEmpty } = useTodayView();
+
+  const [newOpen, setNewOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const openNew = useCallback(() => setNewOpen(true), []);
+  const openHelp = useCallback(() => setHelpOpen(true), []);
+  useTodayShortcuts({ onNewHabit: openNew, onHelp: openHelp });
 
   return (
     <div className="today">
@@ -37,6 +45,14 @@ const Home = () => {
           </Button>
         )}
         <DayStrip />
+        <IconButton
+          color="secondary"
+          className="today__shortcuts"
+          aria-label={t("shortcuts.button")}
+          onClick={openHelp}
+        >
+          <FontAwesomeIcon icon={faKeyboard} />
+        </IconButton>
       </header>
       <div className="today__columns">
         <div className="today__main">
@@ -49,7 +65,8 @@ const Home = () => {
           </div>
         )}
       </div>
-      <NewHabitFab />
+      <NewHabitFab open={newOpen} onOpenChange={setNewOpen} />
+      <ShortcutsDialog open={helpOpen} onClose={() => setHelpOpen(false)} />
       <DayCelebration />
     </div>
   );

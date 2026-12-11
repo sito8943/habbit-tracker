@@ -1,0 +1,21 @@
+@reference "@/index.css";
+
+.shortcuts-dialog__list {
+  @apply m-0 flex flex-col gap-3;
+}
+
+.shortcuts-dialog__row {
+  @apply flex items-center justify-between gap-4;
+}
+
+.shortcuts-dialog__keys {
+  @apply flex shrink-0 items-center gap-1.5;
+}
+
+.shortcuts-dialog__key {
+  @apply inline-flex min-w-7 items-center justify-center rounded-md border border-solid border-outline bg-surface-container-high px-1.5 py-0.5 font-sans text-xs font-semibold text-on-surface;
+}
+
+.shortcuts-dialog__label {
+  @apply m-0 text-right text-sm text-on-surface-variant;
+}
