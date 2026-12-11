@@ -265,3 +265,75 @@ describe("Today keyboard shortcuts", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });
+
+describe("Today keyboard shortcuts in the grid", () => {
+  const card = (name: string) => screen.getByRole("checkbox", { name });
+
+  const renderGrid = async () => {
+    localStorage.setItem("habit-list-options", JSON.stringify({ view: "grid" }));
+    const api = renderHome();
+    await ready();
+    expect(document.querySelectorAll(".habit-card")).toHaveLength(3);
+    return api;
+  };
+
+  it("moves focus between the cards, picking each without toggling it", async () => {
+    const api = await renderGrid();
+
+    press("j");
+    expect(card("Mark Read as done")).toHaveFocus();
+    press("ArrowDown");
+    expect(card("Mark Workout as done")).toHaveFocus();
+    await waitFor(() =>
+      expect(screen.getByRole("complementary", { name: "Selected habit" })).toHaveTextContent(
+        "Workout"
+      )
+    );
+    press("j");
+    press("j");
+    expect(card("Mark a relapse on Smoking")).toHaveFocus();
+    press("k");
+    press("ArrowUp");
+    press("k");
+    expect(card("Mark Read as done")).toHaveFocus();
+    expect(api.state.logs).toHaveLength(0);
+    expect(card("Mark Read as done")).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("toggles the focused card once with space, and with x", async () => {
+    const api = await renderGrid();
+    press("j");
+    const read = card("Mark Read as done");
+
+    // Like a browser: space clicks on key up unless the key down was handled
+    press(" ", {}, read);
+    fireEvent.keyUp(read, { key: " " });
+    await waitFor(() => expect(read).toHaveAttribute("aria-checked", "true"));
+    expect(api.state.logs.filter((log) => !log.deletedAt)).toHaveLength(1);
+
+    press("x", {}, read);
+    await waitFor(() => expect(read).toHaveAttribute("aria-checked", "false"));
+  });
+
+  it("logs a relapse on a quit card with x", async () => {
+    await renderGrid();
+    press("j");
+    press("j");
+    press("j");
+    expect(card("Mark a relapse on Smoking")).toHaveFocus();
+    press("x");
+    await waitFor(() =>
+      expect(card("Mark a relapse on Smoking")).toHaveAttribute("aria-checked", "true")
+    );
+  });
+
+  it("opens the details of the focused card with Enter, without toggling it", async () => {
+    const api = await renderGrid();
+    press("j");
+
+    press("Enter", {}, card("Mark Read as done"));
+
+    expect(await screen.findByText("Habit detail page")).toBeInTheDocument();
+    expect(api.state.logs).toHaveLength(0);
+  });
+});

@@ -1,0 +1,10 @@
+@reference "@/index.css";
+
+.habit-view-toggle {
+  @apply inline-flex items-center gap-1;
+}
+
+/* The picked view takes the primary color, like the options button when it has changes */
+.habit-view-toggle__button--active {
+  @apply bg-surface-container-high text-primary;
+}

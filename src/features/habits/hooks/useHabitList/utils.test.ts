@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import i18n from "@/i18n";
 import type { CategoryChipData } from "@/features/categories/models";
-import { DEFAULT_HABIT_LIST_OPTIONS, FrequencyKind, HabitSort, StatusFilter } from "./constants";
+import {
+  DEFAULT_HABIT_LIST_OPTIONS,
+  FrequencyKind,
+  HabitSort,
+  HabitView,
+  StatusFilter,
+} from "./constants";
 import type { HabitListOptions, HabitListRowFields } from "./types";
 import {
   applyHabitListOptions,
@@ -252,6 +258,19 @@ describe("normalizeHabitListOptions", () => {
       frequencies: [FrequencyKind.Weekdays],
       categories: [1, null],
       groupByCategory: true,
+      view: HabitView.List,
     });
+  });
+
+  it("reads the stored view, and falls back to the list for old or unknown values", () => {
+    expect(normalizeHabitListOptions({ view: "grid" }).view).toBe(HabitView.Grid);
+    expect(normalizeHabitListOptions({ view: "table" }).view).toBe(HabitView.List);
+    expect(normalizeHabitListOptions({ sort: "Name", groupByCategory: false }).view).toBe(
+      HabitView.List
+    );
+  });
+
+  it("does not count the view as a change from the defaults", () => {
+    expect(isDefaultHabitListOptions(options({ view: HabitView.Grid }))).toBe(true);
   });
 });

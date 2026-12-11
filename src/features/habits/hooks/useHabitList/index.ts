@@ -6,7 +6,9 @@ export {
   FREQUENCY_KINDS,
   FrequencyKind,
   HABIT_SORTS,
+  HABIT_VIEWS,
   HabitSort,
+  HabitView,
   STATUS_FILTERS,
   StatusFilter,
 } from "./constants";

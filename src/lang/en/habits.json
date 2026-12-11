@@ -90,6 +90,7 @@
     "empty": "No habits yet.",
     "emptyHint": "Takes less than a minute. You can change it later.",
     "noStreak": "No streak yet",
+    "openDetails": "Open details of {{name}}",
     "markDone": "Mark {{name}} as done",
     "markRelapse": "Mark a relapse on {{name}}",
     "heading": "Habits",
@@ -252,6 +253,11 @@
   },
   "streak_clean_one": "{{count}} day clean",
   "streak_clean_other": "{{count}} days clean",
+  "listView": {
+    "label": "Layout",
+    "list": "List view",
+    "grid": "Grid view"
+  },
   "listOptions": {
     "label": "Sort and filter",
     "labelActive_one": "Sort and filter, {{count}} filter on",

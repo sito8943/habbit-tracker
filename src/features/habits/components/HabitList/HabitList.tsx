@@ -1,7 +1,10 @@
+import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { CategoryChip } from "@/features/categories/components/CategoryChip";
-import { useHabitList } from "@/features/habits/hooks";
+import { HabitView, useHabitList, type HabitListItemViewModel } from "@/features/habits/hooks";
+import { HabitCard } from "@/features/habits/components/HabitCard";
 import { HabitListOptions } from "@/features/habits/components/HabitListOptions";
+import { HabitViewToggle } from "@/features/habits/components/HabitViewToggle";
 import { Notice } from "@/shared/components/Notice";
 import HabitRow from "./HabitRow";
 import "./styles.css";
@@ -27,6 +30,36 @@ const HabitList = () => {
     onSelect,
   } = useHabitList();
 
+  const isGrid = options.view === HabitView.Grid;
+
+  /** The items of one section, as rows or as cards: same habits, same order */
+  const renderItems = (habits: HabitListItemViewModel[], showCategory: boolean, other: boolean) => (
+    <ul className={clsx("habit-list__items", { "habit-list__items--grid": isGrid })}>
+      {habits.map((habit) =>
+        isGrid ? (
+          <HabitCard
+            key={habit.id}
+            habit={habit}
+            other={other}
+            disabled={isSyncing}
+            onSelect={onSelect}
+            onToggle={onToggle}
+          />
+        ) : (
+          <HabitRow
+            key={habit.id}
+            habit={habit}
+            showCategory={showCategory}
+            other={other}
+            disabled={isSyncing}
+            onSelect={onSelect}
+            onToggle={onToggle}
+          />
+        )
+      )}
+    </ul>
+  );
+
   if (isEmpty) {
     return (
       <div className="habit-list__empty">
@@ -40,14 +73,20 @@ const HabitList = () => {
     <section className="habit-list" aria-label={t("list.ariaLabel")}>
       <div className="habit-list__head">
         <h2 className="habit-list__heading">{t("list.heading")}</h2>
-        <HabitListOptions
-          options={options}
-          onChange={onOptionsChange}
-          categoryChoices={categoryChoices}
-          hasCategories={hasCategories}
-          activeFilters={activeFilters}
-          isDefault={isDefaultOptions}
-        />
+        <div className="habit-list__tools">
+          <HabitViewToggle
+            value={options.view}
+            onChange={(view) => onOptionsChange({ ...options, view })}
+          />
+          <HabitListOptions
+            options={options}
+            onChange={onOptionsChange}
+            categoryChoices={categoryChoices}
+            hasCategories={hasCategories}
+            activeFilters={activeFilters}
+            isDefault={isDefaultOptions}
+          />
+        </div>
       </div>
       {error ? (
         <Notice role="alert" tone="error">
@@ -73,37 +112,13 @@ const HabitList = () => {
               </span>
             </div>
           ) : null}
-          <ul className="habit-list__items">
-            {group.rows.map((habit) => (
-              <HabitRow
-                key={habit.id}
-                habit={habit}
-                showCategory={!isGrouped}
-                other={false}
-                disabled={isSyncing}
-                onSelect={onSelect}
-                onToggle={onToggle}
-              />
-            ))}
-          </ul>
+          {renderItems(group.rows, !isGrouped, false)}
         </div>
       ))}
       {others.length > 0 ? (
         <div className="habit-list__group">
           <h3 className="habit-list__heading">{t("list.others")}</h3>
-          <ul className="habit-list__items">
-            {others.map((habit) => (
-              <HabitRow
-                key={habit.id}
-                habit={habit}
-                showCategory
-                other
-                disabled={isSyncing}
-                onSelect={onSelect}
-                onToggle={onToggle}
-              />
-            ))}
-          </ul>
+          {renderItems(others, true, true)}
         </div>
       ) : null}
     </section>

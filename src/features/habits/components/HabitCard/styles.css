@@ -1,0 +1,93 @@
+@reference "@/index.css";
+
+/* --habit-color is set per card. The toggle fills the card; the details button sits over its
+   top-right corner as a sibling. Done: the habit color tints the card (text keeps its own colors,
+   >= 4.5:1 on the tint) and the check icon fills, so it is not color alone. */
+.habit-card {
+  @apply relative m-0 flex min-w-0 rounded-xl border border-solid border-outline-variant bg-surface shadow-1 transition-colors duration-200 ease-out;
+
+  &:has(.habit-card__toggle:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+.habit-card--selected {
+  @apply bg-surface-container-high;
+}
+
+/* Not expected that day: flat and dashed, text kept at full contrast */
+.habit-card--other {
+  @apply border-dashed bg-transparent shadow-none;
+}
+
+/* Border mixed toward the text color, like the row's check: >= 3:1 on the card in both themes */
+.habit-card--done {
+  border-color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
+  background-color: color-mix(in srgb, var(--habit-color) 16%, var(--color-surface));
+}
+
+/* A quit habit is "done" while clean; the card only changes on a relapse */
+.habit-card--relapse.habit-card--done {
+  @apply border-error;
+  background-color: color-mix(in srgb, var(--color-error) 14%, var(--color-surface));
+}
+
+.habit-card__toggle {
+  @apply flex min-h-32 min-w-0 flex-1 cursor-pointer flex-col items-start gap-2 rounded-xl border-0 bg-transparent p-3 text-left text-on-surface;
+
+  &:focus-visible {
+    @apply outline-none;
+  }
+
+  &:disabled {
+    @apply cursor-wait;
+  }
+}
+
+.habit-card__top {
+  @apply flex items-center gap-2;
+}
+
+/* A true circle: outline while open, filled with the check once logged */
+.habit-card__state {
+  @apply flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-solid bg-transparent text-transparent transition-colors duration-200 ease-out;
+  border-color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
+}
+
+.habit-card__state-icon {
+  @apply text-xs;
+}
+
+.habit-card--done .habit-card__state {
+  @apply text-on-habit;
+  background-color: var(--habit-color);
+}
+
+.habit-card--relapse .habit-card__state {
+  @apply text-current;
+  color: color-mix(in srgb, var(--habit-color) 60%, var(--color-on-surface));
+}
+
+.habit-card--relapse.habit-card--done .habit-card__state {
+  @apply border-error bg-error text-on-error;
+}
+
+.habit-card__name {
+  @apply line-clamp-2 min-w-0 text-base leading-6 font-medium break-words;
+}
+
+.habit-card__sub {
+  @apply mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-4 text-on-surface-variant;
+}
+
+.habit-card__period {
+  @apply font-medium;
+}
+
+.habit-card__streak {
+  @apply flex items-center gap-1;
+}
+
+.habit-card__details {
+  @apply absolute top-1.5 right-1.5 size-8 rounded;
+}

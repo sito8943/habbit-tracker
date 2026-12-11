@@ -9,6 +9,10 @@
 }
 
 /* Section label: small caps like the stat labels, not the display font of headings */
+.habit-list__tools {
+  @apply flex items-center gap-2;
+}
+
 .habit-list__heading {
   @apply m-0 font-sans text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
 }
@@ -35,6 +39,11 @@
 
 .habit-list__items {
   @apply m-0 flex list-none flex-col gap-2.5 p-0;
+}
+
+/* Cards: 2 columns on phones, 3 from md, 4 from 2xl (the side card takes room at xl) */
+.habit-list__items--grid {
+  @apply grid grid-cols-2 gap-2.5 md:grid-cols-3 2xl:grid-cols-4;
 }
 
 .habit-list__empty {

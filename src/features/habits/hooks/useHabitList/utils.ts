@@ -10,6 +10,7 @@ import {
   FREQUENCY_KIND_BY_TYPE,
   FREQUENCY_KINDS,
   HABIT_SORTS,
+  HABIT_VIEWS,
   HabitSort,
   STATUS_FILTERS,
   StatusFilter,
@@ -139,6 +140,7 @@ export const countActiveFilters = (options: HabitListOptions): number =>
   (options.frequencies.length > 0 ? 1 : 0) +
   (options.categories.length > 0 ? 1 : 0);
 
+/** Sort, filters and grouping are the defaults; the view is a layout choice and does not count */
 export const isDefaultHabitListOptions = (options: HabitListOptions): boolean =>
   options.sort === DEFAULT_HABIT_LIST_OPTIONS.sort &&
   options.status === DEFAULT_HABIT_LIST_OPTIONS.status &&
@@ -170,6 +172,7 @@ export const normalizeHabitListOptions = (raw: unknown): HabitListOptions => {
       typeof value.groupByCategory === "boolean"
         ? value.groupByCategory
         : DEFAULT_HABIT_LIST_OPTIONS.groupByCategory,
+    view: isOneOf(HABIT_VIEWS, value.view) ? value.view : DEFAULT_HABIT_LIST_OPTIONS.view,
   };
 };
 

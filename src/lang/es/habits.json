@@ -90,6 +90,7 @@
     "empty": "Aún no tienes hábitos.",
     "emptyHint": "Te lleva menos de un minuto. Podrás cambiarlo más tarde.",
     "noStreak": "Aún sin racha",
+    "openDetails": "Abrir detalles de {{name}}",
     "markDone": "Marcar {{name}} como hecho",
     "markRelapse": "Marcar una recaída en {{name}}",
     "heading": "Hábitos",
@@ -252,6 +253,11 @@
   },
   "streak_clean_one": "{{count}} día sin recaer",
   "streak_clean_other": "{{count}} días sin recaer",
+  "listView": {
+    "label": "Vista",
+    "list": "Vista de lista",
+    "grid": "Vista de cuadrícula"
+  },
   "listOptions": {
     "label": "Ordenar y filtrar",
     "labelActive_one": "Ordenar y filtrar, {{count}} filtro activo",
