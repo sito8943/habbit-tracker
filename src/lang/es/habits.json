@@ -218,7 +218,13 @@
     "cleanStreak": "Sin recaer",
     "cleanDays_one": "{{count}} día limpio",
     "cleanDays_other": "{{count}} días limpios",
-    "cleanHeatAriaLabel": "Días sin recaídas en los últimos 6 meses"
+    "cleanHeatAriaLabel": "Días sin recaídas en los últimos 6 meses",
+    "next": "Próximo día",
+    "nextToday": "Hoy",
+    "nextTomorrow": "Mañana",
+    "endDate": "Fecha de fin",
+    "ended": "Terminado",
+    "period": "Este periodo"
   },
   "units": {
     "days_one": "día",
@@ -273,5 +279,10 @@
     "category": "Categoría",
     "noCategory": "Sin categoría",
     "group": "Agrupar por categoría"
+  },
+  "period": {
+    "thisWeek": "{{done}}/{{target}} esta semana",
+    "thisMonth": "{{done}}/{{target}} este mes",
+    "ariaLabel": "Progreso de este periodo"
   }
 }

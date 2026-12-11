@@ -43,6 +43,8 @@ export type HabitListItemViewModel = {
   category?: CategoryChipData;
   streak: number;
   streakLabel: string;
+  /** "2/3 this week" for week/month habits; null for the rest */
+  periodLabel: string | null;
   /** Quit habit: `logged` is a relapse, the streak counts clean days */
   isQuit: boolean;
   /** Build: logged on the selected day. Quit: no relapse that day (counts as done) */

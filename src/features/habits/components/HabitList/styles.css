@@ -79,6 +79,10 @@
   @apply flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-4 text-on-surface-variant;
 }
 
+.habit-row__period {
+  @apply font-medium;
+}
+
 .habit-row__streak {
   @apply flex items-center gap-1;
 }

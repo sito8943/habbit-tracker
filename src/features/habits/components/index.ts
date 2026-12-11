@@ -15,6 +15,7 @@ export { HabitTile } from "./HabitTile";
 export { IconPicker } from "./IconPicker";
 export { Heatmap } from "./Heatmap";
 export { NewHabitFab } from "./NewHabitFab";
+export { PeriodBar } from "./PeriodBar";
 export { ProgressSummary } from "./ProgressSummary";
 export { SelectedHabitCard } from "./SelectedHabitCard";
 export { WeekdayToggles } from "./WeekdayToggles";

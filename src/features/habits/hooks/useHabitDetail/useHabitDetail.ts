@@ -13,7 +13,15 @@ import { createHabitStyle } from "@/features/habits/hooks/useHabitList";
 import { getActionText } from "@/features/habits/hooks/useSelectedHabit";
 import { HABIT_HEAT_WEEKS, WEEKLY_ACTIVITY_WEEKS } from "./constants";
 import type { HabitDetailViewModel, UseHabitDetailResult } from "./types";
-import { buildHabitHeat, getGoalProgress, getHabitSubtitle, getWeekdayBars } from "./utils";
+import {
+  buildHabitHeat,
+  formatMediumDate,
+  getGoalProgress,
+  getHabitSubtitle,
+  getNextDueLabel,
+  getPeriodProgress,
+  getWeekdayBars,
+} from "./utils";
 
 /** The habit from the route, its history and stats, plus today's action and delete */
 export const useHabitDetail = (): UseHabitDetailResult => {
@@ -43,6 +51,9 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     const { current: streak, best: bestStreak, unit } = schedule.streak(todayDate);
     const loggedToday = logged.has(todayDate);
     const action = getActionText({ logged: loggedToday, isToday: true, isQuit }, t);
+    const locale = i18n.resolvedLanguage ?? "en";
+    const nextDue = schedule.nextDue(todayDate);
+    const isEnded = schedule.isEnded(todayDate);
     return {
       id: found.id,
       name: found.name,
@@ -58,11 +69,20 @@ export const useHabitDetail = (): UseHabitDetailResult => {
       streakLabel: t(isQuit ? "detail.cleanStreak" : "detail.streak"),
       streakUnit: t(`units.${unit}`, { count: streak }),
       bestStreak,
+      nextDue: nextDue ? getNextDueLabel(nextDue, todayDate, found.time, t, locale) : null,
+      ending: schedule.end
+        ? {
+            label: t(isEnded ? "detail.ended" : "detail.endDate"),
+            date: formatMediumDate(schedule.end, locale),
+            isEnded,
+          }
+        : null,
+      period: isEnded ? null : getPeriodProgress(schedule.periodProgress(todayDate), t),
       goal: getGoalProgress(found.goal, schedule.goalProgress(todayDate)),
       loggedToday,
       actionLabel: action,
     };
-  }, [found, logs, t, categories, spanish, weekStart]);
+  }, [found, logs, t, i18n.resolvedLanguage, categories, spanish, weekStart]);
 
   const onToggleToday = useCallback(() => {
     if (found) toggleLog(found.id, today());

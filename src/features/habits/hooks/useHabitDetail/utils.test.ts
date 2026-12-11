@@ -1,9 +1,20 @@
 import { describe, expect, it } from "vitest";
 import i18n from "@/i18n";
 import { WeekStart, type Habit } from "@/features/habits/models";
-import { buildHabitHeat, getGoalProgress, getHabitSubtitle, getWeekdayBars } from "./utils";
+import { StreakUnit } from "@/features/habits/models";
+import {
+  buildHabitHeat,
+  formatMediumDate,
+  formatShortDate,
+  getGoalProgress,
+  getHabitSubtitle,
+  getNextDueLabel,
+  getPeriodProgress,
+  getWeekdayBars,
+} from "./utils";
 
 const t = i18n.getFixedT("en", "habits");
+const tEs = i18n.getFixedT("es", "habits");
 
 // 2026-12-03 is a Thursday
 const TODAY = "2026-12-03";
@@ -83,5 +94,56 @@ describe("getHabitSubtitle", () => {
 
   it("leaves the time out when there is none", () => {
     expect(getHabitSubtitle(base, t)).toBe("Every day");
+  });
+});
+
+describe("getNextDueLabel", () => {
+  it("says Today and Tomorrow, then the weekday and date", () => {
+    expect(getNextDueLabel(TODAY, TODAY, undefined, t, "en")).toBe("Today");
+    expect(getNextDueLabel("2026-12-04", TODAY, undefined, t, "en")).toBe("Tomorrow");
+    expect(getNextDueLabel("2026-12-07", TODAY, undefined, t, "en")).toBe("Mon 7 Dec");
+  });
+
+  it("adds the habit's time", () => {
+    expect(getNextDueLabel(TODAY, TODAY, "08:00", t, "en")).toBe("Today · 08:00");
+    expect(getNextDueLabel("2026-12-07", TODAY, "21:30", t, "en")).toBe("Mon 7 Dec · 21:30");
+  });
+
+  it("speaks Spanish", () => {
+    expect(getNextDueLabel(TODAY, TODAY, undefined, tEs, "es")).toBe("Hoy");
+    expect(getNextDueLabel("2026-12-04", TODAY, undefined, tEs, "es")).toBe("Mañana");
+    expect(getNextDueLabel("2026-12-07", TODAY, undefined, tEs, "es")).toMatch(/^lun\.? 7 dic/);
+  });
+});
+
+describe("date formats", () => {
+  it("formats short and medium dates", () => {
+    expect(formatShortDate("2026-12-07", "en")).toBe("Mon 7 Dec");
+    expect(formatMediumDate("2026-12-07", "en")).toBe("Dec 7, 2026");
+  });
+});
+
+describe("getPeriodProgress", () => {
+  it("gives the bar fill and the label of a week", () => {
+    expect(getPeriodProgress({ done: 2, target: 3, unit: StreakUnit.Weeks }, t)).toEqual({
+      done: 2,
+      target: 3,
+      percent: 67,
+      label: "2/3 this week",
+    });
+  });
+
+  it("labels a month and caps the bar at 100", () => {
+    expect(getPeriodProgress({ done: 6, target: 4, unit: StreakUnit.Months }, t)).toMatchObject({
+      percent: 100,
+      label: "6/4 this month",
+    });
+    expect(getPeriodProgress({ done: 1, target: 4, unit: StreakUnit.Months }, tEs)?.label).toBe(
+      "1/4 este mes"
+    );
+  });
+
+  it("has none for habits without a period", () => {
+    expect(getPeriodProgress(null, t)).toBeNull();
   });
 });
