@@ -11,7 +11,12 @@ export type HabitsContextType = {
   /** @param onDone - runs once the server confirmed the new habit */
   addHabit: (input: CreateHabitInput, onDone?: () => void) => void;
   /** @param onDone - runs once the server confirmed the change */
-  updateHabit: (input: UpdateHabitInput, onDone?: () => void) => void;
+  updateHabit: (
+    input: UpdateHabitInput,
+    onDone?: () => void,
+    /** Called with the `updatedAt` the server has after a conflict that left the dialog open */
+    onConflict?: (updatedAt: string) => void
+  ) => void;
   /** @param onDeleted - runs once the server confirmed the delete */
   deleteHabit: (id: number, onDeleted?: () => void) => void;
   /** @param date - `YYYY-MM-DD`, the selected day by default */

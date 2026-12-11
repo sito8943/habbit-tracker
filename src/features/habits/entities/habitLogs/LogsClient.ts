@@ -1,4 +1,4 @@
-import type { HttpClient } from "@sito/app-core";
+import { isHttpError, type HttpClient } from "@sito/app-core";
 import { fetchAllPages, parseIdList } from "@/shared/lib/api";
 import type { LogEntry } from "@/features/habits/models";
 import { LOGS_BATCH_PATH, LOGS_PATH } from "./constants";
@@ -33,7 +33,12 @@ export class LogsClient implements LogsClientContract {
 
   async toggleLog({ habitId, date, existingLogId }: ToggleLogInput): Promise<number | null> {
     if (existingLogId !== undefined) {
-      await this.deleteLogs([existingLogId]);
+      try {
+        await this.deleteLogs([existingLogId]);
+      } catch (error) {
+        // 404: the day was already unmarked elsewhere, which is what the user wanted
+        if (!isHttpError(error, 404)) throw error;
+      }
       return null;
     }
     return this.createLog(habitId, date);

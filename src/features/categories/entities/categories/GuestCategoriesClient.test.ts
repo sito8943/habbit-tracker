@@ -34,7 +34,11 @@ describe("GuestCategoriesClient", () => {
     });
     const [category] = await client.listCategories();
 
-    await client.updateCategory({ category, fields: { name: "Salud mental", color: "#9b59b6" } });
+    await client.updateCategory({
+      category,
+      baseUpdatedAt: category.updatedAt,
+      fields: { name: "Salud mental", color: "#9b59b6" },
+    });
 
     const [updated] = await client.listCategories();
     expect(updated).toMatchObject({

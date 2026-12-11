@@ -7,7 +7,12 @@ export type CategoriesContextType = {
   /** @param onDone - runs once the server confirmed the new category */
   addCategory: (input: CreateCategoryInput, onDone?: () => void) => void;
   /** @param onDone - runs once the server confirmed the change */
-  updateCategory: (input: UpdateCategoryInput, onDone?: () => void) => void;
+  updateCategory: (
+    input: UpdateCategoryInput,
+    onDone?: () => void,
+    /** Called with the `updatedAt` the server has after a conflict that left the dialog open */
+    onConflict?: (updatedAt: string) => void
+  ) => void;
   /** @param onDeleted - runs once the server confirmed the delete */
   deleteCategory: (id: number, onDeleted?: () => void) => void;
   isLoading: boolean;

@@ -31,5 +31,9 @@
     "title": "Delete “{{name}}”?",
     "body": "Its habits stay, without a category.",
     "confirm": "Delete category"
+  },
+  "conflict": {
+    "changed": "This category changed on another device. Review and save again.",
+    "deleted": "This category was deleted on another device."
   }
 }

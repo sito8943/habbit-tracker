@@ -1,5 +1,5 @@
 import type { HttpClient } from "@sito/app-core";
-import { fetchAllPages, parseIdList } from "@/shared/lib/api";
+import { fetchAllPages, parseIdList, toSyncConflictError } from "@/shared/lib/api";
 import type { Habit } from "@/features/habits/models";
 import { HABITS_BATCH_PATH, HABITS_PATH } from "./constants";
 import type { CreateHabitInput, HabitsClientContract, UpdateHabitInput } from "./types";
@@ -26,7 +26,12 @@ export class HabitsClient implements HabitsClientContract {
   }
 
   async updateHabit(input: UpdateHabitInput): Promise<void> {
-    await this.http.patch<unknown>(HABITS_BATCH_PATH, [buildUpdateHabitPayload(input)]);
+    try {
+      await this.http.patch<unknown>(HABITS_BATCH_PATH, [buildUpdateHabitPayload(input)]);
+    } catch (error) {
+      // 409: the habit changed or was deleted on another device
+      throw toSyncConflictError(error);
+    }
   }
 
   async deleteHabits(ids: number[]): Promise<void> {

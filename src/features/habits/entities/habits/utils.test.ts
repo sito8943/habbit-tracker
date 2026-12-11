@@ -80,6 +80,7 @@ describe("buildUpdateHabitPayload", () => {
   it("lets the kind change when editing (like mobile)", () => {
     const payload = buildUpdateHabitPayload({
       habit,
+      baseUpdatedAt: habit.updatedAt,
       fields: {
         name: "Read",
         color: "#3498db",
@@ -95,6 +96,7 @@ describe("buildUpdateHabitPayload", () => {
     const unknown = { ...habit, endDate: "2026-09-01", futureField: 7 } as Habit;
     const payload = buildUpdateHabitPayload({
       habit: unknown,
+      baseUpdatedAt: unknown.updatedAt,
       fields: {
         name: "Read",
         color: "#3498db",
@@ -111,6 +113,7 @@ describe("buildUpdateHabitPayload", () => {
     expect(
       buildUpdateHabitPayload({
         habit,
+        baseUpdatedAt: habit.updatedAt,
         fields: {
           name: "Read more",
           color: "#2ecc71",
@@ -135,12 +138,14 @@ describe("buildUpdateHabitPayload", () => {
       time: undefined,
       endDate: null,
       categoryId: 7,
+      baseUpdatedAt: habit.updatedAt,
     });
   });
 
   it("sends icon null to clear the icon (PATCH replaces the row)", () => {
     const payload = buildUpdateHabitPayload({
       habit,
+      baseUpdatedAt: habit.updatedAt,
       fields: {
         name: "Read",
         color: "#3498db",
@@ -155,6 +160,7 @@ describe("buildUpdateHabitPayload", () => {
   it("sends categoryId null to clear the category (PATCH replaces the row)", () => {
     const payload = buildUpdateHabitPayload({
       habit,
+      baseUpdatedAt: habit.updatedAt,
       fields: {
         name: "Read",
         color: "#3498db",

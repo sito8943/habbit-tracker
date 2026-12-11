@@ -1,4 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { TOAST_COLORS, useToast } from "@sito/ui";
 import {
   useCreateHabitMutation,
   useDeleteHabitMutation,
@@ -8,12 +10,15 @@ import {
   useUpdateHabitMutation,
 } from "@/features/habits/entities";
 import type { CreateHabitInput, UpdateHabitInput } from "@/features/habits/entities";
+import { getConflictUpdatedAt, isSyncConflictError } from "@/shared/lib/api";
 import { today } from "@/features/habits/utils/habits";
 import type { HabitsContextType, HabitsProviderProps } from "./types";
 import { mergeErrors, resolveSelectedHabitId } from "./utils";
 import { HabitsContext } from "./useHabitsContext";
 
 export const HabitsProvider = ({ children }: HabitsProviderProps) => {
+  const { t } = useTranslation("habits");
+  const toast = useToast();
   const [selectedDate, setSelectedDate] = useState(() => today());
   const [pickedHabitId, setPickedHabitId] = useState<number | null>(null);
   const habitsQuery = useHabitsQuery();
@@ -49,10 +54,26 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   );
 
   const updateHabit = useCallback(
-    (input: UpdateHabitInput, onDone?: () => void) => {
-      editHabit(input, { onSuccess: onDone });
+    (input: UpdateHabitInput, onDone?: () => void, onConflict?: (updatedAt: string) => void) => {
+      editHabit(input, {
+        onSuccess: onDone,
+        onError: (error) => {
+          if (!isSyncConflictError(error)) return;
+          // The dialog stays open to review a change; a habit deleted elsewhere is gone, so close
+          toast({
+            message: t(error.deleted ? "conflict.deleted" : "conflict.changed"),
+            color: TOAST_COLORS.WARNING,
+          });
+          if (error.deleted) {
+            onDone?.();
+            return;
+          }
+          const current = getConflictUpdatedAt(error, input.habit.id);
+          if (current) onConflict?.(current);
+        },
+      });
     },
-    [editHabit]
+    [editHabit, t, toast]
   );
 
   const clearSaveError = useCallback(() => {
@@ -87,7 +108,11 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
 
   const error = mergeErrors(habitsQuery.error, logsQuery.error, deleteHabitError, toggleLogError);
 
-  const saveError = mergeErrors(createHabitError, updateHabitError);
+  // Conflicts are told with a toast, not as a dialog error
+  const saveError = mergeErrors(
+    createHabitError,
+    isSyncConflictError(updateHabitError) ? null : updateHabitError
+  );
 
   const isLoading = habitsQuery.isLoading || logsQuery.isLoading;
   const isSyncing =

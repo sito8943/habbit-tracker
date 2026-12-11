@@ -1,5 +1,5 @@
 import type { HttpClient } from "@sito/app-core";
-import { fetchAllPages, parseIdList } from "@/shared/lib/api";
+import { fetchAllPages, parseIdList, toSyncConflictError } from "@/shared/lib/api";
 import type { Category } from "@/features/categories/models";
 import { CATEGORIES_BATCH_PATH, CATEGORIES_PATH } from "./constants";
 import type { CategoriesClientContract, CreateCategoryInput, UpdateCategoryInput } from "./types";
@@ -34,7 +34,12 @@ export class CategoriesClient implements CategoriesClientContract {
   }
 
   async updateCategory(input: UpdateCategoryInput): Promise<void> {
-    await this.http.patch<unknown>(CATEGORIES_BATCH_PATH, [buildUpdateCategoryPayload(input)]);
+    try {
+      await this.http.patch<unknown>(CATEGORIES_BATCH_PATH, [buildUpdateCategoryPayload(input)]);
+    } catch (error) {
+      // 409: the category changed or was deleted on another device
+      throw toSyncConflictError(error);
+    }
   }
 
   async deleteCategories(ids: number[]): Promise<void> {

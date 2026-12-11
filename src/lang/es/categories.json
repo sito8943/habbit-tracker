@@ -32,5 +32,9 @@
     "title": "¿Eliminar «{{name}}»?",
     "body": "Sus hábitos se quedan, sin categoría.",
     "confirm": "Eliminar categoría"
+  },
+  "conflict": {
+    "changed": "Esta categoría cambió en otro dispositivo. Revísala y guarda de nuevo.",
+    "deleted": "Esta categoría se eliminó en otro dispositivo."
   }
 }

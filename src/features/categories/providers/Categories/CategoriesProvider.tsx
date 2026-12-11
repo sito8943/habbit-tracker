@@ -1,4 +1,6 @@
 import { useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { TOAST_COLORS, useToast } from "@sito/ui";
 import {
   useCategoriesQuery,
   useCreateCategoryMutation,
@@ -6,11 +8,14 @@ import {
   useUpdateCategoryMutation,
 } from "@/features/categories/entities";
 import type { CreateCategoryInput, UpdateCategoryInput } from "@/features/categories/entities";
+import { getConflictUpdatedAt, isSyncConflictError } from "@/shared/lib/api";
 import { mergeErrors } from "@/features/habits/providers/Habits/utils";
 import type { CategoriesContextType, CategoriesProviderProps } from "./types";
 import { CategoriesContext } from "./useCategoriesContext";
 
 export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
+  const { t } = useTranslation("categories");
+  const toast = useToast();
   const categoriesQuery = useCategoriesQuery();
   const {
     mutate: createCategory,
@@ -38,10 +43,26 @@ export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
   );
 
   const updateCategory = useCallback(
-    (input: UpdateCategoryInput, onDone?: () => void) => {
-      editCategory(input, { onSuccess: onDone });
+    (input: UpdateCategoryInput, onDone?: () => void, onConflict?: (updatedAt: string) => void) => {
+      editCategory(input, {
+        onSuccess: onDone,
+        onError: (error) => {
+          if (!isSyncConflictError(error)) return;
+          // The dialog stays open to review a change; a category deleted elsewhere is gone, so close
+          toast({
+            message: t(error.deleted ? "conflict.deleted" : "conflict.changed"),
+            color: TOAST_COLORS.WARNING,
+          });
+          if (error.deleted) {
+            onDone?.();
+            return;
+          }
+          const current = getConflictUpdatedAt(error, input.category.id);
+          if (current) onConflict?.(current);
+        },
+      });
     },
-    [editCategory]
+    [editCategory, t, toast]
   );
 
   const deleteCategory = useCallback(
@@ -57,7 +78,8 @@ export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
   }, [resetCreate, resetUpdate]);
 
   const categories = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
-  const saveError = mergeErrors(createError, updateError);
+  // Conflicts are told with a toast, not as a dialog error
+  const saveError = mergeErrors(createError, isSyncConflictError(updateError) ? null : updateError);
   const error = mergeErrors(categoriesQuery.error, deleteError);
   const isLoading = categoriesQuery.isLoading;
   const isSyncing =

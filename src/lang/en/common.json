@@ -99,5 +99,9 @@
     "update": "Update",
     "later": "Later",
     "close": "Close"
+  },
+  "toast": {
+    "label": "Notifications",
+    "close": "Close notification"
   }
 }

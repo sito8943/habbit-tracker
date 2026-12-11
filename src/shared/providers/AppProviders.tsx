@@ -1,5 +1,7 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ToastProvider } from "@sito/ui";
 import { createQueryClient, ThemeProvider } from "@sito/app-core/react";
 import { AccountProvider } from "@/features/auth/providers/AccountProvider";
 import { CategoriesProvider } from "@/features/categories/providers/Categories";
@@ -16,23 +18,26 @@ export const AppProviders = ({
   initialAccount,
   queryClient,
 }: AppProvidersProps) => {
+  const { t } = useTranslation();
   const [resolvedQueryClient] = useState(() => queryClient ?? createQueryClient());
 
   return (
     <ThemeProvider storageKey={THEME_STORAGE_KEY} attribute="data-theme">
-      <QueryClientProvider client={resolvedQueryClient}>
-        <ApiProvider manager={apiManager}>
-          <AccountProvider initialAccount={initialAccount}>
-            <WeekStartProvider>
-              <HabitsProvider>
-                <CategoriesProvider>
-                  <SidebarProvider>{children}</SidebarProvider>
-                </CategoriesProvider>
-              </HabitsProvider>
-            </WeekStartProvider>
-          </AccountProvider>
-        </ApiProvider>
-      </QueryClientProvider>
+      <ToastProvider label={t("toast.label")} closeLabel={t("toast.close")}>
+        <QueryClientProvider client={resolvedQueryClient}>
+          <ApiProvider manager={apiManager}>
+            <AccountProvider initialAccount={initialAccount}>
+              <WeekStartProvider>
+                <HabitsProvider>
+                  <CategoriesProvider>
+                    <SidebarProvider>{children}</SidebarProvider>
+                  </CategoriesProvider>
+                </HabitsProvider>
+              </WeekStartProvider>
+            </AccountProvider>
+          </ApiProvider>
+        </QueryClientProvider>
+      </ToastProvider>
     </ThemeProvider>
   );
 };

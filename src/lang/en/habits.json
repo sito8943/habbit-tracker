@@ -303,5 +303,9 @@
     "toggle": "Mark done (relapse for quit habits)",
     "details": "Open details",
     "help": "Show this help"
+  },
+  "conflict": {
+    "changed": "This habit changed on another device. Review and save again.",
+    "deleted": "This habit was deleted on another device."
   }
 }
