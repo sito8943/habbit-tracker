@@ -1,5 +1,36 @@
 import type { CSSProperties } from "react";
 import type { CategoryChipData } from "@/features/categories/models";
+import type { FrequencyKind, HabitSort, StatusFilter } from "./constants";
+
+/**
+ * How the Today list is shown (like mobile `HabitListOptions`). Empty `frequencies`/`categories`
+ * mean "all"; `categories` holds category ids, `null` stands for "no category".
+ */
+export type HabitListOptions = {
+  sort: HabitSort;
+  status: StatusFilter;
+  frequencies: readonly FrequencyKind[];
+  categories: readonly (number | null)[];
+  /** One section per category (when there are categories) */
+  groupByCategory: boolean;
+};
+
+/** What sorting, filtering and grouping read of a list row */
+export type HabitListRowFields = {
+  name: string;
+  /** Build: logged that day. Quit: no relapse that day */
+  done: boolean;
+  frequency: FrequencyKind;
+  /** The habit's category; none when it has none or it no longer exists */
+  category?: CategoryChipData;
+};
+
+/** Rows of one category, for the sections of the grouped list */
+export type HabitListGroup<T> = {
+  /** `null` = "no category" */
+  category: CategoryChipData | null;
+  rows: T[];
+};
 
 export type HabitListItemViewModel = {
   id: number;
@@ -14,6 +45,11 @@ export type HabitListItemViewModel = {
   streakLabel: string;
   /** Quit habit: `logged` is a relapse, the streak counts clean days */
   isQuit: boolean;
+  /** Build: logged on the selected day. Quit: no relapse that day (counts as done) */
+  done: boolean;
+  frequency: FrequencyKind;
+  /** Listed as "for the day": due, or a flexible habit whose quota is still open (or done) */
+  open: boolean;
   /** Logged on the selected day: done for a build habit, a relapse for a quit one */
   logged: boolean;
   selected: boolean;
@@ -22,9 +58,32 @@ export type HabitListItemViewModel = {
   style: CSSProperties;
 };
 
+export type HabitListCategoryChoice = {
+  /** `null` = "no category" */
+  id: number | null;
+  /** Empty for "no category" (the menu has its own text) */
+  category: CategoryChipData | null;
+};
+
 export type UseHabitListResult = {
+  /** Habits for the selected day after the user's sort and filters */
   items: HabitListItemViewModel[];
+  /** `items` in one section per category; one section without a category when not grouped */
+  groups: HabitListGroup<HabitListItemViewModel>[];
+  isGrouped: boolean;
+  /** Habits not expected on the selected day (other weekdays, not due yet, quota met) */
+  others: HabitListItemViewModel[];
+  /** No habits at all (not even for other days) */
   isEmpty: boolean;
+  /** Nothing listed for the day: nothing is due, or the filters hide it all */
+  emptyReason: "nothingDue" | "noMatch" | null;
+  options: HabitListOptions;
+  onOptionsChange: (options: HabitListOptions) => void;
+  /** Filters on (sort not included), for the badge */
+  activeFilters: number;
+  isDefaultOptions: boolean;
+  categoryChoices: HabitListCategoryChoice[];
+  hasCategories: boolean;
   error: Error | null;
   isSyncing: boolean;
   onToggle: (habitId: number) => void;

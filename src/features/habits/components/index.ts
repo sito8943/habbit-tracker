@@ -10,6 +10,7 @@ export { HabitField } from "./HabitField";
 export { HabitFrequencyField } from "./HabitFrequencyField";
 export { HabitKindField } from "./HabitKindField";
 export { HabitList } from "./HabitList";
+export { HabitListOptions } from "./HabitListOptions";
 export { HabitTile } from "./HabitTile";
 export { IconPicker } from "./IconPicker";
 export { Heatmap } from "./Heatmap";

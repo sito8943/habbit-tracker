@@ -87,7 +87,11 @@
     "emptyHint": "Te lleva menos de un minuto. Podrás cambiarlo más tarde.",
     "noStreak": "Aún sin racha",
     "markDone": "Marcar {{name}} como hecho",
-    "markRelapse": "Marcar una recaída en {{name}}"
+    "markRelapse": "Marcar una recaída en {{name}}",
+    "heading": "Hábitos",
+    "others": "Otros días",
+    "nothingDue": "Nada pendiente este día.",
+    "noMatch": "Ningún hábito coincide con los filtros."
   },
   "fab": {
     "label": "Nuevo hábito"
@@ -238,5 +242,36 @@
     }
   },
   "streak_clean_one": "{{count}} día sin recaer",
-  "streak_clean_other": "{{count}} días sin recaer"
+  "streak_clean_other": "{{count}} días sin recaer",
+  "listOptions": {
+    "label": "Ordenar y filtrar",
+    "labelActive_one": "Ordenar y filtrar, {{count}} filtro activo",
+    "labelActive_other": "Ordenar y filtrar, {{count}} filtros activos",
+    "reset": "Restablecer",
+    "sort": "Ordenar por",
+    "sortOptions": {
+      "Default": "Hora",
+      "Name": "Nombre",
+      "Status": "Pendientes primero",
+      "Frequency": "Frecuencia"
+    },
+    "status": "Estado",
+    "statusOptions": {
+      "All": "Todos",
+      "Pending": "Pendientes",
+      "Done": "Hechos"
+    },
+    "frequency": "Frecuencia",
+    "frequencyOptions": {
+      "Daily": "Todos los días",
+      "Weekdays": "Algunos días",
+      "MinOfDays": "Al menos N días",
+      "EveryNDays": "Cada N días",
+      "PerWeek": "Por semana",
+      "PerMonth": "Por mes"
+    },
+    "category": "Categoría",
+    "noCategory": "Sin categoría",
+    "group": "Agrupar por categoría"
+  }
 }

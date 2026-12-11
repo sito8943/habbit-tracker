@@ -2,13 +2,9 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { createHabitStyle } from "@/features/habits/hooks";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
-import {
-  getActiveHabits,
-  isLogged,
-  isQuitHabit,
-  parseDate,
-  today,
-} from "@/features/habits/utils/habits";
+import { useWeekStart } from "@/features/settings/providers/WeekStart";
+import { isLogged, isQuitHabit, parseDate, today } from "@/features/habits/utils/habits";
+import { createSchedules } from "@/features/habits/utils/schedule";
 import { DATE_FORMAT, WEEKDAY_FORMAT } from "./constants";
 import type { UseDayPanelResult } from "./types";
 import { getDaySummary } from "./utils";
@@ -20,9 +16,16 @@ export const useDayPanel = (): UseDayPanelResult => {
   const language = i18n.resolvedLanguage;
   const { habits, logs, selectedDate, toggleLog, error, isSyncing } = useHabitsContext();
 
-  const items = useMemo(
-    () =>
-      getActiveHabits(habits, selectedDate).map((habit) => ({
+  const { weekStart } = useWeekStart();
+
+  // Like Today: the habits open that day (due, or a flexible one with its quota still open)
+  const { items, done, total } = useMemo(() => {
+    const schedules = createSchedules(habits, logs, weekStart);
+    // The same count as the calendar cell: only what is due counts
+    const due = schedules.filter((schedule) => schedule.isDue(selectedDate));
+    const habitItems = habits
+      .filter((_, index) => schedules[index].isOpen(selectedDate))
+      .map((habit) => ({
         id: habit.id,
         name: habit.name,
         icon: habit.icon,
@@ -32,20 +35,21 @@ export const useDayPanel = (): UseDayPanelResult => {
           name: habit.name,
         }),
         style: createHabitStyle(habit.color),
-      })),
-    [habits, logs, selectedDate, tHabits]
-  );
+      }));
+    return {
+      items: habitItems,
+      done: due.filter((schedule) => schedule.isDone(selectedDate)).length,
+      total: due.length,
+    };
+  }, [habits, logs, selectedDate, tHabits, weekStart]);
 
   const date = parseDate(selectedDate);
-  // A quit habit counts as done on a clean day: its log is a relapse
-  const done = items.filter((habit) => habit.isQuit !== habit.logged).length;
-
   return {
     weekday: date.toLocaleDateString(language, WEEKDAY_FORMAT),
     dateLabel: date.toLocaleDateString(language, DATE_FORMAT),
     done,
-    total: items.length,
-    summary: getDaySummary(done, items.length, t),
+    total,
+    summary: getDaySummary(done, total, t),
     habits: items,
     isPast: selectedDate < today(),
     error,

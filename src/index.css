@@ -217,7 +217,10 @@
   --sito-ui-color-warning-hover: var(--color-secondary);
   --sito-ui-radius-dialog: var(--radius-2xl);
   --sito-ui-radius-pill: var(--radius-lg);
+  --sito-ui-radius-context-menu: var(--radius-xl);
+  --sito-ui-radius-context-menu-item: var(--radius-lg);
   --sito-ui-shadow-dialog: var(--shadow-8);
+  --sito-ui-shadow-context-menu: var(--shadow-8);
 }
 
 /* Dialogs: no outline, the surface and the shadow set them apart (in the sito-ui layer so it stays

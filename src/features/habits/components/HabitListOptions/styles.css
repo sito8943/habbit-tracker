@@ -1,0 +1,15 @@
+@reference "@/index.css";
+
+.habit-list-options {
+  @apply relative inline-flex;
+}
+
+/* Filters or another sort on: the icon takes the primary color */
+.habit-list-options__button--active {
+  @apply text-primary;
+}
+
+/* A true circle (equal width and height) over the corner of the button */
+.habit-list-options__badge {
+  @apply pointer-events-none absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-primary text-xs leading-none font-semibold text-on-primary;
+}
