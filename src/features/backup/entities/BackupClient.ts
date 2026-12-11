@@ -118,10 +118,14 @@ export class BackupClient implements BackupClientContract {
         ...withoutId(row),
         categoryId: categoryId === undefined ? undefined : categoryIds.get(categoryId),
       }),
-      toUpdate: ({ categoryId, icon, ...row }, serverId) => ({
+      // PATCH replaces the row: optional fields missing in the file are sent as null to clear them
+      toUpdate: ({ categoryId, icon, goal, time, endDate, ...row }, serverId) => ({
         ...row,
         id: serverId,
         icon: icon ?? null,
+        goal: goal ?? null,
+        time: time ?? null,
+        endDate: endDate ?? null,
         categoryId: categoryId === undefined ? null : (categoryIds.get(categoryId) ?? null),
       }),
     });
