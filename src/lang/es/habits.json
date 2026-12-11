@@ -204,7 +204,6 @@
     "relapseBarLabel_other": "{{weekday}}: {{count}} recaídas"
   },
   "detail": {
-    "back": "Volver a Hoy",
     "edit": "Editar",
     "delete": "Eliminar",
     "history": "Últimos 6 meses",

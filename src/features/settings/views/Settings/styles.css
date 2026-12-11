@@ -4,6 +4,10 @@
   @apply flex max-w-2xl flex-col gap-6;
 }
 
+.settings-view__header {
+  @apply flex items-center gap-4;
+}
+
 .settings-view__title {
   @apply m-0 text-6xl leading-none;
 }

@@ -1,10 +1,10 @@
-import { faArrowLeft, faPen, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faPen, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { IconButton } from "@sito/ui";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { Link, Navigate } from "react-router";
+import { Navigate } from "react-router";
 import { CategoryChip } from "@/features/categories/components/CategoryChip";
+import { BackLink } from "@/shared/components/BackLink";
 import { Button } from "@/shared/components/Button";
 import { AppRoute } from "@/shared/utils/routes";
 import {
@@ -44,12 +44,7 @@ const HabitDetail = () => {
   return (
     <div className="habit-detail" style={habit.style}>
       <header className="habit-detail__header">
-        <IconButton
-          as={Link}
-          to={AppRoute.Home}
-          icon={<FontAwesomeIcon icon={faArrowLeft} />}
-          aria-label={t("detail.back")}
-        />
+        <BackLink />
         <div className="habit-detail__identity">
           <HabitTile name={habit.name} icon={habit.icon} className="habit-detail__tile" />
           <div className="habit-detail__titles">

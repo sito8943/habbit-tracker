@@ -29,6 +29,7 @@
   },
   "layout": {
     "openMenu": "Abrir menú",
+    "back": "Volver",
     "closeMenu": "Cerrar menú"
   },
   "settings": {

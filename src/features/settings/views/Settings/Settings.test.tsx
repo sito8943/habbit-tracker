@@ -26,6 +26,12 @@ describe("Settings", () => {
     expect(screen.queryByRole("link", { name: "Sign in" })).not.toBeInTheDocument();
   });
 
+  it("has a back link", () => {
+    renderSettings();
+
+    expect(screen.getByRole("button", { name: "Back" })).toBeInTheDocument();
+  });
+
   it("offers a guest a Sign in", () => {
     renderSettings({ account: { guest: true } });
 
