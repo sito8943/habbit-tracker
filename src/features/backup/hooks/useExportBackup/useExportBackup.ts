@@ -1,0 +1,31 @@
+import { useMutation } from "@tanstack/react-query";
+import { useCategoriesClient } from "@/features/categories/entities/categories/useCategoriesClient";
+import { useHabitsClient } from "@/features/habits/entities/habits/useHabitsClient";
+import { useLogsClient } from "@/features/habits/entities/habitLogs/useLogsClient";
+import { backupFileName, buildBackup, serializeBackup } from "@/features/backup/utils/backup";
+import { downloadTextFile } from "@/features/backup/utils/file";
+
+/** Reads the current user's habits, logs and categories and downloads them as a JSON file */
+export const useExportBackup = () => {
+  const habitsClient = useHabitsClient();
+  const logsClient = useLogsClient();
+  const categoriesClient = useCategoriesClient();
+
+  return useMutation({
+    mutationFn: async (): Promise<string> => {
+      const [habits, logs, categories] = await Promise.all([
+        habitsClient.listHabits(),
+        logsClient.listLogs(),
+        categoriesClient.listCategories(),
+      ]);
+      const now = new Date();
+      const fileName = backupFileName(now);
+      downloadTextFile(
+        fileName,
+        serializeBackup(buildBackup({ habits, logs, categories }, now)),
+        "application/json"
+      );
+      return fileName;
+    },
+  });
+};
