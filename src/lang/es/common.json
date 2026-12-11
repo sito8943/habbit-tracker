@@ -56,6 +56,34 @@
       "title": "Idioma",
       "label": "Idioma"
     },
+    "data": {
+      "title": "Datos",
+      "hint": "Guarda tus hábitos, registros y categorías en un archivo, o carga una copia. Importar combina: añade lo nuevo y actualiza lo que ya tienes, sin borrar nada.",
+      "export": "Exportar",
+      "import": "Importar",
+      "fileLabel": "Archivo de copia",
+      "exported": "Copia guardada como {{file}}.",
+      "exportError": "No se pudieron exportar tus datos. Inténtalo de nuevo.",
+      "imported": "Importación completa: {{habits}} hábitos, {{logs}} registros, {{categories}} categorías.",
+      "importError": "La importación falló. Repetirla con el mismo archivo es seguro.",
+      "errors": {
+        "notJson": "Este archivo no es un JSON válido.",
+        "notBackup": "Esto no es una copia de Focus Habit.",
+        "version": "Versión de copia no admitida: {{version}}.",
+        "shape": "El archivo de copia está dañado o incompleto."
+      },
+      "dialog": {
+        "title": "¿Importar copia?",
+        "body": "El archivo se combinará con tus datos: lo que ya tienes se actualiza y el resto se añade. No se borra nada.",
+        "habits": "Hábitos: {{n}}",
+        "logs": "Registros: {{n}}",
+        "categories": "Categorías: {{n}}",
+        "confirm": "Importar",
+        "importing": "Importando...",
+        "cancel": "Cancelar",
+        "close": "Cerrar"
+      }
+    },
     "about": {
       "title": "Acerca de",
       "version": "Focus Habit {{version}}",

@@ -226,6 +226,19 @@ export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
       return jsonResponse(200, ids);
     }
 
+    if (method === "PATCH" && path.endsWith("/restore")) {
+      const ids = Array.isArray(body) ? (body as number[]) : [];
+      const rows = path.startsWith("/habits")
+        ? state.habits
+        : path.startsWith("/categories")
+          ? state.categories
+          : state.logs;
+      rows.forEach((row) => {
+        if (ids.includes(row.id)) delete row.deletedAt;
+      });
+      return new Response(null, { status: 204 });
+    }
+
     if (method === "DELETE" && (path === "/habits" || path === "/logs")) {
       const ids = Array.isArray(body) ? (body as number[]) : [];
       const stamp = now();

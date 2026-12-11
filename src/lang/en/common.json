@@ -56,6 +56,34 @@
       "title": "Language",
       "label": "Language"
     },
+    "data": {
+      "title": "Data",
+      "hint": "Save your habits, check-ins and categories to a file, or load a backup. Importing merges: it adds what is new and updates what is already here, and deletes nothing.",
+      "export": "Export",
+      "import": "Import",
+      "fileLabel": "Backup file",
+      "exported": "Backup saved as {{file}}.",
+      "exportError": "Could not export your data. Try again.",
+      "imported": "Import complete: {{habits}} habits, {{logs}} check-ins, {{categories}} categories.",
+      "importError": "The import failed. Repeating it with the same file is safe.",
+      "errors": {
+        "notJson": "This file is not valid JSON.",
+        "notBackup": "This is not a Focus Habit backup.",
+        "version": "Unsupported backup version: {{version}}.",
+        "shape": "The backup file is damaged or incomplete."
+      },
+      "dialog": {
+        "title": "Import backup?",
+        "body": "The file will be merged with your data: items you already have are updated, the rest are added. Nothing is deleted.",
+        "habits": "Habits: {{n}}",
+        "logs": "Check-ins: {{n}}",
+        "categories": "Categories: {{n}}",
+        "confirm": "Import",
+        "importing": "Importing...",
+        "cancel": "Cancel",
+        "close": "Close"
+      }
+    },
     "about": {
       "title": "About",
       "version": "Focus Habit {{version}}",

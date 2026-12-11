@@ -4,12 +4,13 @@ import {
   AboutSettings,
   AccountSettings,
   AppearanceSettings,
+  DataSettings,
   LanguageSettings,
   WeekStartSettings,
 } from "@/features/settings/components";
 import "./styles.css";
 
-/** Settings: account, appearance, language first day of the week and about */
+/** Settings: account, appearance, language first day of the week, data backup and about */
 const Settings = () => {
   const { t } = useTranslation();
 
@@ -23,6 +24,7 @@ const Settings = () => {
       <AppearanceSettings />
       <LanguageSettings />
       <WeekStartSettings />
+      <DataSettings />
       <AboutSettings />
     </div>
   );
