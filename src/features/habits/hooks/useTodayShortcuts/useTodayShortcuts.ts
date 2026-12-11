@@ -20,7 +20,8 @@ import {
 
 /**
  * Keyboard shortcuts of Today: `n` new habit, `j`/`k` or arrows move through the rows (real focus,
- * so screen readers follow), space/`x` toggle, Enter opens the details, `?` shows the help.
+ * so screen readers follow), space/`x` toggle, Enter opens the details, `?` or Ctrl+/ (⌘/) shows
+ * the help.
  * Ignored while typing, with ctrl/meta/alt, and while a dialog or menu is open.
  */
 export const useTodayShortcuts = ({ onNewHabit, onHelp }: UseTodayShortcutsOptions): void => {
@@ -36,7 +37,15 @@ export const useTodayShortcuts = ({ onNewHabit, onHelp }: UseTodayShortcutsOptio
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.defaultPrevented) return;
+      // Ctrl+/ (⌘/ on Apple): the common "show shortcuts" combo, even while typing
+      if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key === "/") {
+        if (event.repeat || hasOpenOverlay()) return;
+        event.preventDefault();
+        onHelp();
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.shiftKey && event.key !== "?") return;
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
       const action = KEY_ACTIONS[key];

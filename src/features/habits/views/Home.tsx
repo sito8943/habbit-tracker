@@ -12,7 +12,12 @@ import {
   SelectedHabitCard,
   ShortcutsDialog,
 } from "@/features/habits/components";
-import { useTodayShortcuts, useTodayView } from "@/features/habits/hooks";
+import {
+  HELP_COMBO,
+  HELP_KEYSHORTCUTS,
+  useTodayShortcuts,
+  useTodayView,
+} from "@/features/habits/hooks";
 import "./styles.css";
 
 /** Today: the week strip and progress on top, habits on the left, the picked habit on the right */
@@ -49,6 +54,8 @@ const Home = () => {
           color="secondary"
           className="today__shortcuts"
           aria-label={t("shortcuts.button")}
+          aria-keyshortcuts={HELP_KEYSHORTCUTS}
+          title={`${t("shortcuts.button")} (${HELP_COMBO})`}
           onClick={openHelp}
         >
           <FontAwesomeIcon icon={faKeyboard} />

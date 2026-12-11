@@ -162,6 +162,21 @@ describe("Today keyboard shortcuts", () => {
     expect(within(dialog).getByLabelText("Name")).toBeInTheDocument();
   });
 
+  it.each([
+    ["Ctrl", { ctrlKey: true }],
+    ["⌘", { metaKey: true }],
+  ])("opens the help dialog with %s+/, even while typing", async (_, modifier) => {
+    renderHome();
+    await ready();
+    const field = document.createElement("input");
+    document.body.appendChild(field);
+    field.focus();
+
+    press("/", modifier, field);
+    expect(await screen.findByRole("dialog", { name: "Keyboard shortcuts" })).toBeInTheDocument();
+    field.remove();
+  });
+
   it("opens the help dialog with ? and from its button", async () => {
     renderHome();
     await ready();

@@ -32,6 +32,15 @@ export const NO_REPEAT_ACTIONS: readonly ShortcutAction[] = [
   ShortcutAction.Help,
 ];
 
+/** Apple keyboards use ⌘ where the others use Ctrl */
+const IS_APPLE = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent);
+
+/** The usual "show shortcuts" combo (Google apps, Slack, Notion), shown next to `?` */
+export const HELP_COMBO = IS_APPLE ? "⌘ /" : "Ctrl /";
+
+/** `aria-keyshortcuts` of the help button */
+export const HELP_KEYSHORTCUTS = `Shift+? ${IS_APPLE ? "Meta" : "Control"}+/`;
+
 /** What the help dialog lists: shown keys and the label under `shortcuts.*` */
 export const SHORTCUT_LIST: readonly ShortcutDefinition[] = [
   { keys: ["N"], label: "new" },
@@ -39,7 +48,7 @@ export const SHORTCUT_LIST: readonly ShortcutDefinition[] = [
   { keys: ["K", "↑"], label: "previous" },
   { keys: ["Space", "X"], label: "toggle" },
   { keys: ["Enter"], label: "details" },
-  { keys: ["?"], label: "help" },
+  { keys: ["?", HELP_COMBO], label: "help" },
 ];
 
 export const ROW_SELECTOR = ".habit-row";
