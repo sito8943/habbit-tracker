@@ -8,6 +8,7 @@ import {
   useUpdateCategoryMutation,
 } from "@/features/categories/entities";
 import type { CreateCategoryInput, UpdateCategoryInput } from "@/features/categories/entities";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { getConflictUpdatedAt, isSyncConflictError } from "@/shared/lib/api";
 import { mergeErrors } from "@/features/habits/providers/Habits/utils";
 import type { CategoriesContextType, CategoriesProviderProps } from "./types";
@@ -16,6 +17,7 @@ import { CategoriesContext } from "./useCategoriesContext";
 export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
   const { t } = useTranslation("categories");
   const toast = useToast();
+  const track = useTrackFeature();
   const categoriesQuery = useCategoriesQuery();
   const {
     mutate: createCategory,
@@ -37,15 +39,23 @@ export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
 
   const addCategory = useCallback(
     (input: CreateCategoryInput, onDone?: () => void) => {
-      createCategory(input, { onSuccess: onDone });
+      createCategory(input, {
+        onSuccess: () => {
+          track("category.create");
+          onDone?.();
+        },
+      });
     },
-    [createCategory]
+    [createCategory, track]
   );
 
   const updateCategory = useCallback(
     (input: UpdateCategoryInput, onDone?: () => void, onConflict?: (updatedAt: string) => void) => {
       editCategory(input, {
-        onSuccess: onDone,
+        onSuccess: () => {
+          track("category.update");
+          onDone?.();
+        },
         onError: (error) => {
           if (!isSyncConflictError(error)) return;
           // The dialog stays open to review a change; a category deleted elsewhere is gone, so close
@@ -62,14 +72,19 @@ export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
         },
       });
     },
-    [editCategory, t, toast]
+    [editCategory, t, toast, track]
   );
 
   const deleteCategory = useCallback(
     (id: number, onDeleted?: () => void) => {
-      removeCategory(id, { onSuccess: onDeleted });
+      removeCategory(id, {
+        onSuccess: () => {
+          track("category.delete");
+          onDeleted?.();
+        },
+      });
     },
-    [removeCategory]
+    [removeCategory, track]
   );
 
   const clearSaveError = useCallback(() => {

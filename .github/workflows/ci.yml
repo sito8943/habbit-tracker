@@ -14,6 +14,8 @@ permissions:
 env:
   VITE_AUTH_URL: ${{ secrets.VITE_AUTH_URL }}
   VITE_API_URL: ${{ secrets.VITE_API_URL }}
+  VITE_USAGE_URL: ${{ secrets.VITE_USAGE_URL }}
+  VITE_USAGE_KEY: ${{ secrets.VITE_USAGE_KEY }}
   FIREBASE_PROJECT_ID: sitonotas
   FIREBASE_SITE: sito-focus-habit
 

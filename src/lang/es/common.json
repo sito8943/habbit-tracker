@@ -103,5 +103,20 @@
   "toast": {
     "label": "Notificaciones",
     "close": "Cerrar notificación"
+  },
+  "privacy": {
+    "notice": {
+      "title": "Estadísticas de uso anónimas",
+      "body": "¿Nos permites contar qué funciones de Focus Habit se usan y en qué día? Nunca recibimos quién eres, tu cuenta, dispositivo, dirección IP ni tus hábitos. Puedes cambiarlo luego en Ajustes.",
+      "accept": "Permitir",
+      "decline": "No permitir"
+    },
+    "settings": {
+      "title": "Privacidad",
+      "hint": "Recuentos anónimos de qué funciones se usan y en qué día. No se envía usuario, cuenta, dispositivo, IP ni contenido, y los recuentos van a nuestro propio servicio.",
+      "label": "Estadísticas de uso anónimas",
+      "allowed": "Permitir",
+      "declined": "No permitir"
+    }
   }
 }

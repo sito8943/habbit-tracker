@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { getMonthDays, today } from "@/features/habits/utils/habits";
@@ -15,6 +16,7 @@ export const useCalendarMonth = ({
   const { t, i18n } = useTranslation("calendar");
   const { habits, logs, selectedDate, selectDate } = useHabitsContext();
   const { weekStart } = useWeekStart();
+  const track = useTrackFeature();
 
   const schedules = useMemo(
     () => createSchedules(habits, logs, weekStart),
@@ -34,5 +36,13 @@ export const useCalendarMonth = ({
     );
   }, [year, month, schedules, selectedDate, t, i18n.resolvedLanguage]);
 
-  return { leadingBlanks: getLeadingBlanks(year, month, weekStart), days, onPick: selectDate };
+  const onPick = useCallback(
+    (date: string) => {
+      selectDate(date);
+      track("calendar.select_day");
+    },
+    [selectDate, track]
+  );
+
+  return { leadingBlanks: getLeadingBlanks(year, month, weekStart), days, onPick };
 };

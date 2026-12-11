@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { getWeekdaysFrom, getWeekDays, parseDate, today } from "@/features/habits/utils/habits";
@@ -13,6 +14,7 @@ export const useDayStrip = (): UseDayStripResult => {
   const { t, i18n } = useTranslation("habits");
   const { habits, logs, selectedDate, selectDate } = useHabitsContext();
   const { weekStart } = useWeekStart();
+  const track = useTrackFeature();
 
   const schedules = useMemo(
     () => createSchedules(habits, logs, weekStart),
@@ -37,5 +39,13 @@ export const useDayStrip = (): UseDayStripResult => {
     });
   }, [schedules, selectedDate, weekStart, t, i18n.resolvedLanguage]);
 
-  return { days, onPick: selectDate };
+  const onPick = useCallback(
+    (date: string) => {
+      selectDate(date);
+      track("today.select_day");
+    },
+    [selectDate, track]
+  );
+
+  return { days, onPick };
 };

@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { addDays, today } from "@/features/habits/utils/habits";
@@ -18,11 +19,13 @@ import { getHeatLevel } from "./utils";
 export const useProgressSummary = (columns: number): UseProgressSummaryResult => {
   const { habits, logs, selectedDate } = useHabitsContext();
   const { weekStart } = useWeekStart();
+  const track = useTrackFeature();
   const [expanded, setExpanded] = useState(true);
 
   const toggleExpanded = useCallback(() => {
     setExpanded((current) => !current);
-  }, []);
+    track("today.toggle_progress_summary");
+  }, [track]);
 
   const schedules = useMemo(
     () => createSchedules(habits, logs, weekStart),

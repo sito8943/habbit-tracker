@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, IconButton } from "@/shared/components/Button";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import {
   DayCelebration,
   DayStrip,
@@ -26,9 +27,13 @@ const Home = () => {
   const { greeting, dateLabel, isToday, backToToday, isEmpty } = useTodayView();
 
   const [newOpen, setNewOpen] = useState(false);
+  const track = useTrackFeature();
   const [helpOpen, setHelpOpen] = useState(false);
   const openNew = useCallback(() => setNewOpen(true), []);
-  const openHelp = useCallback(() => setHelpOpen(true), []);
+  const openHelp = useCallback(() => {
+    setHelpOpen(true);
+    track("shortcuts.open_help");
+  }, [track]);
   useTodayShortcuts({ onNewHabit: openNew, onHelp: openHelp });
 
   return (

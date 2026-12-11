@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { getHabitRoute } from "@/shared/utils/routes";
 import {
   CARD_TOGGLE_SELECTOR,
@@ -27,6 +28,7 @@ import {
  */
 export const useTodayShortcuts = ({ onNewHabit, onHelp }: UseTodayShortcutsOptions): void => {
   const navigate = useNavigate();
+  const track = useTrackFeature();
 
   useEffect(() => {
     // Space on a button clicks it on key up: swallow that one too once Today handled the key down
@@ -44,6 +46,7 @@ export const useTodayShortcuts = ({ onNewHabit, onHelp }: UseTodayShortcutsOptio
         if (event.repeat || hasOpenOverlay()) return;
         event.preventDefault();
         onHelp();
+        track("shortcuts.use");
         return;
       }
       if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -92,6 +95,7 @@ export const useTodayShortcuts = ({ onNewHabit, onHelp }: UseTodayShortcutsOptio
         }
       }
       event.preventDefault();
+      track("shortcuts.use");
     };
 
     const onKeyUp = (event: KeyboardEvent) => {
@@ -106,5 +110,5 @@ export const useTodayShortcuts = ({ onNewHabit, onHelp }: UseTodayShortcutsOptio
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [navigate, onNewHabit, onHelp]);
+  }, [navigate, onNewHabit, onHelp, track]);
 };

@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDataScope } from "@/features/auth/hooks";
 import { queryKeys } from "@/shared/lib/query/queryKeys";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useBackupClient } from "@/features/backup/entities/useBackupClient";
 import type { BackupData, BackupError } from "@/features/backup/models/types";
 import { parseBackup } from "@/features/backup/utils/backup";
@@ -14,6 +15,7 @@ export const useImportBackup = () => {
   const scope = useDataScope();
   const client = useBackupClient();
   const queryClient = useQueryClient();
+  const track = useTrackFeature();
   const [pending, setPending] = useState<BackupData | null>(null);
   const [fileError, setFileError] = useState<BackupError | null>(null);
   const [imported, setImported] = useState<ImportCounts | null>(null);
@@ -63,10 +65,11 @@ export const useImportBackup = () => {
     mutation.mutate(data, {
       onSuccess: () => {
         setImported(countBackup(data));
+        track("data.import");
         setPending(null);
       },
     });
-  }, [mutation, pending]);
+  }, [mutation, pending, track]);
 
   const state: ImportBackupState = {
     pending,

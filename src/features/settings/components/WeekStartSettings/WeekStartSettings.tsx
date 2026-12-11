@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { WeekStart } from "@/features/habits/models";
 import { OptionGroup } from "@/features/settings/components/OptionGroup";
 import { SettingsSection } from "@/features/settings/components/SettingsSection";
@@ -8,6 +9,7 @@ import { useWeekStart } from "@/features/settings/providers/WeekStart";
 const WeekStartSettings = () => {
   const { t } = useTranslation();
   const { weekStart, setWeekStart } = useWeekStart();
+  const track = useTrackFeature();
 
   const options: { value: WeekStart; label: string }[] = [
     { value: WeekStart.Sunday, label: t("settings.weekStart.sunday") },
@@ -20,7 +22,10 @@ const WeekStartSettings = () => {
         label={t("settings.weekStart.label")}
         options={options}
         value={weekStart}
-        onChange={setWeekStart}
+        onChange={(next) => {
+          setWeekStart(next);
+          track("settings.change_week_start");
+        }}
       />
     </SettingsSection>
   );

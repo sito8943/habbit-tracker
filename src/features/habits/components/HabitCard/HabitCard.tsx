@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { HabitTile } from "@/features/habits/components/HabitTile";
 import { IconButton } from "@/shared/components/Button";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { getHabitRoute } from "@/shared/utils/routes";
 import type { HabitCardProps } from "./types";
 import "./styles.css";
@@ -23,6 +24,7 @@ import "./styles.css";
 const HabitCard = ({ habit, other, disabled, onSelect, onToggle }: HabitCardProps) => {
   const { t } = useTranslation("habits");
   const navigate = useNavigate();
+  const track = useTrackFeature();
 
   return (
     <li
@@ -79,7 +81,10 @@ const HabitCard = ({ habit, other, disabled, onSelect, onToggle }: HabitCardProp
         className="habit-card__details"
         aria-label={t("list.openDetails", { name: habit.name })}
         title={t("selected.openDetails")}
-        onClick={() => navigate(getHabitRoute(habit.id))}
+        onClick={() => {
+          navigate(getHabitRoute(habit.id));
+          track("habit.open_detail");
+        }}
       >
         <FontAwesomeIcon icon={faChartColumn} />
       </IconButton>

@@ -43,6 +43,7 @@ export const SIGN_OUT_ITEM: SidebarItem = {
   labelKey: "account.signOut",
   icon: faArrowRightFromBracket,
   route: AppRoute.SignOut,
+  feature: "auth.sign_out",
 };
 
 /** A guest leaves guest mode through the same route (the habits stay in this browser) */
@@ -51,4 +52,5 @@ export const SIGN_IN_ITEM: SidebarItem = {
   labelKey: "account.signIn",
   icon: faArrowRightToBracket,
   route: AppRoute.SignOut,
+  feature: "auth.sign_in_from_guest",
 };

@@ -2,6 +2,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 import { isHttpError } from "@sito/app-core";
+import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useApiManager } from "@/shared/providers/Api";
 import { AppRoute } from "@/shared/utils/routes";
 import { getAuthErrorMessage } from "@/features/auth/utils";
@@ -14,6 +15,7 @@ const INITIAL_VALUES: UpdatePasswordFormValues = { password: "", confirmPassword
 export const useUpdatePassword = () => {
   const { t } = useTranslation("auth");
   const { user } = useApiManager();
+  const track = useTrackFeature();
   const navigate = useNavigate();
   const { hash, search } = useLocation();
   const [values, setValues] = useState(INITIAL_VALUES);
@@ -51,6 +53,7 @@ export const useUpdatePassword = () => {
     try {
       await user.resetPassword(request);
       setIsDone(true);
+      track("auth.update_password");
     } catch (error) {
       setFormError(
         isHttpError(error, 401) ? t("errors.invalidRecoveryLink") : getAuthErrorMessage(error, t)
