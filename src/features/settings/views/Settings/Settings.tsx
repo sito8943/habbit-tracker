@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import {
+  AboutSettings,
   AccountSettings,
   AppearanceSettings,
   LanguageSettings,
@@ -7,7 +8,7 @@ import {
 } from "@/features/settings/components";
 import "./styles.css";
 
-/** Settings: account, appearance, language and first day of the week */
+/** Settings: account, appearance, language first day of the week and about */
 const Settings = () => {
   const { t } = useTranslation();
 
@@ -18,6 +19,7 @@ const Settings = () => {
       <AppearanceSettings />
       <LanguageSettings />
       <WeekStartSettings />
+      <AboutSettings />
     </div>
   );
 };

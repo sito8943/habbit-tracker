@@ -1,0 +1,17 @@
+@reference "@/index.css";
+
+.about-settings__version {
+  @apply m-0 font-medium;
+}
+
+.about-settings__links {
+  @apply m-0 flex list-none flex-col gap-2 p-0;
+}
+
+.about-settings__link {
+  @apply inline-flex items-center gap-2 rounded text-primary underline-offset-2 hover:underline;
+}
+
+.about-settings__credit {
+  @apply m-0 text-xs text-on-surface-variant;
+}

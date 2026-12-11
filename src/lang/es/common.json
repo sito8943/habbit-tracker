@@ -54,6 +54,14 @@
     "language": {
       "title": "Idioma",
       "label": "Idioma"
+    },
+    "about": {
+      "title": "Acerca de",
+      "version": "Focus Habit {{version}}",
+      "source": "Código fuente",
+      "feedback": "Comentarios e incidencias",
+      "iconCredit": "Iconos: Font Awesome Free (CC BY 4.0)",
+      "fontsCredit": "Fuentes: Bebas Neue y Roboto (SIL OFL)"
     }
   }
 }
