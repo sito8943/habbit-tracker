@@ -24,12 +24,17 @@ export const useHabitDialog = ({
     [categories, spanish]
   );
   const [values, setValues] = useState<HabitFormValues>(() => getInitialValues(habit));
+  // `updatedAt` the form values come from; moves only when a conflict is reported, never on refetch
+  const [baseUpdatedAt, setBaseUpdatedAt] = useState(habit?.updatedAt);
   const [wasOpen, setWasOpen] = useState(open);
 
   // Start from the habit's values (or blank) every time the dialog opens
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) setValues(getInitialValues(habit));
+    if (open) {
+      setValues(getInitialValues(habit));
+      setBaseUpdatedAt(habit?.updatedAt);
+    }
   }
 
   useEffect(() => {
@@ -60,9 +65,14 @@ export const useHabitDialog = ({
 
   const onSubmit = useCallback(() => {
     if (!fields || isSaving) return;
-    if (habit) updateHabit({ habit, fields }, onClose);
-    else addHabit(fields, onClose);
-  }, [addHabit, fields, habit, isSaving, onClose, updateHabit]);
+    if (habit) {
+      updateHabit(
+        { habit, fields, baseUpdatedAt: baseUpdatedAt ?? habit.updatedAt },
+        onClose,
+        setBaseUpdatedAt
+      );
+    } else addHabit(fields, onClose);
+  }, [addHabit, baseUpdatedAt, fields, habit, isSaving, onClose, updateHabit]);
 
   return {
     values: { ...values, categoryId: isLoadingCategories ? values.categoryId : knownCategoryId },

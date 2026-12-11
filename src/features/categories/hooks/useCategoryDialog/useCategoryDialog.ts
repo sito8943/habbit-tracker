@@ -24,12 +24,17 @@ export const useCategoryDialog = ({
   const [values, setValues] = useState<CategoryFormValues>(() =>
     getInitialValues(category, spanish)
   );
+  // `updatedAt` the form values come from; moves only when a conflict is reported, never on refetch
+  const [baseUpdatedAt, setBaseUpdatedAt] = useState(category?.updatedAt);
   const [wasOpen, setWasOpen] = useState(open);
 
   // Start from the category's values (or blank) every time the dialog opens
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) setValues(getInitialValues(category, spanish));
+    if (open) {
+      setValues(getInitialValues(category, spanish));
+      setBaseUpdatedAt(category?.updatedAt);
+    }
   }
 
   useEffect(() => {
@@ -41,9 +46,14 @@ export const useCategoryDialog = ({
 
   const onSubmit = useCallback(() => {
     if (!fields || isSaving) return;
-    if (category) updateCategory({ category, fields }, onClose);
-    else addCategory(fields, onClose);
-  }, [addCategory, category, fields, isSaving, onClose, updateCategory]);
+    if (category) {
+      updateCategory(
+        { category, fields, baseUpdatedAt: baseUpdatedAt ?? category.updatedAt },
+        onClose,
+        setBaseUpdatedAt
+      );
+    } else addCategory(fields, onClose);
+  }, [addCategory, baseUpdatedAt, category, fields, isSaving, onClose, updateCategory]);
 
   return {
     values,

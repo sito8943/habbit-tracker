@@ -201,8 +201,8 @@ describe("HabitDialog", () => {
       ]);
     });
 
-    it("prefills the icon, changes it and clears it with the default", async () => {
-      const { requests, state, onClose } = renderEdit({ icon: "book-open" });
+    it("prefills the icon and changes it", async () => {
+      const { state, onClose } = renderEdit({ icon: "book-open" });
 
       expect(await screen.findByRole("radio", { name: "book open" })).toHaveAttribute(
         "aria-checked",
@@ -212,9 +212,12 @@ describe("HabitDialog", () => {
       fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
       await waitFor(() => expect(onClose).toHaveBeenCalled());
       expect(state.habits[0].icon).toBe("brain");
+    });
 
-      onClose.mockClear();
-      fireEvent.click(screen.getByRole("radio", { name: "No icon, use the initial" }));
+    it("clears the icon with the default", async () => {
+      const { requests, state, onClose } = renderEdit({ icon: "book-open" });
+
+      fireEvent.click(await screen.findByRole("radio", { name: "No icon, use the initial" }));
       fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
       await waitFor(() => expect(onClose).toHaveBeenCalled());
       const patches = requests.filter((request) => request.method === "PATCH");

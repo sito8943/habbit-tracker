@@ -133,6 +133,7 @@ describe("CategoriesClient", () => {
 
     await createClient(fetchFn).updateCategory({
       category,
+      baseUpdatedAt: category.updatedAt,
       fields: { name: "Gym", color: "#2ecc71" },
     });
 
@@ -148,6 +149,7 @@ describe("CategoriesClient", () => {
       icon: "dumbbell",
       prefabKey: null,
       extra: "keep me",
+      baseUpdatedAt: category.updatedAt,
     });
   });
 
@@ -157,6 +159,7 @@ describe("CategoriesClient", () => {
 
     await createClient(fetchFn).updateCategory({
       category,
+      baseUpdatedAt: category.updatedAt,
       fields: { name: "Health", color: "#e74c3c" },
     });
 

@@ -18,6 +18,8 @@ export type CreateCategoryInput = CategoryFields;
 export type UpdateCategoryInput = {
   category: Category;
   fields: Pick<CategoryFields, "name" | "color">;
+  /** `updatedAt` of the row the form was opened with (not the live one); sent as `baseUpdatedAt` */
+  baseUpdatedAt: string;
 };
 
 /** Create body of POST /categories/batch (server fields excluded) */
@@ -30,6 +32,8 @@ export type CategoryUpdatePayload = Omit<
 > & {
   /** null clears it (the server replaces the whole row) */
   prefabKey?: string | null;
+  /** `updatedAt` of the row the form was opened with; the server answers 409 when it changed since */
+  baseUpdatedAt: string;
 };
 
 export interface CategoriesClientContract {

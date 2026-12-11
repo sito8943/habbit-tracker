@@ -116,3 +116,23 @@ describe("log utils", () => {
     expect(findLogId(logs, 2, "2026-03-15")).toBeUndefined();
   });
 });
+
+describe("LogsClient unmark of a missing log", () => {
+  it("treats a 404 on DELETE as already unmarked", async () => {
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(jsonResponse(404, { message: "Unknown log id" }));
+
+    await expect(
+      createClient(fetchFn).toggleLog({ habitId: 1, date: "2026-03-06", existingLogId: 9 })
+    ).resolves.toBeNull();
+  });
+
+  it("still fails on other errors", async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(500, { message: "Boom" }));
+
+    await expect(
+      createClient(fetchFn).toggleLog({ habitId: 1, date: "2026-03-06", existingLogId: 9 })
+    ).rejects.toThrow();
+  });
+});

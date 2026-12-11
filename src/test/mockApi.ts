@@ -98,6 +98,24 @@ export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
     });
   };
 
+  /**
+   * The server's optimistic concurrency rule for PATCH batches: an item with `baseUpdatedAt`
+   * conflicts when its stored row is soft-deleted or has another updatedAt
+   * @returns the 409 response (nothing is written), or null when every item may be written
+   */
+  const findConflict = (
+    stored: { id: number; updatedAt: string; deletedAt?: string }[],
+    rows: Record<string, unknown>[]
+  ): Response | null => {
+    const conflicts = rows.flatMap((row) => {
+      const current = stored.find((item) => item.id === row.id);
+      if (!current || typeof row.baseUpdatedAt !== "string") return [];
+      const stale = current.deletedAt !== undefined || current.updatedAt !== row.baseUpdatedAt;
+      return stale ? [current] : [];
+    });
+    return conflicts.length > 0 ? jsonResponse(409, { message: "Conflict", conflicts }) : null;
+  };
+
   const handle = (request: MockApiRequest): Response => {
     const { method, path, query, body } = request;
 
@@ -130,13 +148,17 @@ export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
       if (rows.some((row) => !isValidCategory(row))) {
         return jsonResponse(400, { message: "Invalid category" });
       }
+      const conflict = findConflict(state.categories, rows);
+      if (conflict) return conflict;
       const updated = rows.map((row) => {
         const index = state.categories.findIndex((category) => category.id === row.id);
         if (index < 0) return null;
         const known = state.categories[index];
         // The row is replaced: fields the body leaves out (or sends as null) are cleared
+        const fields = { ...row };
+        delete fields.baseUpdatedAt;
         const replaced = {
-          ...(row as unknown as Category),
+          ...(fields as unknown as Category),
           clientId: known.clientId,
           createdAt: known.createdAt,
           deletedAt: known.deletedAt,
@@ -183,14 +205,18 @@ export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
     }
 
     if (method === "PATCH" && path === "/habits/batch") {
+      const conflict = findConflict(state.habits, asArray(body));
+      if (conflict) return conflict;
       const rows = asArray(body).map((row) => {
         const index = state.habits.findIndex((habit) => habit.id === row.id);
         if (index < 0) return null;
         const known = state.habits[index];
         // The row is replaced: fields the body leaves out are cleared; clientId and
         // server timestamps are kept
+        const fields = { ...row };
+        delete fields.baseUpdatedAt;
         const replaced = {
-          ...(row as unknown as Habit),
+          ...(fields as unknown as Habit),
           clientId: known.clientId,
           createdAt: known.createdAt,
           deletedAt: known.deletedAt,
@@ -250,6 +276,12 @@ export const createMockApi = (seed: MockApiSeed = {}): MockApi => {
           if (ids.includes(log.habitId)) log.deletedAt = stamp;
         });
       } else {
+        // Unmarking a day that is already gone (deleted on another device) is a 404
+        const gone = ids.some((id) => {
+          const log = state.logs.find((item) => item.id === id);
+          return !log || log.deletedAt !== undefined;
+        });
+        if (gone) return jsonResponse(404, { message: "Unknown log id" });
         state.logs.forEach((log) => {
           if (ids.includes(log.id)) log.deletedAt = stamp;
         });

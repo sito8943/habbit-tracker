@@ -80,6 +80,7 @@ export const buildCreateHabitPayload = (
 export const buildUpdateHabitPayload = ({
   habit,
   fields,
+  baseUpdatedAt,
 }: UpdateHabitInput): HabitUpdatePayload => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { createdAt, updatedAt, deletedAt, goal, time, endDate, categoryId, icon, ...kept } = habit;
@@ -95,5 +96,6 @@ export const buildUpdateHabitPayload = ({
     time: fields.time,
     endDate: fields.endDate ?? null,
     categoryId: fields.categoryId ?? null,
+    baseUpdatedAt,
   };
 };

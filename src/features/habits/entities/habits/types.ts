@@ -29,6 +29,8 @@ export type CreateHabitInput = HabitFields;
 export type UpdateHabitInput = {
   habit: Habit;
   fields: HabitFields;
+  /** `updatedAt` of the row the form was opened with (not the live one); sent as `baseUpdatedAt` */
+  baseUpdatedAt: string;
 };
 
 /** Create body of POST /habits/batch (server fields excluded) */
@@ -43,6 +45,8 @@ export type HabitUpdatePayload = Omit<
   icon: string | null;
   /** null clears the category: PATCH replaces the whole row */
   categoryId: number | null;
+  /** `updatedAt` of the row the form was opened with; the server answers 409 when it changed since */
+  baseUpdatedAt: string;
 };
 
 export interface HabitsClientContract {

@@ -78,10 +78,17 @@ export const buildCreateCategoryPayload = (
 export const buildUpdateCategoryPayload = ({
   category,
   fields,
+  baseUpdatedAt,
 }: UpdateCategoryInput): CategoryUpdatePayload => {
   const valid = buildCategoryFields({ ...fields, prefabKey: category.prefabKey });
   if (!valid) throw new Error("Invalid category");
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { createdAt, updatedAt, deletedAt, ...kept } = category;
-  return { ...kept, name: valid.name, color: valid.color, prefabKey: valid.prefabKey ?? null };
+  return {
+    ...kept,
+    name: valid.name,
+    color: valid.color,
+    prefabKey: valid.prefabKey ?? null,
+    baseUpdatedAt,
+  };
 };

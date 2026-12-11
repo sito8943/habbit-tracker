@@ -303,5 +303,9 @@
     "toggle": "Marcar hecho (recaída en hábitos a dejar)",
     "details": "Abrir detalles",
     "help": "Mostrar esta ayuda"
+  },
+  "conflict": {
+    "changed": "Este hábito cambió en otro dispositivo. Revísalo y guarda de nuevo.",
+    "deleted": "Este hábito se eliminó en otro dispositivo."
   }
 }

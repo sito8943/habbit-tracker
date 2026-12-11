@@ -49,6 +49,7 @@ describe("GuestHabitsClient", () => {
 
     await client.updateHabit({
       habit,
+      baseUpdatedAt: habit.updatedAt,
       fields: {
         name: "Read more",
         color: "#e74c3c",

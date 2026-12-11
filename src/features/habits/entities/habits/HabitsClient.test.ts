@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { ApiValidationError } from "@/shared/lib/api";
+import { ApiValidationError, SyncConflictError } from "@/shared/lib/api";
 import { HttpClient } from "@sito/app-core";
 import { jsonResponse } from "@/test/http";
 import { today } from "@/features/habits/utils/habits";
 import { HabitsClient } from "./HabitsClient";
+import { parseHabit } from "./utils";
 import type { Habit } from "@/features/habits/models";
 
 const DAILY = { kind: "build", frequency: "daily", frequencyValue: 0 } as const;
@@ -157,6 +158,7 @@ describe("HabitsClient", () => {
 
     await createClient(fetchFn).updateHabit({
       habit,
+      baseUpdatedAt: habit.updatedAt,
       fields: {
         name: "New",
         color: "#e74c3c",
@@ -184,6 +186,7 @@ describe("HabitsClient", () => {
         startDate: "2026-01-01",
         endDate: null,
         categoryId: 3,
+        baseUpdatedAt: "2026-01-01T00:00:00.000000Z",
       },
     ]);
   });
@@ -205,5 +208,33 @@ describe("HabitsClient", () => {
     expect(String(url)).toBe("http://api.test/habits");
     expect(init?.method).toBe("DELETE");
     expect(JSON.parse(String(init?.body))).toEqual([1, 2]);
+  });
+});
+
+describe("HabitsClient conflicts", () => {
+  it("turns a 409 with conflicts into a typed SyncConflictError", async () => {
+    const current = habitRow(5, { deletedAt: "2026-02-01T00:00:00.000000Z" });
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(jsonResponse(409, { message: "Conflict", conflicts: [current] }));
+    const habit = parseHabit(habitRow(5));
+
+    const error = await createClient(fetchFn)
+      .updateHabit({
+        habit,
+        baseUpdatedAt: habit.updatedAt,
+        fields: {
+          name: "New",
+          color: "#e74c3c",
+          kind: "build",
+          frequency: "daily",
+          frequencyValue: 1,
+        },
+      })
+      .catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(SyncConflictError);
+    expect((error as SyncConflictError).deleted).toBe(true);
+    expect((error as SyncConflictError).conflicts).toEqual([current]);
   });
 });
