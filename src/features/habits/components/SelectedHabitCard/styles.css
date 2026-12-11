@@ -50,5 +50,5 @@
 }
 
 .selected-habit__delete {
-  @apply shrink-0;
+  @apply w-full justify-center gap-2;
 }

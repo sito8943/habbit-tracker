@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button as SitoButton } from "@sito/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { Button, IconButton } from "@/shared/components/Button";
+import { Button } from "@/shared/components/Button";
 import { getHabitRoute } from "@/shared/utils/routes";
 import { useSelectedHabit } from "@/features/habits/hooks";
 import { HabitTile } from "@/features/habits/components/HabitTile";
@@ -23,15 +23,6 @@ const SelectedHabitCard = () => {
           <h2 className="selected-habit__name">{habit.name}</h2>
           <p className="selected-habit__frequency">{habit.frequencyLabel}</p>
         </div>
-        <IconButton
-          color="error"
-          className="selected-habit__delete"
-          aria-label={isDeletingHabit ? t("actions.deleting") : t("selected.delete")}
-          disabled={isSyncing}
-          onClick={onDelete}
-        >
-          <FontAwesomeIcon icon={faTrash} />
-        </IconButton>
       </div>
       <dl className="selected-habit__stats">
         <div className="selected-habit__stat">
@@ -67,6 +58,16 @@ const SelectedHabitCard = () => {
           <FontAwesomeIcon icon={faChartColumn} />
           {t("selected.openDetails")}
         </SitoButton>
+        <Button
+          variant="outlined"
+          color="error"
+          className="selected-habit__delete"
+          disabled={isSyncing}
+          onClick={onDelete}
+        >
+          <FontAwesomeIcon icon={faTrash} />
+          {isDeletingHabit ? t("actions.deleting") : t("selected.delete")}
+        </Button>
       </div>
     </aside>
   );
