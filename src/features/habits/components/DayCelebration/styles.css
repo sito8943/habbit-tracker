@@ -1,0 +1,91 @@
+@reference "@/index.css";
+
+/* Above the FAB and content, below dialogs (z-50); lets every pointer event through */
+.day-celebration {
+  @apply pointer-events-none fixed inset-0 z-40 flex items-center justify-center;
+}
+
+.day-celebration__confetti {
+  @apply absolute inset-0 overflow-hidden;
+}
+
+/* Burst from 42% of the height, same as mobile */
+.day-celebration__piece {
+  @apply absolute left-1/2 rounded-xs opacity-0;
+  top: 42%;
+  width: var(--size);
+  height: calc(var(--size) / 2);
+  background-color: var(--piece-color);
+  animation: day-celebration-burst 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.day-celebration__card {
+  @apply flex flex-col items-center gap-1 rounded-2xl bg-surface px-8 py-6 text-center shadow-8;
+  animation: day-celebration-card 2.2s ease-out both;
+}
+
+.day-celebration__title {
+  @apply m-0 font-display text-4xl text-tertiary;
+}
+
+.day-celebration__message {
+  @apply m-0 text-sm text-on-surface-variant;
+}
+
+@keyframes day-celebration-burst {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+
+  to {
+    opacity: 0.2;
+    transform: translate(var(--x), calc(var(--y) + 30vh)) rotate(var(--spin));
+  }
+}
+
+/* Scale and fade in, hold, fade out (total 2.2 s = CELEBRATION_DURATION_MS) */
+@keyframes day-celebration-card {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  14% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* No motion: just the message, fading in and out */
+@media (prefers-reduced-motion: reduce) {
+  .day-celebration__confetti {
+    @apply hidden;
+  }
+
+  .day-celebration__card {
+    animation-name: day-celebration-fade;
+  }
+
+  @keyframes day-celebration-fade {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    14%,
+    86% {
+      opacity: 1;
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/Button";
 import {
+  DayCelebration,
   DayStrip,
   HabitList,
   NewHabitFab,
@@ -49,6 +50,7 @@ const Home = () => {
         )}
       </div>
       <NewHabitFab />
+      <DayCelebration />
     </div>
   );
 };

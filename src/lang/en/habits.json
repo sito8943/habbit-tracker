@@ -72,6 +72,10 @@
       "teal": "Teal"
     }
   },
+  "celebration": {
+    "title": "Good job!",
+    "message": "Every habit done today."
+  },
   "today": {
     "greeting": {
       "morning": "Good morning",
