@@ -6,7 +6,7 @@
     "close": "Close",
     "deleting": "Deleting..."
   },
-  "empty": "No categories yet. Add one with the button above or pick a suggestion.",
+  "empty": "No categories yet. Add one with the New category button or pick a suggestion.",
   "list": {
     "ariaLabel": "Categories",
     "habitCount_one": "{{count}} habit",

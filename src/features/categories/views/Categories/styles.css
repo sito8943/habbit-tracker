@@ -1,7 +1,7 @@
 @reference "@/index.css";
 
 .categories-view {
-  @apply flex max-w-2xl flex-col gap-6 pb-12;
+  @apply flex max-w-2xl flex-col gap-6 pb-28;
 }
 
 .categories-view__header {
@@ -14,10 +14,6 @@
 
 .categories-view__title {
   @apply m-0 text-5xl leading-none;
-}
-
-.categories-view__new {
-  @apply gap-2;
 }
 
 .categories-view__list {

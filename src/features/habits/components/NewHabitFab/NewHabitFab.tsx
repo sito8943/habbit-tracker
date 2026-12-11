@@ -1,25 +1,18 @@
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/shared/components/Button";
-import type { NewHabitFabProps } from "./types";
-import "./styles.css";
+import { Fab } from "@/shared/components/Fab";
+import { HabitDialog } from "@/features/habits/components/HabitDialog";
 
-/** Floating button that opens the new habit dialog; icon only on narrow screens */
-const NewHabitFab = ({ onClick }: NewHabitFabProps) => {
+/** Floating button plus the new habit dialog it opens; used by Today and Calendar */
+const NewHabitFab = () => {
   const { t } = useTranslation("habits");
+  const [open, setOpen] = useState(false);
 
   return (
-    <Button
-      variant="filled"
-      color="primary"
-      className="new-habit-fab"
-      aria-label={t("fab.label")}
-      onClick={onClick}
-    >
-      <FontAwesomeIcon icon={faPlus} />
-      <span className="new-habit-fab__label">{t("fab.label")}</span>
-    </Button>
+    <>
+      <Fab label={t("fab.label")} onClick={() => setOpen(true)} />
+      <HabitDialog open={open} onClose={() => setOpen(false)} />
+    </>
   );
 };
 

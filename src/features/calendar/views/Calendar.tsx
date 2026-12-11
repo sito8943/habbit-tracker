@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
 import { Button, IconButton } from "@/shared/components/Button";
 import { DayPanel, MonthGrid } from "@/features/calendar/components";
+import { NewHabitFab } from "@/features/habits/components";
 import { useCalendarView } from "@/features/calendar/hooks";
 import "./styles.css";
 
@@ -39,6 +40,7 @@ const Calendar = () => {
       <div className="calendar-view__side">
         <DayPanel />
       </div>
+      <NewHabitFab />
     </div>
   );
 };

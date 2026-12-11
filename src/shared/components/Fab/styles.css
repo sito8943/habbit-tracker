@@ -1,7 +1,7 @@
 @reference "@/index.css";
 
 /* Above the content (z-30) and the drawer's topbar, below the dialogs (z-50) */
-.new-habit-fab {
+.fab {
   @apply fixed right-5 bottom-5 z-30 size-14 justify-center gap-2 rounded-full p-0 text-base font-medium shadow-8 transition-[background-color,box-shadow,transform] duration-200 ease-out sm:w-auto sm:rounded-2xl sm:px-5 md:right-10 md:bottom-8;
 
   &:hover:enabled {
@@ -14,6 +14,6 @@
 }
 
 /* Icon only below sm */
-.new-habit-fab__label {
+.fab__label {
   @apply hidden sm:inline;
 }
