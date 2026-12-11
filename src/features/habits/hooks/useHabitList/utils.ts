@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { CategoryChipData } from "@/features/categories/models";
 import type { Habit, LogEntry, StreakUnit, WeekStart } from "@/features/habits/models";
 import { getLoggedDays, isLogged, isQuitHabit } from "@/features/habits/utils/habits";
+import { getPeriodLabel } from "@/features/habits/utils/period";
 import { createHabitSchedule } from "@/features/habits/utils/schedule";
 import {
   DEFAULT_HABIT_LIST_OPTIONS,
@@ -49,6 +50,7 @@ export const mapHabitToListItem = (
   const { current: streak, unit } = schedule.streak();
   const isQuit = isQuitHabit(habit);
   const done = schedule.isDone(selectedDate);
+  const period = schedule.periodProgress(selectedDate);
   return {
     id: habit.id,
     name: habit.name,
@@ -61,6 +63,7 @@ export const mapHabitToListItem = (
     open: schedule.isOpen(selectedDate) || (done && !isQuit),
     streak,
     streakLabel: getStreakLabel(streak, unit, t, isQuit),
+    periodLabel: period ? getPeriodLabel(period, t) : null,
     isQuit,
     logged: isLogged(logs, habit.id, selectedDate),
     selected: habit.id === selectedHabitId,

@@ -32,6 +32,7 @@ const HabitRow = ({ habit, showCategory, other, disabled, onSelect, onToggle }: 
             color={habit.category.color}
           />
         ) : null}
+        {habit.periodLabel ? <span className="habit-row__period">{habit.periodLabel}</span> : null}
         <span className="habit-row__streak">
           {habit.isQuit ? (
             <FontAwesomeIcon icon={faShieldHalved} />
