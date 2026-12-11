@@ -36,3 +36,8 @@
 .today__side {
   @apply lg:sticky lg:top-8 lg:w-90 lg:shrink-0;
 }
+
+/* Keyboard help: only where there is a keyboard */
+.today__shortcuts {
+  @apply hidden lg:inline-flex;
+}

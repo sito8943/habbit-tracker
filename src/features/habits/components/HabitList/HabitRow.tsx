@@ -9,6 +9,7 @@ import type { HabitRowProps } from "./types";
 /** One habit of the list: pick it to see it in the side card, check it to log the day */
 const HabitRow = ({ habit, showCategory, other, disabled, onSelect, onToggle }: HabitRowProps) => (
   <li
+    data-habit-id={habit.id}
     className={clsx("habit-row", {
       "habit-row--selected": habit.selected,
       "habit-row--other": other,

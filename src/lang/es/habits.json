@@ -287,5 +287,15 @@
     "thisWeek": "{{done}}/{{target}} esta semana",
     "thisMonth": "{{done}}/{{target}} este mes",
     "ariaLabel": "Progreso de este periodo"
+  },
+  "shortcuts": {
+    "title": "Atajos de teclado",
+    "button": "Atajos de teclado",
+    "new": "Nuevo hábito",
+    "next": "Hábito siguiente",
+    "previous": "Hábito anterior",
+    "toggle": "Marcar hecho (recaída en hábitos a dejar)",
+    "details": "Abrir detalles",
+    "help": "Mostrar esta ayuda"
   }
 }
