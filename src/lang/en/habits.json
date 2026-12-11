@@ -204,7 +204,6 @@
     "relapseBarLabel_other": "{{weekday}}: {{count}} relapses"
   },
   "detail": {
-    "back": "Back to Today",
     "edit": "Edit",
     "delete": "Delete",
     "history": "Last 6 months",

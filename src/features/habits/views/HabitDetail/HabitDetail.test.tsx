@@ -22,6 +22,12 @@ const renderDetail = (path: string, seed?: MockApiSeed) => {
 };
 
 describe("HabitDetail view", () => {
+  it("has a back link", async () => {
+    renderDetail("/habits/1", { habits: [{ id: 1, name: "Read", color: "#3498db" }] });
+
+    expect(await screen.findByRole("button", { name: "Back" })).toBeInTheDocument();
+  });
+
   it("shows the habit's icon in the header", async () => {
     renderDetail("/habits/1", {
       habits: [{ id: 1, name: "Gym", color: "#3498db", icon: "dumbbell" }],

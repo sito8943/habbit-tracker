@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { BackLink } from "@/shared/components/BackLink";
 import {
   AboutSettings,
   AccountSettings,
@@ -14,7 +15,10 @@ const Settings = () => {
 
   return (
     <div className="settings-view">
-      <h1 className="settings-view__title">{t("settings.title")}</h1>
+      <header className="settings-view__header">
+        <BackLink />
+        <h1 className="settings-view__title">{t("settings.title")}</h1>
+      </header>
       <AccountSettings />
       <AppearanceSettings />
       <LanguageSettings />

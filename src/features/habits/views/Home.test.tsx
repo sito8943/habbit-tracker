@@ -20,6 +20,13 @@ const renderHome = (seed?: MockApiSeed) => {
 };
 
 describe("Home view", () => {
+  it("has no back link", async () => {
+    renderHome();
+
+    await screen.findByRole("heading", { level: 1 });
+    expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
+  });
+
   it("renders habits and progress from the API", async () => {
     const selectedDate = today();
 

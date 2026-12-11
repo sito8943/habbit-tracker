@@ -8,6 +8,10 @@
   @apply flex flex-wrap items-center justify-between gap-4;
 }
 
+.categories-view__heading {
+  @apply flex items-center gap-4;
+}
+
 .categories-view__title {
   @apply m-0 text-5xl leading-none;
 }

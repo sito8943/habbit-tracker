@@ -42,6 +42,12 @@ describe("Categories view", () => {
     expect(screen.queryByText("Gone")).not.toBeInTheDocument();
   });
 
+  it("has a back link", async () => {
+    renderCategories();
+
+    expect(await screen.findByRole("button", { name: "Back" })).toBeInTheDocument();
+  });
+
   it("shows the empty hint and every suggestion when there are no categories", async () => {
     renderCategories();
 

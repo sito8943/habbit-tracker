@@ -1,6 +1,7 @@
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
+import { BackLink } from "@/shared/components/BackLink";
 import { Button } from "@/shared/components/Button";
 import { Notice } from "@/shared/components/Notice";
 import {
@@ -38,7 +39,10 @@ const Categories = () => {
   return (
     <div className="categories-view">
       <header className="categories-view__header">
-        <h1 className="categories-view__title">{t("title")}</h1>
+        <div className="categories-view__heading">
+          <BackLink />
+          <h1 className="categories-view__title">{t("title")}</h1>
+        </div>
         <Button variant="filled" color="primary" className="categories-view__new" onClick={openNew}>
           <FontAwesomeIcon icon={faPlus} />
           {t("new")}
