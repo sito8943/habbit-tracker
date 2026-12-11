@@ -1,7 +1,7 @@
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { RequireAuth } from "./features/auth/components";
-import { SplashScreen } from "./shared/components";
+import { SplashScreen, UpdateDialog } from "./shared/components";
 import { AppRoute } from "./shared/utils/routes";
 
 const View = lazy(() => import("./shared/layouts/View"));
@@ -43,6 +43,7 @@ const App = () => {
           <Route path={AppRoute.NotFound} element={<Navigate to={AppRoute.Home} replace />} />
         </Routes>
       </Suspense>
+      <UpdateDialog />
     </BrowserRouter>
   );
 };

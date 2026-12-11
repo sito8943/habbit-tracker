@@ -1,6 +1,7 @@
 {
   "ignores": [
     "tailwindcss",
+    "virtual:pwa-register",
     "prettier-plugin-tailwindcss",
     "@fortawesome/fontawesome-svg-core",
     "@fortawesome/free-regular-svg-icons",
