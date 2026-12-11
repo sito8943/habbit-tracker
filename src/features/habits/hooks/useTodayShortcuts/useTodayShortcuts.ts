@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { getHabitRoute } from "@/shared/utils/routes";
 import {
+  CARD_TOGGLE_SELECTOR,
   KEY_ACTIONS,
   NO_REPEAT_ACTIONS,
   ROW_BODY_SELECTOR,
@@ -70,8 +71,9 @@ export const useTodayShortcuts = ({ onNewHabit, onHelp }: UseTodayShortcutsOptio
           if (!next) return;
           const body = next.querySelector<HTMLElement>(ROW_BODY_SELECTOR);
           body?.focus();
-          // Picking the row shows it in the side card, like clicking it
-          body?.click();
+          // Picking the row shows it in the side card, like clicking it. A card picks itself on
+          // focus (clicking it would log the day)
+          if (body && !body.matches(CARD_TOGGLE_SELECTOR)) body.click();
           break;
         }
         case ShortcutAction.Toggle: {

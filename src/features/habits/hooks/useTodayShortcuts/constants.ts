@@ -51,10 +51,15 @@ export const SHORTCUT_LIST: readonly ShortcutDefinition[] = [
   { keys: ["?", HELP_COMBO], label: "help" },
 ];
 
-export const ROW_SELECTOR = ".habit-row";
-export const ROW_BODY_SELECTOR = ".habit-row__body";
-export const ROW_CHECK_SELECTOR = ".habit-check";
-export const SELECTED_ROW_SELECTOR = ".habit-row--selected";
+/** A list row or a grid card */
+export const ROW_SELECTOR = ".habit-row, .habit-card";
+/** What picks the habit: the row's body button, or the card's toggle (focusing it picks it) */
+export const ROW_BODY_SELECTOR = ".habit-row__body, .habit-card__toggle";
+/** What logs the day: the row's check, or the card's toggle */
+export const ROW_CHECK_SELECTOR = ".habit-check, .habit-card__toggle";
+/** Landing on a card picks it by focus alone: clicking it would toggle it */
+export const CARD_TOGGLE_SELECTOR = ".habit-card__toggle";
+export const SELECTED_ROW_SELECTOR = ".habit-row--selected, .habit-card--selected";
 
 /** Anything that captures the keyboard while it is open */
 export const OVERLAY_SELECTOR = '[role="dialog"], [role="menu"], [aria-modal="true"], dialog[open]';

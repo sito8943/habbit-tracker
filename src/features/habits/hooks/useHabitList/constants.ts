@@ -38,6 +38,16 @@ export type StatusFilter = (typeof StatusFilter)[keyof typeof StatusFilter];
 
 export const STATUS_FILTERS = Object.values(StatusFilter);
 
+/** How the Today habits are laid out: one row each, or a grid of cards */
+export const HabitView = {
+  List: "list",
+  Grid: "grid",
+} as const;
+
+export type HabitView = (typeof HabitView)[keyof typeof HabitView];
+
+export const HABIT_VIEWS = Object.values(HabitView);
+
 /** Like mobile: time of day, no filters, one section per category */
 export const DEFAULT_HABIT_LIST_OPTIONS: HabitListOptions = {
   sort: HabitSort.Default,
@@ -45,6 +55,7 @@ export const DEFAULT_HABIT_LIST_OPTIONS: HabitListOptions = {
   frequencies: [],
   categories: [],
   groupByCategory: true,
+  view: HabitView.List,
 };
 
 export const HABIT_LIST_OPTIONS_STORAGE_KEY = "habit-list-options";

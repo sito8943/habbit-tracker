@@ -68,7 +68,7 @@ const HabitListOptions = ({
   const change = (next: Partial<typeof options>) => () => onChange({ ...options, ...next });
 
   const reset = () => {
-    onChange(DEFAULT_HABIT_LIST_OPTIONS);
+    onChange({ ...DEFAULT_HABIT_LIST_OPTIONS, view: options.view });
     close();
   };
 

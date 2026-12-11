@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { CategoryChipData } from "@/features/categories/models";
-import type { FrequencyKind, HabitSort, StatusFilter } from "./constants";
+import type { FrequencyKind, HabitSort, HabitView, StatusFilter } from "./constants";
 
 /**
  * How the Today list is shown (like mobile `HabitListOptions`). Empty `frequencies`/`categories`
@@ -13,6 +13,8 @@ export type HabitListOptions = {
   categories: readonly (number | null)[];
   /** One section per category (when there are categories) */
   groupByCategory: boolean;
+  /** Rows or a grid of cards (not a filter: it does not count as a change from the default) */
+  view: HabitView;
 };
 
 /** What sorting, filtering and grouping read of a list row */
