@@ -72,6 +72,10 @@
       "teal": "Turquesa"
     }
   },
+  "celebration": {
+    "title": "¡Buen trabajo!",
+    "message": "Todos los hábitos de hoy, hechos."
+  },
   "today": {
     "greeting": {
       "morning": "Buenos días",

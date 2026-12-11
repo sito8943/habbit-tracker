@@ -6,3 +6,4 @@ export * from "./useSelectedHabit";
 export * from "./useTodayView";
 export * from "./useHabitDetail";
 export * from "./useHeatmapColumns";
+export * from "./useDayCelebration";
