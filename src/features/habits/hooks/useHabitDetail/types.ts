@@ -21,6 +21,23 @@ export type HabitGoalProgress = {
   remaining: number;
 };
 
+export type HabitPeriodProgress = {
+  done: number;
+  target: number;
+  /** 0..100 */
+  percent: number;
+  /** "2/3 this week" */
+  label: string;
+};
+
+export type HabitEnding = {
+  /** "End date", or "Ended" once it has passed */
+  label: string;
+  /** Localized end day */
+  date: string;
+  isEnded: boolean;
+};
+
 export type HabitDetailViewModel = {
   id: number;
   name: string;
@@ -42,6 +59,12 @@ export type HabitDetailViewModel = {
   streakLabel: string;
   streakUnit: string;
   bestStreak: number;
+  /** Next day to do it, e.g. "Tomorrow · 08:00"; null for quit and ended habits, or none ahead */
+  nextDue: string | null;
+  /** Null when the habit has no end date */
+  ending: HabitEnding | null;
+  /** Week/month habits (and "at least N of these days"): done so far this period; else null */
+  period: HabitPeriodProgress | null;
   /** Null when the habit has no goal */
   goal: HabitGoalProgress | null;
   /** Logged today: done, or a relapse for a quit habit */

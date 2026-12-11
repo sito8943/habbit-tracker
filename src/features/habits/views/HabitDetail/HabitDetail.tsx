@@ -1,6 +1,7 @@
 import { faArrowLeft, faPen, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@sito/ui";
+import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router";
 import { CategoryChip } from "@/features/categories/components/CategoryChip";
@@ -12,6 +13,7 @@ import {
   HabitDialog,
   HabitTile,
   Heatmap,
+  PeriodBar,
   WeeklyActivity,
 } from "@/features/habits/components";
 import { useHabitDetail, WEEKLY_ACTIVITY_WEEKS } from "@/features/habits/hooks";
@@ -106,6 +108,22 @@ const HabitDetail = () => {
           />
         </div>
         <aside className="habit-detail__side">
+          {habit.nextDue ? (
+            <div className="habit-detail__info">
+              <span className="habit-detail__label">{t("detail.next")}</span>
+              <span className="habit-detail__info-value">{habit.nextDue}</span>
+            </div>
+          ) : null}
+          {habit.ending ? (
+            <div
+              className={clsx("habit-detail__info", {
+                "habit-detail__info--ended": habit.ending.isEnded,
+              })}
+            >
+              <span className="habit-detail__label">{habit.ending.label}</span>
+              <span className="habit-detail__info-value">{habit.ending.date}</span>
+            </div>
+          ) : null}
           <dl className="habit-detail__stats" aria-label={t("detail.stats")}>
             <div className="habit-detail__stat">
               <dt className="habit-detail__label">{habit.streakLabel}</dt>
@@ -118,6 +136,7 @@ const HabitDetail = () => {
               <dd className="habit-detail__stat-caption">{t("detail.bestStreakCaption")}</dd>
             </div>
           </dl>
+          {habit.period ? <PeriodBar period={habit.period} /> : null}
           {habit.goal ? <GoalProgress goal={habit.goal} isQuit={habit.isQuit} /> : null}
           <div className="habit-detail__cta">
             <Button

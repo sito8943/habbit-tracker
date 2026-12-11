@@ -71,6 +71,18 @@
   @apply flex flex-col gap-6 lg:sticky lg:top-8 lg:w-90 lg:shrink-0;
 }
 
+.habit-detail__info {
+  @apply flex items-baseline justify-between gap-3 rounded-xl bg-surface-variant p-4;
+}
+
+.habit-detail__info-value {
+  @apply text-sm font-semibold;
+}
+
+.habit-detail__info--ended .habit-detail__info-value {
+  @apply text-on-surface-variant;
+}
+
 .habit-detail__stats {
   @apply m-0 grid grid-cols-2 gap-3;
 }

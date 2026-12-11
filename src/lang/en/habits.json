@@ -218,7 +218,13 @@
     "cleanStreak": "Clean",
     "cleanDays_one": "{{count}} clean day",
     "cleanDays_other": "{{count}} clean days",
-    "cleanHeatAriaLabel": "Days without a relapse over the last 6 months"
+    "cleanHeatAriaLabel": "Days without a relapse over the last 6 months",
+    "next": "Next",
+    "nextToday": "Today",
+    "nextTomorrow": "Tomorrow",
+    "endDate": "End date",
+    "ended": "Ended",
+    "period": "This period"
   },
   "units": {
     "days_one": "day",
@@ -273,5 +279,10 @@
     "category": "Category",
     "noCategory": "No category",
     "group": "Group by category"
+  },
+  "period": {
+    "thisWeek": "{{done}}/{{target}} this week",
+    "thisMonth": "{{done}}/{{target}} this month",
+    "ariaLabel": "Progress this period"
   }
 }

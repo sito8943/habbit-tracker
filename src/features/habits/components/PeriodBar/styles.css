@@ -1,0 +1,27 @@
+@reference "@/index.css";
+
+.period-bar {
+  @apply flex flex-col gap-2.5 rounded-xl bg-surface-variant p-4;
+}
+
+.period-bar__head {
+  @apply flex items-baseline justify-between gap-3;
+}
+
+.period-bar__title {
+  @apply text-xs font-semibold tracking-wide text-on-surface-variant uppercase;
+}
+
+.period-bar__count {
+  @apply text-sm;
+}
+
+.period-bar__track {
+  @apply block h-2 overflow-hidden rounded-xs bg-heat-0;
+}
+
+.period-bar__fill {
+  @apply block h-full rounded-xs transition-[width] duration-300 ease-out motion-reduce:transition-none;
+  width: var(--period-fill);
+  background-color: color-mix(in srgb, var(--habit-color) 75%, var(--color-on-surface));
+}
