@@ -4,6 +4,7 @@ import { IconButton } from "@sito/ui";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 import { AppRoute } from "@/shared/utils/routes";
+import "./styles.css";
 
 /** Router key of the first entry of a session: there is nothing in-app to go back to */
 const FIRST_ENTRY_KEY = "default";
@@ -30,6 +31,7 @@ export const BackLink = ({ fallback = AppRoute.Home }: BackLinkProps) => {
 
   return (
     <IconButton
+      className="back-link"
       icon={<FontAwesomeIcon icon={faArrowLeft} />}
       onClick={goBack}
       aria-label={t("layout.back")}

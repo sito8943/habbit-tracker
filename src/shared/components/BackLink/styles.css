@@ -1,0 +1,7 @@
+@reference "@/index.css";
+
+/* Bebas Neue draws its capitals ~3px above the middle of the title's line box (2.6px at 36px,
+   3px at 60px), so a flex-centred arrow looks low: lift it to the middle of the capitals */
+.back-link {
+  @apply -translate-y-0.75;
+}
