@@ -43,7 +43,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
     isPending: isDeletingHabit,
   } = useDeleteHabitMutation();
   const {
-    mutate: toggleHabitLog,
+    toggle: toggleHabitLog,
     error: toggleLogError,
     isPending: isTogglingLog,
   } = useToggleLogMutation();
@@ -107,17 +107,19 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
 
   const toggleLog = useCallback(
     (habitId: number, date: string = selectedDate) => {
-      toggleHabitLog(
-        { habitId, date },
-        {
-          onSuccess: (logId) =>
-            track(
-              getToggleFeature(
-                logId,
-                habits.find((habit) => habit.id === habitId)
-              )
-            ),
-        }
+      // One promise per click (mutate callbacks only fire for the latest call); a failure is
+      // rolled back and shown from the mutation error
+      toggleHabitLog({ habitId, date }).then(
+        (logId) => {
+          if (logId === undefined) return;
+          track(
+            getToggleFeature(
+              logId,
+              habits.find((habit) => habit.id === habitId)
+            )
+          );
+        },
+        () => {}
       );
     },
     [selectedDate, toggleHabitLog, habits, track]
@@ -149,13 +151,8 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   );
 
   const isLoading = habitsQuery.isLoading || logsQuery.isLoading;
-  const isSyncing =
-    habitsQuery.isFetching ||
-    logsQuery.isFetching ||
-    isCreatingHabit ||
-    isUpdatingHabit ||
-    isDeletingHabit ||
-    isTogglingLog;
+  // Log toggles are optimistic, so saving or refetching logs never locks the checks
+  const isSyncing = habitsQuery.isFetching || isCreatingHabit || isUpdatingHabit || isDeletingHabit;
 
   const contextValue = useMemo<HabitsContextType>(
     () => ({
