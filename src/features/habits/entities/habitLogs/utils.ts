@@ -1,5 +1,8 @@
+import type { QueryClient } from "@tanstack/react-query";
 import { expectRecord, readNumber, readOptionalString, readString } from "@/shared/lib/api";
 import type { LogEntry } from "@/features/habits/models";
+import { OPTIMISTIC_LOG_CLIENT_ID, TOGGLE_LOG_MUTATION_KEY } from "./constants";
+import type { ToggleLogInput } from "./types";
 
 const LABEL = "log";
 
@@ -41,3 +44,34 @@ export const filterLogsByRange = (logs: LogEntry[], from: string, to: string): L
  */
 export const findLogId = (logs: LogEntry[], habitId: number, date: string): number | undefined =>
   logs.find((log) => log.habitId === habitId && log.logDate === date)?.id;
+
+/**
+ * @param habitId - habit being marked
+ * @param date - day, `YYYY-MM-DD`
+ * @returns a placeholder log shown until the server answers
+ */
+export const makeOptimisticLog = (habitId: number, date: string): LogEntry => {
+  const now = new Date().toISOString();
+  return {
+    id: -Date.now(),
+    clientId: OPTIMISTIC_LOG_CLIENT_ID,
+    habitId,
+    logDate: date,
+    createdAt: now,
+    updatedAt: now,
+  };
+};
+
+/** @returns whether the log is the placeholder of that habit and day */
+export const isOptimisticLog = (log: LogEntry, habitId: number, date: string): boolean =>
+  log.clientId === OPTIMISTIC_LOG_CLIENT_ID && log.habitId === habitId && log.logDate === date;
+
+/** @returns whether a toggle of that habit and day is still waiting for the server */
+export const isPendingToggle = (queryClient: QueryClient, habitId: number, date: string): boolean =>
+  queryClient.isMutating({
+    mutationKey: TOGGLE_LOG_MUTATION_KEY,
+    predicate: (mutation) => {
+      const input = mutation.state.variables as Partial<ToggleLogInput> | undefined;
+      return input?.habitId === habitId && input.date === date;
+    },
+  }) > 0;

@@ -2,7 +2,8 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "./Home";
-import { createMockApi, type MockApiSeed } from "@/test/mockApi";
+import { createMockApi, type MockApi, type MockApiSeed } from "@/test/mockApi";
+import { jsonResponse } from "@/test/http";
 import { renderWithProviders } from "@/test/renderWithProviders";
 import { addDays, today } from "@/features/habits/utils/habits";
 
@@ -17,6 +18,23 @@ const renderHome = (seed?: MockApiSeed) => {
     { apiManager: api.apiManager }
   );
   return api;
+};
+
+/** Holds every POST /logs/batch until the returned release is called, then answers with `answer` */
+const holdLogPosts = (api: MockApi, answer?: () => Response) => {
+  const server = api.fetchFn.getMockImplementation();
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  api.fetchFn.mockImplementation(async (input, init) => {
+    if (init?.method === "POST" && String(input).endsWith("/logs/batch")) {
+      await gate;
+      if (answer) return answer();
+    }
+    return server!(input, init);
+  });
+  return release;
 };
 
 describe("Home view", () => {
@@ -119,6 +137,36 @@ describe("Home view", () => {
     const remove = requests.find((request) => request.method === "DELETE");
     expect(remove?.path).toBe("/logs");
     expect(remove?.body).toEqual([state.logs[0].id]);
+  });
+
+  it("ticks the check right away while the server is still saving", async () => {
+    const api = renderHome({ habits: [{ id: 1, name: "Read", color: "#3498db" }] });
+    const name = "Mark Read as done";
+    const checkbox = await screen.findByRole("checkbox", { name }, { timeout: 10_000 });
+    const release = holdLogPosts(api);
+
+    fireEvent.click(checkbox);
+
+    await waitFor(() => expect(screen.getByRole("checkbox", { name })).toBeChecked());
+    expect(screen.getByRole("checkbox", { name })).toBeEnabled();
+    expect(api.state.logs).toHaveLength(0);
+
+    release();
+    await waitFor(() => expect(api.state.logs).toHaveLength(1));
+    expect(screen.getByRole("checkbox", { name })).toBeChecked();
+  });
+
+  it("unticks the check again when saving fails", async () => {
+    const api = renderHome({ habits: [{ id: 1, name: "Read", color: "#3498db" }] });
+    const name = "Mark Read as done";
+    const checkbox = await screen.findByRole("checkbox", { name }, { timeout: 10_000 });
+    const release = holdLogPosts(api, () => jsonResponse(500, { message: "boom" }));
+
+    fireEvent.click(checkbox);
+    await waitFor(() => expect(screen.getByRole("checkbox", { name })).toBeChecked());
+
+    release();
+    await waitFor(() => expect(screen.getByRole("checkbox", { name })).not.toBeChecked());
   });
 
   it("shows the picked habit in the side card and logs it from there", async () => {
