@@ -1,3 +1,3 @@
 export { useImportBackup } from "./useImportBackup";
-export { countBackup } from "./utils";
+export { countBackup, importProgressText } from "./utils";
 export type { ImportBackupState, ImportCounts } from "./types";

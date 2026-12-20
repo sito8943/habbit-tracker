@@ -1,3 +1,4 @@
+import type { BackupProgress } from "@/features/backup/entities/types";
 import type { BackupData, BackupError } from "@/features/backup/models/types";
 
 export type ImportCounts = { habits: number; logs: number; categories: number };
@@ -12,4 +13,8 @@ export type ImportBackupState = {
   /** Counts of the last import that went through */
   imported: ImportCounts | null;
   isImporting: boolean;
+  /** The chosen file is being read and checked */
+  isReading: boolean;
+  /** Where the import is while `isImporting` */
+  progress: BackupProgress | null;
 };

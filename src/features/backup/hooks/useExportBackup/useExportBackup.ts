@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useCategoriesClient } from "@/features/categories/entities/categories/useCategoriesClient";
@@ -13,13 +14,17 @@ export const useExportBackup = () => {
   const categoriesClient = useCategoriesClient();
   const track = useTrackFeature();
 
-  return useMutation({
+  const [phase, setPhase] = useState<"reading" | "saving" | null>(null);
+
+  const mutation = useMutation({
     mutationFn: async (): Promise<string> => {
+      setPhase("reading");
       const [habits, logs, categories] = await Promise.all([
         habitsClient.listHabits(),
         logsClient.listLogs(),
         categoriesClient.listCategories(),
       ]);
+      setPhase("saving");
       const now = new Date();
       const fileName = backupFileName(now);
       downloadTextFile(
@@ -30,5 +35,8 @@ export const useExportBackup = () => {
       return fileName;
     },
     onSuccess: () => track("data.export"),
+    onSettled: () => setPhase(null),
   });
+
+  return { ...mutation, phase };
 };

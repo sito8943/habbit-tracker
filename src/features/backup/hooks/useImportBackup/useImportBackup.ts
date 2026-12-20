@@ -4,6 +4,7 @@ import { useDataScope } from "@/features/auth/hooks";
 import { queryKeys } from "@/shared/lib/query/queryKeys";
 import { useTrackFeature } from "@/shared/lib/featureUsage";
 import { useBackupClient } from "@/features/backup/entities/useBackupClient";
+import type { BackupProgress } from "@/features/backup/entities/types";
 import type { BackupData, BackupError } from "@/features/backup/models/types";
 import { parseBackup } from "@/features/backup/utils/backup";
 import { readFileText } from "@/features/backup/utils/file";
@@ -20,9 +21,13 @@ export const useImportBackup = () => {
   const [fileError, setFileError] = useState<BackupError | null>(null);
   const [imported, setImported] = useState<ImportCounts | null>(null);
 
+  const [progress, setProgress] = useState<BackupProgress | null>(null);
+  const [isReading, setIsReading] = useState(false);
+
   const mutation = useMutation({
-    mutationFn: (data: BackupData) => client.importBackup(data),
+    mutationFn: (data: BackupData) => client.importBackup(data, setProgress),
     onSettled: async () => {
+      setProgress(null);
       // A failed batch import may have written part of it
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.categories(scope) }),
@@ -44,11 +49,14 @@ export const useImportBackup = () => {
       reset();
       setPending(null);
       let text: string;
+      setIsReading(true);
       try {
         text = await readFileText(file);
       } catch {
         setFileError({ code: "notJson" });
         return;
+      } finally {
+        setIsReading(false);
       }
       const result = parseBackup(text);
       if (result.ok) setPending(result.data);
@@ -77,6 +85,8 @@ export const useImportBackup = () => {
     importFailed: mutation.isError,
     imported,
     isImporting: mutation.isPending,
+    isReading,
+    progress,
   };
 
   return { ...state, selectFile, confirm, cancel };

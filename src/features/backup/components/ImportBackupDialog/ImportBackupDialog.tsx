@@ -10,6 +10,7 @@ const ImportBackupDialog = ({
   open,
   counts,
   isImporting,
+  progressText,
   onCancel,
   onConfirm,
 }: ImportBackupDialogProps) => {
@@ -29,6 +30,11 @@ const ImportBackupDialog = ({
         <li>{t("settings.data.dialog.logs", { n: counts.logs })}</li>
         <li>{t("settings.data.dialog.categories", { n: counts.categories })}</li>
       </ul>
+      {isImporting && progressText ? (
+        <p role="status" className="import-backup-dialog__progress">
+          {progressText}
+        </p>
+      ) : null}
       <DialogActions
         alignEnd
         primaryText={
