@@ -24,7 +24,7 @@ import "./styles.css";
 /** Today: the week strip and progress on top, habits on the left, the picked habit on the right */
 const Home = () => {
   const { t } = useTranslation("habits");
-  const { greeting, dateLabel, isToday, backToToday, isEmpty } = useTodayView();
+  const { greeting, dateLabel, isToday, backToToday, hasHabits } = useTodayView();
 
   const [newOpen, setNewOpen] = useState(false);
   const track = useTrackFeature();
@@ -68,14 +68,14 @@ const Home = () => {
       </header>
       <div className="today__columns">
         <div className="today__main">
-          {isEmpty ? null : <ProgressSummary />}
-          <HabitList />
+          {hasHabits ? <ProgressSummary /> : null}
+          <HabitList onNewHabit={openNew} />
         </div>
-        {isEmpty ? null : (
+        {hasHabits ? (
           <div className="today__side">
             <SelectedHabitCard />
           </div>
-        )}
+        ) : null}
       </div>
       <NewHabitFab open={newOpen} onOpenChange={setNewOpen} />
       <ShortcutsDialog open={helpOpen} onClose={() => setHelpOpen(false)} />

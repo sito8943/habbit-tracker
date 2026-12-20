@@ -24,7 +24,16 @@ export type HabitsContextType = {
   selectDate: (date: string) => void;
   selectHabit: (id: number) => void;
   isLoading: boolean;
+  /** The habits answered at least once: until then `habits` is `[]` only as a placeholder */
+  hasLoaded: boolean;
+  /** The habits never loaded and the request failed: not the same as "no habits" */
+  loadError: Error | null;
+  /** Asks again for whatever failed (habits, logs) */
+  retry: () => void;
+  /** A habit is being saved or deleted */
   isSyncing: boolean;
+  /** Habits are reloading in the background; the checks stay usable */
+  isRefreshing: boolean;
   isCreatingHabit: boolean;
   isUpdatingHabit: boolean;
   isDeletingHabit: boolean;

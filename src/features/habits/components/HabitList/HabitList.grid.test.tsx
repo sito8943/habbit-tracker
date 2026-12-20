@@ -20,7 +20,7 @@ const renderList = (seed: MockApiSeed = SEED) => {
   renderWithProviders(
     <MemoryRouter initialEntries={["/"]}>
       <Routes>
-        <Route path="/" element={<HabitList />} />
+        <Route path="/" element={<HabitList onNewHabit={() => {}} />} />
         <Route path="/habits/:habitId" element={<p>Habit detail page</p>} />
       </Routes>
     </MemoryRouter>,

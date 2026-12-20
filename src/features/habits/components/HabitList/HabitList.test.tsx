@@ -10,7 +10,7 @@ describe("HabitList", () => {
       habits: [{ id: 1, name: "Read", color: "#3498db" }],
     });
 
-    renderWithProviders(<HabitList />, { apiManager });
+    renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
 
     await waitFor(() => expect(screen.getByText("Read")).toBeInTheDocument());
     expect(screen.getByRole("checkbox", { name: "Mark Read as done" })).not.toBeChecked();
@@ -28,7 +28,7 @@ describe("HabitList", () => {
       ],
     });
 
-    renderWithProviders(<HabitList />, { apiManager });
+    renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
 
     const chip = await screen.findByText("Health");
     expect(screen.getAllByText("Health")).toHaveLength(1);
@@ -46,7 +46,7 @@ describe("HabitList", () => {
       ],
     });
 
-    renderWithProviders(<HabitList />, { apiManager });
+    renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
 
     const tileOf = async (name: string) =>
       (await screen.findByText(name)).closest("li")?.querySelector(".habit-tile");
@@ -91,7 +91,7 @@ describe("HabitList", () => {
         logs: [{ id: 1, habitId: 4, logDate: "2026-12-02" }],
       });
 
-      renderWithProviders(<HabitList />, { apiManager });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
 
       await screen.findByText("Daily");
       const others = screen.getByRole("heading", { name: "Other days" })
@@ -107,7 +107,7 @@ describe("HabitList", () => {
         logs: [{ id: 1, habitId: 1, logDate: "2026-12-04" }],
       });
 
-      renderWithProviders(<HabitList />, { apiManager });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
 
       await screen.findByText("Week");
       expect(screen.queryByRole("heading", { name: "Other days" })).not.toBeInTheDocument();
@@ -120,7 +120,7 @@ describe("HabitList", () => {
         ],
       });
 
-      renderWithProviders(<HabitList />, { apiManager });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
 
       expect(await screen.findByText("Nothing due this day.")).toBeInTheDocument();
       expect(screen.getByText("Mondays")).toBeInTheDocument();
@@ -134,7 +134,7 @@ describe("HabitList", () => {
           { id: 3, name: "Run", color: "#3498db" },
         ],
       };
-      const first = renderWithProviders(<HabitList />, {
+      const first = renderWithProviders(<HabitList onNewHabit={() => {}} />, {
         apiManager: createMockApi(seed).apiManager,
       });
       await screen.findByText("Walk");
@@ -149,7 +149,9 @@ describe("HabitList", () => {
       expect(screen.getByRole("button", { name: "Sort and filter" })).toBeInTheDocument();
 
       first.unmount();
-      renderWithProviders(<HabitList />, { apiManager: createMockApi(seed).apiManager });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, {
+        apiManager: createMockApi(seed).apiManager,
+      });
       await screen.findByText("Walk");
       expect(rowNames()).toEqual(["apple", "Run", "Walk"]);
     });
@@ -163,10 +165,26 @@ describe("HabitList", () => {
         ],
       });
 
-      renderWithProviders(<HabitList />, { apiManager });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
 
       await screen.findByText("Untimed");
       expect(rowNames()).toEqual(["Morning", "Evening", "Untimed"]);
+    });
+
+    it("clears the filters from the no-match message", async () => {
+      const { apiManager } = createMockApi({
+        habits: [{ id: 1, name: "Read", color: "#3498db" }],
+        logs: [],
+      });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
+      await screen.findByText("Read");
+
+      pickOption("Status", "Done");
+      expect(screen.getByText("No habits match the active filter.")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+      await waitFor(() => expect(rowNames()).toEqual(["Read"]));
+      expect(screen.queryByText(/No habits match/)).not.toBeInTheDocument();
     });
 
     it("filters by status, shows the indicator and the empty state, and resets", async () => {
@@ -177,7 +195,7 @@ describe("HabitList", () => {
         ],
         logs: [{ id: 1, habitId: 1, logDate: "2026-12-04" }],
       });
-      renderWithProviders(<HabitList />, { apiManager });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
       await screen.findByText("Read");
 
       pickOption("Status", "Done");
@@ -188,7 +206,7 @@ describe("HabitList", () => {
       fireEvent.click(button);
       fireEvent.click(screen.getByRole("menuitem", { name: "Frequency" }));
       fireEvent.click(screen.getByRole("menuitemcheckbox", { name: "Per month" }));
-      expect(screen.getByText("No habits match the filters.")).toBeInTheDocument();
+      expect(screen.getByText("No habits match the 2 active filters.")).toBeInTheDocument();
       expect(rowNames()).toEqual([]);
       expect(
         screen.getByRole("button", { name: "Sort and filter, 2 filters on" })
@@ -212,7 +230,7 @@ describe("HabitList", () => {
         ],
         logs: [{ id: 1, habitId: 3, logDate: "2026-12-04" }],
       });
-      renderWithProviders(<HabitList />, { apiManager });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
       await screen.findByText("Loose");
 
       const sections = () =>
@@ -238,7 +256,7 @@ describe("HabitList", () => {
         habits: [{ id: 1, name: "Read", color: "#3498db" }],
       });
 
-      renderWithProviders(<HabitList />, { apiManager });
+      renderWithProviders(<HabitList onNewHabit={() => {}} />, { apiManager });
 
       expect(await screen.findByText("Read")).toBeInTheDocument();
       expect(rowNames()).toEqual(["Read"]);

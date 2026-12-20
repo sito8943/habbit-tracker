@@ -9,7 +9,7 @@ import { getGreeting } from "./utils";
 
 export const useTodayView = (): UseTodayViewResult => {
   const { t, i18n } = useTranslation("habits");
-  const { habits, selectedDate, selectDate, isLoading } = useHabitsContext();
+  const { habits, selectedDate, selectDate, isLoading, hasLoaded } = useHabitsContext();
   const track = useTrackFeature();
   const todayDate = today();
 
@@ -24,6 +24,7 @@ export const useTodayView = (): UseTodayViewResult => {
     isToday: selectedDate === todayDate,
     backToToday,
     isLoading,
-    isEmpty: !isLoading && habits.length === 0,
+    isEmpty: hasLoaded && habits.length === 0,
+    hasHabits: habits.length > 0,
   };
 };

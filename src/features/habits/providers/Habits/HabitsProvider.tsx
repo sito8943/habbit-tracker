@@ -42,11 +42,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
     error: deleteHabitError,
     isPending: isDeletingHabit,
   } = useDeleteHabitMutation();
-  const {
-    toggle: toggleHabitLog,
-    error: toggleLogError,
-    isPending: isTogglingLog,
-  } = useToggleLogMutation();
+  const { toggle: toggleHabitLog, isPending: isTogglingLog } = useToggleLogMutation();
 
   const habits = useMemo(() => habitsQuery.data ?? [], [habitsQuery.data]);
 
@@ -119,10 +115,13 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
             )
           );
         },
-        () => {}
+        () => {
+          // The optimistic check was rolled back; tell the user, who may retry
+          toast({ message: t("list.toggleFailed"), color: TOAST_COLORS.ERROR });
+        }
       );
     },
-    [selectedDate, toggleHabitLog, habits, track]
+    [selectedDate, toggleHabitLog, habits, track, t, toast]
   );
 
   const selectDate = useCallback((date: string) => {
@@ -142,7 +141,21 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
 
   const selectedHabitId = resolveSelectedHabitId(habits, pickedHabitId);
 
-  const error = mergeErrors(habitsQuery.error, logsQuery.error, deleteHabitError, toggleLogError);
+  // Habits that never loaded are told by the list itself (`loadError`, with Retry); the rest is a
+  // notice above the list. A failed toggle gets a toast (see `toggleLog`)
+  const loadError = habitsQuery.data === undefined ? mergeErrors(habitsQuery.error) : null;
+  const error = mergeErrors(
+    loadError ? null : habitsQuery.error,
+    logsQuery.error,
+    deleteHabitError
+  );
+  const hasLoaded = habitsQuery.data !== undefined;
+  const retryHabitsQuery = habitsQuery.refetch;
+  const retryLogsQuery = logsQuery.refetch;
+  const retry = useCallback(() => {
+    if (habitsQuery.isError) void retryHabitsQuery();
+    if (logsQuery.isError) void retryLogsQuery();
+  }, [habitsQuery.isError, logsQuery.isError, retryHabitsQuery, retryLogsQuery]);
 
   // Conflicts are told with a toast, not as a dialog error
   const saveError = mergeErrors(
@@ -152,7 +165,9 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
 
   const isLoading = habitsQuery.isLoading || logsQuery.isLoading;
   // Log toggles are optimistic, so saving or refetching logs never locks the checks
-  const isSyncing = habitsQuery.isFetching || isCreatingHabit || isUpdatingHabit || isDeletingHabit;
+  const isSyncing = isCreatingHabit || isUpdatingHabit || isDeletingHabit;
+  // Reloading with the old habits on screen: the list fades but stays usable
+  const isRefreshing = habitsQuery.isFetching && hasLoaded;
 
   const contextValue = useMemo<HabitsContextType>(
     () => ({
@@ -167,7 +182,11 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       selectDate,
       selectHabit,
       isLoading,
+      hasLoaded,
+      loadError,
+      retry,
       isSyncing,
+      isRefreshing,
       isCreatingHabit,
       isUpdatingHabit,
       isDeletingHabit,
@@ -188,7 +207,11 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       selectDate,
       selectHabit,
       isLoading,
+      hasLoaded,
+      loadError,
+      retry,
       isSyncing,
+      isRefreshing,
       isCreatingHabit,
       isUpdatingHabit,
       isDeletingHabit,

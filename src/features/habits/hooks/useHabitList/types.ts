@@ -77,12 +77,16 @@ export type UseHabitListResult = {
   isGrouped: boolean;
   /** Habits not expected on the selected day (other weekdays, not due yet, quota met) */
   others: HabitListItemViewModel[];
-  /** No habits at all (not even for other days) */
+  /** The habits loaded and there are none (not even for other days); false while loading or failed */
   isEmpty: boolean;
   /** Nothing listed for the day: nothing is due, or the filters hide it all */
   emptyReason: "nothingDue" | "noMatch" | null;
+  /** Every habit listed for the day is done */
+  allDone: boolean;
   options: HabitListOptions;
   onOptionsChange: (options: HabitListOptions) => void;
+  /** Back to the default sort, filters and grouping (the view stays) */
+  clearFilters: () => void;
   /** Filters on (sort not included), for the badge */
   activeFilters: number;
   isDefaultOptions: boolean;
@@ -90,6 +94,13 @@ export type UseHabitListResult = {
   hasCategories: boolean;
   error: Error | null;
   isSyncing: boolean;
+  /** Reloading with the old habits on screen */
+  isRefreshing: boolean;
+  /** First load of the habits in flight */
+  isLoading: boolean;
+  /** The habits never loaded: show the failure with Retry, not the empty state */
+  loadError: Error | null;
+  retry: () => void;
   onToggle: (habitId: number) => void;
   onSelect: (habitId: number) => void;
 };

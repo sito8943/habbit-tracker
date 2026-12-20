@@ -24,8 +24,21 @@ export const useHabitList = (): UseHabitListResult => {
   const { categories } = useCategoriesContext();
   const spanish = isSpanish(i18n.resolvedLanguage);
   const { weekStart } = useWeekStart();
-  const { habits, logs, selectedDate, selectedHabitId, toggleLog, selectHabit, error, isSyncing } =
-    useHabitsContext();
+  const {
+    habits,
+    logs,
+    selectedDate,
+    selectedHabitId,
+    toggleLog,
+    selectHabit,
+    error,
+    isSyncing,
+    isRefreshing,
+    isLoading,
+    hasLoaded,
+    loadError,
+    retry,
+  } = useHabitsContext();
   const [stored, setStored] = useLocalStorage(
     HABIT_LIST_OPTIONS_STORAGE_KEY,
     DEFAULT_HABIT_LIST_OPTIONS
@@ -95,16 +108,23 @@ export const useHabitList = (): UseHabitListResult => {
     groups,
     isGrouped,
     others,
-    isEmpty: all.length === 0,
+    // Only a loaded answer can say "no habits"; while loading or after a failure it cannot
+    isEmpty: hasLoaded && all.length === 0,
     emptyReason: items.length > 0 ? null : open.length > 0 ? "noMatch" : "nothingDue",
+    allDone: items.length > 0 && items.every((habit) => habit.done),
     options,
     onOptionsChange: setStored,
+    clearFilters: () => setStored({ ...DEFAULT_HABIT_LIST_OPTIONS, view: options.view }),
     activeFilters: countActiveFilters(options),
     isDefaultOptions: isDefaultHabitListOptions(options),
     categoryChoices,
     hasCategories,
     error,
     isSyncing,
+    isRefreshing,
+    isLoading,
+    loadError,
+    retry,
     onToggle: toggleLog,
     onSelect: selectHabit,
   };

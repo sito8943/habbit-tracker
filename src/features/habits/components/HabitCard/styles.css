@@ -73,7 +73,7 @@
 }
 
 .habit-card__name {
-  @apply line-clamp-2 min-w-0 text-base leading-6 font-medium break-words;
+  @apply line-clamp-2 min-w-0 text-base leading-6 font-medium [overflow-wrap:anywhere];
 }
 
 .habit-card__sub {

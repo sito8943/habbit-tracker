@@ -96,7 +96,16 @@
     "heading": "Hábitos",
     "others": "Otros días",
     "nothingDue": "Nada pendiente este día.",
-    "noMatch": "Ningún hábito coincide con los filtros."
+    "toggleFailed": "No se pudo guardar, inténtalo de nuevo.",
+    "loading": "Cargando hábitos",
+    "loadFailed": "No se pudieron cargar tus hábitos.",
+    "retry": "Reintentar",
+    "new": "Añade tu primer hábito",
+    "allDone": "Todo hecho por este día.",
+    "noMatchClear": "Quitar filtros",
+    "refreshing": "Actualizando",
+    "noMatch_one": "Ningún hábito coincide con el filtro activo.",
+    "noMatch_other": "Ningún hábito coincide con los {{count}} filtros activos."
   },
   "fab": {
     "label": "Nuevo hábito"

@@ -5,5 +5,7 @@ export type UseTodayViewResult = {
   isToday: boolean;
   backToToday: () => void;
   isLoading: boolean;
+  /** Loaded and no habits: not while loading or after a failed load */
   isEmpty: boolean;
+  hasHabits: boolean;
 };
