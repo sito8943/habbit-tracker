@@ -11,7 +11,7 @@ import { parseLog } from "@/features/habits/entities/habitLogs/utils";
 import { LOGS_BATCH_PATH, LOGS_PATH } from "@/features/habits/entities/habitLogs/constants";
 import type { BackupData } from "@/features/backup/models/types";
 import { IMPORT_BATCH_SIZE } from "./constants";
-import type { BackupClientContract } from "./types";
+import type { BackupClientContract, BackupProgress } from "./types";
 
 type Row = { id: number; clientId: string };
 type Existing = Row & { deletedAt?: string };
@@ -88,13 +88,18 @@ export class BackupClient implements BackupClientContract {
     return serverIds;
   }
 
-  async importBackup(data: BackupData): Promise<void> {
+  async importBackup(
+    data: BackupData,
+    onProgress: (progress: BackupProgress) => void = () => {}
+  ): Promise<void> {
+    onProgress({ phase: "existing", count: 0 });
     const [categories, habits, logs] = await Promise.all([
       fetchAllPages(this.http, { path: CATEGORIES_PATH, parseItem: parseCategory }),
       fetchAllPages(this.http, { path: HABITS_PATH, parseItem: parseHabit }),
       fetchAllPages(this.http, { path: LOGS_PATH, parseItem: parseLog }),
     ]);
 
+    onProgress({ phase: "categories", count: data.categories.length });
     const categoryIds = await this.upsert({
       rows: data.categories,
       existing: categories,
@@ -109,6 +114,7 @@ export class BackupClient implements BackupClientContract {
       }),
     });
 
+    onProgress({ phase: "habits", count: data.habits.length });
     const habitIds = await this.upsert({
       rows: data.habits,
       existing: habits,
@@ -130,6 +136,7 @@ export class BackupClient implements BackupClientContract {
       }),
     });
 
+    onProgress({ phase: "logs", count: data.logs.length });
     // A day already marked stays as is. A deleted or new day is created with a fresh clientId:
     // the server restores the row of the same (habit, day) instead of inserting
     const marked = new Set(

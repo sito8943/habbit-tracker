@@ -46,16 +46,13 @@
   @apply grid grid-cols-2 gap-2.5 md:grid-cols-3 2xl:grid-cols-4;
 }
 
-.habit-list__empty {
-  @apply flex flex-col gap-1;
+.habit-list__done {
+  @apply m-0 flex items-center gap-2 text-sm font-medium text-on-surface-variant;
 }
 
-.habit-list__empty-title {
-  @apply m-0 text-base text-on-surface;
-}
-
-.habit-list__empty-hint {
-  @apply m-0 text-sm text-on-surface-variant;
+/* Reloading: the old habits stay, only dimmed; the checks keep working */
+.habit-list[data-fetching="true"] {
+  @apply opacity-70 transition-opacity duration-200;
 }
 
 /* --habit-color is set per row */
@@ -81,7 +78,7 @@
 }
 
 .habit-row__name {
-  @apply truncate text-base leading-6 font-medium;
+  @apply line-clamp-2 text-base leading-6 font-medium [overflow-wrap:anywhere];
 }
 
 .habit-row__sub {

@@ -17,8 +17,14 @@ const Recovery = () => {
       error={formError}
       success={isSent ? t("recovery.sent") : null}
       actions={
-        <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
-          {isSubmitting ? t("recovery.submitting") : t("recovery.submit")}
+        <Button
+          type="submit"
+          variant="filled"
+          color="primary"
+          loading={isSubmitting}
+          loadingLabel={t("recovery.submitting")}
+        >
+          {t("recovery.submit")}
         </Button>
       }
       footer={

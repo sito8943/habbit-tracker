@@ -82,6 +82,21 @@
         "importing": "Importando...",
         "cancel": "Cancelar",
         "close": "Cerrar"
+      },
+      "exporting": "Exportando...",
+      "progress": {
+        "reading": "Leyendo el archivo...",
+        "existing": "Revisando tus datos actuales...",
+        "categories_one": "Combinando {{count}} categoría...",
+        "categories_other": "Combinando {{count}} categorías...",
+        "habits_one": "Combinando {{count}} hábito...",
+        "habits_other": "Combinando {{count}} hábitos...",
+        "logs_one": "Combinando {{count}} registro...",
+        "logs_other": "Combinando {{count}} registros...",
+        "export": {
+          "reading": "Reuniendo tus datos...",
+          "saving": "Guardando el archivo..."
+        }
       }
     },
     "about": {

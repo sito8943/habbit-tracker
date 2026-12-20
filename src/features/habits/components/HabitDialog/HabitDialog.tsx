@@ -122,8 +122,15 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
       ) : null}
       <div className="habit-dialog__footer">
         <div className="habit-dialog__actions">
-          <Button type="submit" variant="filled" color="primary" disabled={!canSave || isSaving}>
-            {isSaving ? t("dialog.saving") : t("dialog.save")}
+          <Button
+            type="submit"
+            variant="filled"
+            color="primary"
+            disabled={!canSave}
+            loading={isSaving}
+            loadingLabel={t("dialog.saving")}
+          >
+            {t("dialog.save")}
           </Button>
           <Button variant="outlined" color="primary" disabled={isSaving} onClick={onClose}>
             {t("actions.cancel")}

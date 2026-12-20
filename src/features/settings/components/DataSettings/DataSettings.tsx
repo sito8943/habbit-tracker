@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/Button";
 import { Notice } from "@/shared/components/Notice";
 import { ImportBackupDialog } from "@/features/backup/components";
-import { useExportBackup, useImportBackup } from "@/features/backup/hooks";
+import { importProgressText, useExportBackup, useImportBackup } from "@/features/backup/hooks";
 import { SettingsSection } from "@/features/settings/components/SettingsSection";
 import "./styles.css";
 
@@ -25,6 +25,13 @@ const DataSettings = () => {
   };
 
   const { fileError, imported, importFailed } = importer;
+  const importStep = importProgressText(importer.progress, importer.isReading);
+  // What the long step in flight is doing, in words (the buttons alone do not say)
+  const progressText = exporter.phase
+    ? t(`settings.data.progress.export.${exporter.phase}`)
+    : importStep
+      ? t(`settings.data.progress.${importStep.key}`, { count: importStep.count })
+      : null;
 
   return (
     <SettingsSection title={t("settings.data.title")}>
@@ -36,12 +43,17 @@ const DataSettings = () => {
             importer.cancel();
             exporter.mutate();
           }}
-          disabled={exporter.isPending}
+          loading={exporter.isPending}
+          loadingLabel={t("settings.data.exporting")}
         >
           <FontAwesomeIcon icon={faFileExport} fixedWidth aria-hidden="true" />
           {t("settings.data.export")}
         </Button>
-        <Button variant="outlined" onClick={() => fileInput.current?.click()}>
+        <Button
+          variant="outlined"
+          onClick={() => fileInput.current?.click()}
+          disabled={importer.isReading}
+        >
           <FontAwesomeIcon icon={faFileImport} fixedWidth aria-hidden="true" />
           {t("settings.data.import")}
         </Button>
@@ -55,6 +67,9 @@ const DataSettings = () => {
           onChange={onFileChange}
         />
       </div>
+      {progressText && importer.pending === null ? (
+        <Notice tone="info">{progressText}</Notice>
+      ) : null}
       {exporter.isSuccess && (
         <Notice tone="success">{t("settings.data.exported", { file: exporter.data })}</Notice>
       )}
@@ -92,6 +107,7 @@ const DataSettings = () => {
             categories: importer.pending.categories.length,
           }}
           isImporting={importer.isImporting}
+          progressText={progressText}
           onCancel={importer.cancel}
           onConfirm={importer.confirm}
         />

@@ -14,7 +14,7 @@ describe("SelectedHabitCard", () => {
 
     renderWithProviders(
       <MemoryRouter>
-        <HabitList />
+        <HabitList onNewHabit={() => {}} />
         <SelectedHabitCard />
       </MemoryRouter>,
       { apiManager }

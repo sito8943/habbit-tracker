@@ -1,7 +1,11 @@
 @reference "@/index.css";
 
 .notice {
-  @apply rounded-xl border border-solid px-2 py-1 text-sm;
+  @apply flex items-start gap-2 rounded-xl border border-solid px-2 py-1 text-sm;
+}
+
+.notice__icon {
+  @apply mt-0.5 shrink-0;
 }
 
 .notice--neutral {

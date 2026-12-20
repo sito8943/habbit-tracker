@@ -10,3 +10,8 @@ export type HabitRowProps = {
   onSelect: (habitId: number) => void;
   onToggle: (habitId: number) => void;
 };
+
+export type HabitListProps = {
+  /** Opens the new habit dialog (the first-use empty state's button) */
+  onNewHabit: () => void;
+};

@@ -17,8 +17,14 @@ const UpdatePassword = () => {
       error={formError}
       success={isDone ? t("updatePassword.sent") : null}
       actions={
-        <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
-          {isSubmitting ? t("updatePassword.submitting") : t("updatePassword.submit")}
+        <Button
+          type="submit"
+          variant="filled"
+          color="primary"
+          loading={isSubmitting}
+          loadingLabel={t("updatePassword.submitting")}
+        >
+          {t("updatePassword.submit")}
         </Button>
       }
       footer={

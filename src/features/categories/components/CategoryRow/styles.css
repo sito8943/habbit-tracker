@@ -14,7 +14,7 @@
 }
 
 .category-row__name {
-  @apply truncate text-base leading-6 font-medium;
+  @apply line-clamp-2 text-base leading-6 font-medium [overflow-wrap:anywhere];
 }
 
 .category-row__sub {

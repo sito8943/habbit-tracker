@@ -216,6 +216,28 @@ describe("DataSettings", () => {
   });
 
   describe("import (signed in)", () => {
+    it("says what the import is doing while it runs", async () => {
+      const api = createMockApi();
+      const server = api.fetchFn.getMockImplementation()!;
+      let release = () => {};
+      const gate = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      api.fetchFn.mockImplementation(async (input, init) => {
+        if (init?.method === "POST" && String(input).endsWith("/logs/batch")) await gate;
+        return server(input, init);
+      });
+      renderWithProviders(<DataSettings />, { apiManager: api.apiManager });
+
+      pickFile(backupFile());
+      const dialog = await screen.findByRole("dialog");
+      fireEvent.click(within(dialog).getByRole("button", { name: "Import" }));
+
+      expect(await within(dialog).findByText("Merging 1 check-in...")).toBeInTheDocument();
+      release();
+      await screen.findByText(/Import complete/);
+    });
+
     it("updates known habits by clientId and creates the rest through the batch endpoints", async () => {
       const api = createMockApi({
         habits: [{ id: 1, clientId: "h-1", name: "Old name", color: "#000000" }],

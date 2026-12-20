@@ -47,8 +47,15 @@ const CategoryDialog = ({ open, category, onClose }: CategoryDialogProps) => {
         </p>
       ) : null}
       <div className="category-dialog__actions">
-        <Button type="submit" variant="filled" color="primary" disabled={!canSave || isSaving}>
-          {isSaving ? t("dialog.saving") : t("dialog.save")}
+        <Button
+          type="submit"
+          variant="filled"
+          color="primary"
+          disabled={!canSave}
+          loading={isSaving}
+          loadingLabel={t("dialog.saving")}
+        >
+          {t("dialog.save")}
         </Button>
         <Button variant="outlined" color="primary" disabled={isSaving} onClick={onClose}>
           {t("actions.cancel")}
