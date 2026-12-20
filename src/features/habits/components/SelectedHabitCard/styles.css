@@ -14,7 +14,7 @@
 }
 
 .selected-habit__name {
-  @apply m-0 truncate text-3xl leading-8;
+  @apply m-0 line-clamp-2 min-w-0 text-3xl leading-8 [overflow-wrap:anywhere];
 }
 
 .selected-habit__frequency {
