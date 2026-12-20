@@ -19,6 +19,7 @@ export const useRecovery = () => {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isSubmitting) return;
     setFormError(null);
     setIsSent(false);
     if (!email.trim()) {

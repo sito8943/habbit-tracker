@@ -6,6 +6,10 @@ export type ButtonColor = "primary" | "secondary" | "info" | "success" | "warnin
 export type BaseButtonPropsType = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color"> & {
   color?: ButtonColor;
   variant?: ButtonVariant;
+  /** Shows a spinner in place of the label's width change and ignores clicks (like `disabled`) */
+  loading?: boolean;
+  /** Accessible text while `loading` */
+  loadingLabel?: string;
 };
 
 export type IconButtonPropsType = Omit<BaseButtonPropsType, "aria-label" | "children"> & {

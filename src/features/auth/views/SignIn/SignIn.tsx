@@ -30,8 +30,14 @@ const SignIn = () => {
       error={formError}
       actions={
         <div className="sign-in__cta">
-          <Button type="submit" variant="filled" color="primary" disabled={isSubmitting}>
-            {isSubmitting ? t("signIn.submitting") : t("signIn.submit")}
+          <Button
+            type="submit"
+            variant="filled"
+            color="primary"
+            loading={isSubmitting}
+            loadingLabel={t("signIn.submitting")}
+          >
+            {t("signIn.submit")}
           </Button>
           <Button variant="outlined" disabled={isSubmitting} onClick={continueAsGuest}>
             {t("signIn.guest")}
