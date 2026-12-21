@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "./Home";
 import { createMockApi, type MockApi, type MockApiSeed } from "@/test/mockApi";
 import { jsonResponse } from "@/test/http";
+import { holdGets } from "@/test/holdGets";
 import { DEFAULT_HABIT_LIST_OPTIONS, HabitView } from "@/features/habits/hooks";
 import { HABIT_LIST_OPTIONS_STORAGE_KEY } from "@/features/habits/hooks/useHabitList/constants";
 import { createTestQueryClient, renderWithProviders } from "@/test/renderWithProviders";
@@ -22,45 +23,7 @@ const renderHome = (seed?: MockApiSeed) => {
   return { api, queryClient };
 };
 
-type Gate = { release: () => void; fail: (requestId?: string) => void; stop: () => void };
-
-/**
- * Holds every GET /habits until `release` (served normally) or `fail` (HTTP 500); `stop` lets
- * later requests through untouched
- */
-const holdHabitsGets = (api: MockApi): Gate => {
-  const server = api.fetchFn.getMockImplementation()!;
-  let held = true;
-  let answer: "ok" | "fail" = "ok";
-  let failedRequestId: string | undefined;
-  let release = () => {};
-  const gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  api.fetchFn.mockImplementation(async (input, init) => {
-    const isGet = (init?.method ?? "GET") === "GET";
-    if (held && isGet && new URL(String(input), "http://x").pathname.endsWith("/habits")) {
-      await gate;
-      if (answer === "fail") {
-        const failed = jsonResponse(500, { message: "boom" });
-        if (failedRequestId) failed.headers.set("X-Request-Id", failedRequestId);
-        return failed;
-      }
-    }
-    return server(input, init);
-  });
-  return {
-    release,
-    fail: (requestId) => {
-      answer = "fail";
-      failedRequestId = requestId;
-      release();
-    },
-    stop: () => {
-      held = false;
-    },
-  };
-};
+const holdHabitsGets = (api: MockApi) => holdGets(api, "habits");
 
 const HABIT = { id: 1, name: "Read", color: "#3498db" };
 
