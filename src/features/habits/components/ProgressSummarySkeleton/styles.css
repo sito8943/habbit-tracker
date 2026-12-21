@@ -1,0 +1,26 @@
+@reference "@/index.css";
+
+/* Same card as ProgressSummary: padding 16/12, count line, track, heatmap */
+.progress-summary-skeleton {
+  @apply flex min-w-0 flex-col gap-2 rounded-xl border border-solid border-outline-variant bg-surface px-4 py-3 shadow-1;
+}
+
+.progress-summary-skeleton__bar {
+  @apply flex items-center gap-2;
+}
+
+.progress-summary-skeleton__count {
+  @apply h-5 w-24 rounded;
+}
+
+.progress-summary-skeleton__percent {
+  @apply h-4 w-10 rounded;
+}
+
+.progress-summary-skeleton__track {
+  @apply block h-1.5 w-full rounded-xs;
+}
+
+.progress-summary-skeleton__heatmap {
+  @apply mt-4 block h-27.25 w-full rounded-lg;
+}

@@ -1,0 +1,34 @@
+@reference "@/index.css";
+
+.rows-skeleton__label {
+  @apply sr-only;
+}
+
+.rows-skeleton__list {
+  @apply m-0 flex list-none flex-col gap-2.5 p-0;
+}
+
+/* Same box as a habit row: tile 40, check 44, padding 12 */
+.rows-skeleton__row {
+  @apply flex items-center gap-3.5 rounded-xl border border-solid border-outline-variant bg-surface p-3 shadow-1;
+}
+
+.rows-skeleton__tile {
+  @apply size-10 shrink-0 rounded-xl;
+}
+
+.rows-skeleton__body {
+  @apply flex min-w-0 flex-1 flex-col gap-2;
+}
+
+.rows-skeleton__name {
+  @apply h-4 w-2/5 rounded;
+}
+
+.rows-skeleton__sub {
+  @apply h-3 w-1/4 rounded;
+}
+
+.rows-skeleton__check {
+  @apply size-11 shrink-0 rounded-full;
+}

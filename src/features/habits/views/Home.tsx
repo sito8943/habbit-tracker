@@ -10,7 +10,9 @@ import {
   HabitList,
   NewHabitFab,
   ProgressSummary,
+  ProgressSummarySkeleton,
   SelectedHabitCard,
+  SelectedHabitSkeleton,
   ShortcutsDialog,
 } from "@/features/habits/components";
 import {
@@ -24,7 +26,7 @@ import "./styles.css";
 /** Today: the week strip and progress on top, habits on the left, the picked habit on the right */
 const Home = () => {
   const { t } = useTranslation("habits");
-  const { greeting, dateLabel, isToday, backToToday, hasHabits } = useTodayView();
+  const { greeting, dateLabel, isToday, backToToday, hasHabits, isLoading } = useTodayView();
 
   const [newOpen, setNewOpen] = useState(false);
   const track = useTrackFeature();
@@ -68,12 +70,13 @@ const Home = () => {
       </header>
       <div className="today__columns">
         <div className="today__main">
-          {hasHabits ? <ProgressSummary /> : null}
+          {hasHabits ? <ProgressSummary /> : isLoading ? <ProgressSummarySkeleton /> : null}
           <HabitList onNewHabit={openNew} />
         </div>
-        {hasHabits ? (
+        {/* While loading, the side column is already there so the list keeps its width on load */}
+        {hasHabits || isLoading ? (
           <div className="today__side">
-            <SelectedHabitCard />
+            {hasHabits ? <SelectedHabitCard /> : <SelectedHabitSkeleton />}
           </div>
         ) : null}
       </div>

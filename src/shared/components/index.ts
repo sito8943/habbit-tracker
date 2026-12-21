@@ -8,6 +8,7 @@ export * from "./Logo";
 export * from "./LogoMark";
 export * from "./Sidebar";
 export * from "./Notice";
+export * from "./RowsSkeleton";
 export * from "./ThemeToggle";
 export * from "./UpdateDialog";
 export * from "./SplashScreen";

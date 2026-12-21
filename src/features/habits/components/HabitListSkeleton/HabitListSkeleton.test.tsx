@@ -20,6 +20,6 @@ describe("HabitListSkeleton", () => {
 
     expect(screen.getByText("Loading habits").closest("[role=status]")).toBeInTheDocument();
     expect(document.querySelector(".habit-list-skeleton__card")).toBeNull();
-    expect(document.querySelectorAll(".sito-ui-skeleton__item")).toHaveLength(4);
+    expect(document.querySelectorAll(".rows-skeleton__row")).toHaveLength(4);
   });
 });

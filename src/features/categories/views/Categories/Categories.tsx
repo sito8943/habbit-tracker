@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { Skeleton } from "@sito/ui";
 import { BackLink } from "@/shared/components/BackLink";
 import { DataStatus } from "@/shared/components/DataStatus";
 import { Fab } from "@/shared/components/Fab";
 import { Notice } from "@/shared/components/Notice";
+import { RowsSkeleton } from "@/shared/components/RowsSkeleton";
 import {
   CategoryDialog,
   CategoryRow,
@@ -56,7 +56,7 @@ const Categories = () => {
         <DataStatus
           status={isLoading ? "loading" : "error"}
           loadingLabel={t("loading")}
-          skeleton={<Skeleton variant="rows" count={3} label={t("loading")} />}
+          skeleton={<RowsSkeleton count={3} label={t("loading")} />}
           message={t("loadFailed")}
           onRetry={retry}
           errorId={loadErrorId}

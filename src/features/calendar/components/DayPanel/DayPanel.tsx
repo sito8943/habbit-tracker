@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Skeleton } from "@sito/ui";
 import { DataStatus } from "@/shared/components/DataStatus";
 import { Notice } from "@/shared/components/Notice";
+import { RowsSkeleton } from "@/shared/components/RowsSkeleton";
 import { HabitCheck, HabitTile } from "@/features/habits/components";
 import { useDayPanel } from "@/features/calendar/hooks";
 import "./styles.css";
@@ -36,7 +36,7 @@ const DayPanel = () => {
         <DataStatus
           status={isLoading ? "loading" : "error"}
           loadingLabel={t("panel.loading")}
-          skeleton={<Skeleton variant="rows" count={3} label={t("panel.loading")} />}
+          skeleton={<RowsSkeleton count={3} label={t("panel.loading")} />}
           message={t("panel.loadFailed")}
           onRetry={retry}
           errorId={loadErrorId}

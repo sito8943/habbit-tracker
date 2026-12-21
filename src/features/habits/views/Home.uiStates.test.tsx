@@ -43,11 +43,16 @@ describe("Today loading, error and empty states", () => {
     expect(screen.getByText("Loading habits").closest("[role=status]")).toBeInTheDocument();
     expect(screen.queryByText("No habits yet.")).not.toBeInTheDocument();
 
+    // The progress and side cards are already there as placeholders, so the list keeps its width
+    expect(document.querySelector(".progress-summary-skeleton")).toBeInTheDocument();
+    expect(document.querySelector(".today__side .selected-habit-skeleton")).toBeInTheDocument();
+
     gate.release();
     expect(
       await screen.findByRole("checkbox", { name: "Mark Read as done" }, { timeout: 10_000 })
     ).toBeInTheDocument();
     expect(screen.queryByText("Loading habits")).not.toBeInTheDocument();
+    expect(document.querySelector(".selected-habit-skeleton")).not.toBeInTheDocument();
   });
 
   it("shows grid-shaped placeholders while the habits load in the grid view", async () => {

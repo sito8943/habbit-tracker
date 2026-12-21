@@ -52,6 +52,8 @@
   --color-status-today: #b5761a;
   --color-status-today-text: #9a6410;
   --color-heat-0: #e1e5ea;
+  /* Loading placeholders: visible on the page background and on white cards */
+  --color-skeleton: #bec7d4;
   --color-heat-1: #a8ddd0;
   --color-heat-2: #5cbfa6;
   --color-heat-3: #1f9c80;
@@ -121,6 +123,7 @@
     --color-status-today: #ebb04a;
     --color-status-today-text: #ebb04a;
     --color-heat-0: #2e3440;
+    --color-skeleton: #3e4553;
     --color-heat-1: #1f5a4c;
     --color-heat-2: #2a8a72;
     --color-heat-3: #3dbfa0;
@@ -169,6 +172,7 @@
   --color-status-today: #ebb04a;
   --color-status-today-text: #ebb04a;
   --color-heat-0: #2e3440;
+  --color-skeleton: #3e4553;
   --color-heat-1: #1f5a4c;
   --color-heat-2: #2a8a72;
   --color-heat-3: #3dbfa0;
@@ -183,6 +187,7 @@
 
 /* @sito/ui themed with the FocusHabit roles. */
 :root {
+  --sito-ui-skeleton-color: var(--color-skeleton);
   --sito-ui-color-text: var(--color-on-surface);
   --sito-ui-color-text-muted: var(--color-on-surface-variant);
   --sito-ui-color-surface: var(--color-surface);
@@ -262,6 +267,40 @@ h3 {
   font-family: var(--font-display);
   font-weight: 400;
   color: var(--color-tertiary);
+}
+
+/* Loading placeholders (shared by every skeleton): a shape pulses, the group fades in after a short
+   delay so a fast answer never flashes it, like the @sito/ui skeleton */
+.skeleton-fade {
+  animation: skeleton-in var(--sito-ui-motion-duration-loading-in, 200ms)
+    var(--sito-ui-motion-loading-delay, 500ms) var(--sito-ui-motion-easing-standard, ease-out) both;
+}
+
+.skeleton-shape {
+  background-color: var(--color-skeleton);
+  animation: skeleton-pulse 2s var(--sito-ui-motion-easing-standard, ease-in-out) infinite;
+}
+
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-fade,
+  .skeleton-shape {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

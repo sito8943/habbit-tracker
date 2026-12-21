@@ -3,7 +3,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { Navigate } from "react-router";
-import { Skeleton } from "@sito/ui";
 import { CategoryChip } from "@/features/categories/components/CategoryChip";
 import { BackLink } from "@/shared/components/BackLink";
 import { Button } from "@/shared/components/Button";
@@ -12,6 +11,7 @@ import { AppRoute } from "@/shared/utils/routes";
 import {
   DeleteHabitDialog,
   GoalProgress,
+  HabitDetailSkeleton,
   HabitDialog,
   HabitTile,
   Heatmap,
@@ -56,7 +56,7 @@ const HabitDetail = () => {
           <DataStatus
             status={isLoading ? "loading" : "error"}
             loadingLabel={t("detail.loading")}
-            skeleton={<Skeleton variant="block" label={t("detail.loading")} />}
+            skeleton={<HabitDetailSkeleton />}
             message={t("detail.loadFailed")}
             onRetry={retry}
             errorId={loadErrorId}
