@@ -37,12 +37,12 @@ export const useHabitDetail = (): UseHabitDetailResult => {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
 
-  const found = habits.find((candidate) => candidate.id === habitId);
+  const found = habits?.find((candidate) => candidate.id === habitId);
 
   const habit = useMemo<HabitDetailViewModel | null>(() => {
     if (!found) return null;
     const todayDate = today();
-    const logged = getLoggedDays(logs, found.id);
+    const logged = getLoggedDays(logs ?? [], found.id);
     const schedule = createHabitSchedule(found, logged, weekStart);
     const isQuit = isQuitHabit(found);
     // Build: days done. Quit: days without a relapse since the start

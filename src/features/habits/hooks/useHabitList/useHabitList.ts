@@ -35,7 +35,6 @@ export const useHabitList = (): UseHabitListResult => {
     isSyncing,
     isRefreshing,
     isLoading,
-    hasLoaded,
     loadError,
     retry,
   } = useHabitsContext();
@@ -52,10 +51,10 @@ export const useHabitList = (): UseHabitListResult => {
   const all = useMemo(
     () =>
       sortByTime(
-        habits.map((habit) =>
+        (habits ?? []).map((habit) =>
           mapHabitToListItem(
             habit,
-            logs,
+            logs ?? [],
             selectedDate,
             selectedHabitId,
             t,
@@ -109,7 +108,7 @@ export const useHabitList = (): UseHabitListResult => {
     isGrouped,
     others,
     // Only a loaded answer can say "no habits"; while loading or after a failure it cannot
-    isEmpty: hasLoaded && all.length === 0,
+    isEmpty: habits !== undefined && all.length === 0,
     emptyReason: items.length > 0 ? null : open.length > 0 ? "noMatch" : "nothingDue",
     allDone: items.length > 0 && items.every((habit) => habit.done),
     options,

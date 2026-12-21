@@ -28,7 +28,7 @@ export const useProgressSummary = (columns: number): UseProgressSummaryResult =>
   }, [track]);
 
   const schedules = useMemo(
-    () => createSchedules(habits, logs, weekStart),
+    () => createSchedules(habits ?? [], logs ?? [], weekStart),
     [habits, logs, weekStart]
   );
   const due = useMemo(

@@ -44,7 +44,8 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   } = useDeleteHabitMutation();
   const { toggle: toggleHabitLog, isPending: isTogglingLog } = useToggleLogMutation();
 
-  const habits = useMemo(() => habitsQuery.data ?? [], [habitsQuery.data]);
+  const habits = habitsQuery.data;
+  const logs = logsQuery.data;
 
   const addHabit = useCallback(
     (input: CreateHabitInput, onDone?: () => void) => {
@@ -111,7 +112,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
           track(
             getToggleFeature(
               logId,
-              habits.find((habit) => habit.id === habitId)
+              habits?.find((habit) => habit.id === habitId)
             )
           );
         },
@@ -143,13 +144,12 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
 
   // Habits that never loaded are told by the list itself (`loadError`, with Retry); the rest is a
   // notice above the list. A failed toggle gets a toast (see `toggleLog`)
-  const loadError = habitsQuery.data === undefined ? mergeErrors(habitsQuery.error) : null;
+  const loadError = habits === undefined ? mergeErrors(habitsQuery.error) : null;
   const error = mergeErrors(
     loadError ? null : habitsQuery.error,
     logsQuery.error,
     deleteHabitError
   );
-  const hasLoaded = habitsQuery.data !== undefined;
   const retryHabitsQuery = habitsQuery.refetch;
   const retryLogsQuery = logsQuery.refetch;
   const retry = useCallback(() => {
@@ -167,12 +167,12 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   // Log toggles are optimistic, so saving or refetching logs never locks the checks
   const isSyncing = isCreatingHabit || isUpdatingHabit || isDeletingHabit;
   // Reloading with the old habits on screen: the list fades but stays usable
-  const isRefreshing = habitsQuery.isFetching && hasLoaded;
+  const isRefreshing = habitsQuery.isFetching && habits !== undefined;
 
   const contextValue = useMemo<HabitsContextType>(
     () => ({
       habits,
-      logs: logsQuery.data ?? [],
+      logs,
       selectedDate,
       selectedHabitId,
       addHabit,
@@ -182,7 +182,6 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       selectDate,
       selectHabit,
       isLoading,
-      hasLoaded,
       loadError,
       retry,
       isSyncing,
@@ -197,7 +196,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
     }),
     [
       habits,
-      logsQuery.data,
+      logs,
       selectedDate,
       selectedHabitId,
       addHabit,
@@ -207,7 +206,6 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       selectDate,
       selectHabit,
       isLoading,
-      hasLoaded,
       loadError,
       retry,
       isSyncing,

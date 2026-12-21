@@ -25,14 +25,14 @@ export const useSelectedHabit = (): UseSelectedHabitResult => {
   } = useHabitsContext();
 
   const habit = useMemo<SelectedHabitViewModel | null>(() => {
-    const found = habits.find((candidate) => candidate.id === selectedHabitId);
+    const found = habits?.find((candidate) => candidate.id === selectedHabitId);
     if (!found) return null;
     const {
       current: streak,
       best: bestStreak,
       unit,
-    } = createHabitSchedule(found, getLoggedDays(logs, found.id), weekStart).streak();
-    const logged = isLogged(logs, found.id, selectedDate);
+    } = createHabitSchedule(found, getLoggedDays(logs ?? [], found.id), weekStart).streak();
+    const logged = isLogged(logs ?? [], found.id, selectedDate);
     const isQuit = isQuitHabit(found);
     const action = getActionText({ logged, isToday: selectedDate === today(), isQuit }, t);
     return {

@@ -20,16 +20,16 @@ export const useDayPanel = (): UseDayPanelResult => {
 
   // Like Today: the habits open that day (due, or a flexible one with its quota still open)
   const { items, done, total } = useMemo(() => {
-    const schedules = createSchedules(habits, logs, weekStart);
+    const schedules = createSchedules(habits ?? [], logs ?? [], weekStart);
     // The same count as the calendar cell: only what is due counts
     const due = schedules.filter((schedule) => schedule.isDue(selectedDate));
-    const habitItems = habits
+    const habitItems = (habits ?? [])
       .filter((_, index) => schedules[index].isOpen(selectedDate))
       .map((habit) => ({
         id: habit.id,
         name: habit.name,
         icon: habit.icon,
-        logged: isLogged(logs, habit.id, selectedDate),
+        logged: isLogged(logs ?? [], habit.id, selectedDate),
         isQuit: isQuitHabit(habit),
         checkLabel: tHabits(isQuitHabit(habit) ? "list.markRelapse" : "list.markDone", {
           name: habit.name,

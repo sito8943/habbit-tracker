@@ -31,7 +31,7 @@ export const useCategoriesView = (): UseCategoriesViewResult => {
   const [deleting, setDeleting] = useState<Category | null>(null);
 
   const items = useMemo(
-    () => buildCategoryItems(categories, habits, spanish),
+    () => buildCategoryItems(categories, habits ?? [], spanish),
     [categories, habits, spanish]
   );
   const suggestionItems = useMemo(
