@@ -238,7 +238,9 @@
     "nextTomorrow": "Tomorrow",
     "endDate": "End date",
     "ended": "Ended",
-    "period": "This period"
+    "period": "This period",
+    "loading": "Loading habit",
+    "loadFailed": "Couldn’t load this habit."
   },
   "units": {
     "days_one": "day",

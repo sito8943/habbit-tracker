@@ -77,6 +77,10 @@ export type UseHabitDetailResult = {
   /** The stored habit, for the edit dialog */
   source: Habit | undefined;
   isLoading: boolean;
+  /** The habits never loaded: show the failure with Retry, not a missing habit */
+  loadError: Error | null;
+  loadErrorId: string | undefined;
+  retry: () => void;
   /** Habits loaded and none has the id from the route */
   notFound: boolean;
   isSyncing: boolean;

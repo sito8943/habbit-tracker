@@ -14,7 +14,18 @@ export const useDayPanel = (): UseDayPanelResult => {
   const { t, i18n } = useTranslation("calendar");
   const { t: tHabits } = useTranslation("habits");
   const language = i18n.resolvedLanguage;
-  const { habits, logs, selectedDate, toggleLog, error, isSyncing } = useHabitsContext();
+  const {
+    habits,
+    logs,
+    selectedDate,
+    toggleLog,
+    error,
+    isLoading,
+    loadError,
+    loadErrorId,
+    retry,
+    isSyncing,
+  } = useHabitsContext();
 
   const { weekStart } = useWeekStart();
 
@@ -53,6 +64,10 @@ export const useDayPanel = (): UseDayPanelResult => {
     habits: items,
     isPast: selectedDate < today(),
     error,
+    isLoading,
+    loadError,
+    loadErrorId,
+    retry,
     isSyncing,
     onToggle: toggleLog,
   };

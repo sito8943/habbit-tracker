@@ -28,6 +28,8 @@ export type HabitsContextType = {
   isLoading: boolean;
   /** The habits never loaded and the request failed: not the same as "no habits" */
   loadError: Error | null;
+  /** Request id the server gave the failed load; none when it sent none */
+  loadErrorId: string | undefined;
   /** Asks again for whatever failed (habits, logs) */
   retry: () => void;
   /** A habit is being saved or deleted */

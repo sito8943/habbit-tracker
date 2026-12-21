@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { Skeleton } from "@sito/ui";
+import { DataStatus } from "@/shared/components/DataStatus";
 import { Notice } from "@/shared/components/Notice";
 import { HabitCheck, HabitTile } from "@/features/habits/components";
 import { useDayPanel } from "@/features/calendar/hooks";
@@ -7,8 +9,22 @@ import "./styles.css";
 /** The selected day: how much got done, and its habits to check or uncheck */
 const DayPanel = () => {
   const { t } = useTranslation("calendar");
-  const { weekday, dateLabel, done, total, summary, habits, isPast, error, isSyncing, onToggle } =
-    useDayPanel();
+  const {
+    weekday,
+    dateLabel,
+    done,
+    total,
+    summary,
+    habits,
+    isPast,
+    error,
+    isLoading,
+    loadError,
+    loadErrorId,
+    retry,
+    isSyncing,
+    onToggle,
+  } = useDayPanel();
 
   return (
     <aside className="day-panel" aria-label={t("panel.ariaLabel")}>
@@ -16,12 +32,23 @@ const DayPanel = () => {
         <span className="day-panel__weekday">{weekday}</span>
         <h2 className="day-panel__date">{dateLabel}</h2>
       </div>
-      <div className="day-panel__stat">
-        <span className="day-panel__count">
-          {done}/{total}
-        </span>
-        <span className="day-panel__summary">{summary}</span>
-      </div>
+      {isLoading || loadError ? (
+        <DataStatus
+          status={isLoading ? "loading" : "error"}
+          loadingLabel={t("panel.loading")}
+          skeleton={<Skeleton variant="rows" count={3} label={t("panel.loading")} />}
+          message={t("panel.loadFailed")}
+          onRetry={retry}
+          errorId={loadErrorId}
+        />
+      ) : (
+        <div className="day-panel__stat">
+          <span className="day-panel__count">
+            {done}/{total}
+          </span>
+          <span className="day-panel__summary">{summary}</span>
+        </div>
+      )}
       {error ? (
         <Notice role="alert" tone="error">
           {error.message}

@@ -238,7 +238,9 @@
     "nextTomorrow": "Mañana",
     "endDate": "Fecha de fin",
     "ended": "Terminado",
-    "period": "Este periodo"
+    "period": "Este periodo",
+    "loading": "Cargando hábito",
+    "loadFailed": "No se pudo cargar este hábito."
   },
   "units": {
     "days_one": "día",

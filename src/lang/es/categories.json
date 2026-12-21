@@ -13,7 +13,8 @@
     "habitCount_many": "{{count}} hábitos",
     "habitCount_other": "{{count}} hábitos",
     "edit": "Editar {{name}}",
-    "delete": "Eliminar {{name}}"
+    "delete": "Eliminar {{name}}",
+    "habitCount_zero": "Sin hábitos"
   },
   "suggestions": {
     "title": "Sugeridas",
@@ -36,5 +37,7 @@
   "conflict": {
     "changed": "Esta categoría cambió en otro dispositivo. Revísala y guarda de nuevo.",
     "deleted": "Esta categoría se eliminó en otro dispositivo."
-  }
+  },
+  "loading": "Cargando categorías",
+  "loadFailed": "No se pudieron cargar tus categorías."
 }

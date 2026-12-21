@@ -27,6 +27,8 @@
       "allDone": "Every habit done",
       "noneDone": "Nothing logged",
       "someDone": "Habits done"
-    }
+    },
+    "loading": "Loading the day",
+    "loadFailed": "Couldn’t load your habits."
   }
 }

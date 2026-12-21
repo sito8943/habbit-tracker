@@ -18,17 +18,20 @@ export const countHabitsByCategory = (habits: readonly Habit[]): Map<number, num
   return counts;
 };
 
-/** @returns a row per category, with its name in the current language and its habit count */
+/**
+ * @returns a row per category, with its name in the current language and its habit count (none
+ *   while `habits` is undefined)
+ */
 export const buildCategoryItems = (
   categories: readonly Category[],
-  habits: readonly Habit[],
+  habits: readonly Habit[] | undefined,
   spanish: boolean
 ): CategoryItem[] => {
-  const counts = countHabitsByCategory(habits);
+  const counts = habits ? countHabitsByCategory(habits) : undefined;
   return categories.map((category) => ({
     category,
     name: displayName(category, spanish),
-    habitCount: counts.get(category.id) ?? 0,
+    habitCount: counts ? (counts.get(category.id) ?? 0) : undefined,
     style: createCategoryStyle(category.color),
   }));
 };

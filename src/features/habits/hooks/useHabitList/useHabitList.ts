@@ -4,7 +4,6 @@ import { findCategoryChip, toCategoryChip } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
 import { isSpanish } from "@/features/categories/utils";
 import { useWeekStart } from "@/features/settings/providers/WeekStart";
-import { getRequestId } from "@/shared/lib/api";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import useLocalStorage from "@/shared/hooks/useLocalStorage";
 import { DEFAULT_HABIT_LIST_OPTIONS, HABIT_LIST_OPTIONS_STORAGE_KEY } from "./constants";
@@ -37,6 +36,7 @@ export const useHabitList = (): UseHabitListResult => {
     isRefreshing,
     isLoading,
     loadError,
+    loadErrorId,
     retry,
   } = useHabitsContext();
   const [stored, setStored] = useLocalStorage(
@@ -124,7 +124,7 @@ export const useHabitList = (): UseHabitListResult => {
     isRefreshing,
     isLoading,
     loadError,
-    loadErrorId: getRequestId(loadError),
+    loadErrorId,
     retry,
     onToggle: toggleLog,
     onSelect: selectHabit,

@@ -32,8 +32,18 @@ export const useHabitDetail = (): UseHabitDetailResult => {
   const habitId = Number(params[RouteParam.HabitId]);
   const navigate = useNavigate();
   const { weekStart } = useWeekStart();
-  const { habits, logs, isLoading, isSyncing, isDeletingHabit, toggleLog, deleteHabit } =
-    useHabitsContext();
+  const {
+    habits,
+    logs,
+    isLoading,
+    loadError,
+    loadErrorId,
+    retry,
+    isSyncing,
+    isDeletingHabit,
+    toggleLog,
+    deleteHabit,
+  } = useHabitsContext();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
 
@@ -103,7 +113,11 @@ export const useHabitDetail = (): UseHabitDetailResult => {
     habit,
     source: found,
     isLoading,
-    notFound: !isLoading && !found,
+    loadError,
+    loadErrorId,
+    retry,
+    // Only a loaded answer can say the habit does not exist, not a failed or pending one
+    notFound: habits !== undefined && !found,
     isSyncing,
     isDeletingHabit,
     confirmOpen,

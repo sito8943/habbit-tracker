@@ -20,6 +20,9 @@ export const useCategoriesView = (): UseCategoriesViewResult => {
   const {
     categories,
     isLoading,
+    loadError,
+    loadErrorId,
+    retry,
     isSyncing,
     error,
     addCategory,
@@ -31,7 +34,7 @@ export const useCategoriesView = (): UseCategoriesViewResult => {
   const [deleting, setDeleting] = useState<Category | null>(null);
 
   const items = useMemo(
-    () => buildCategoryItems(categories, habits ?? [], spanish),
+    () => buildCategoryItems(categories, habits, spanish),
     [categories, habits, spanish]
   );
   const suggestionItems = useMemo(
@@ -79,7 +82,10 @@ export const useCategoriesView = (): UseCategoriesViewResult => {
     items,
     suggestions: suggestionItems,
     isLoading,
-    isEmpty: !isLoading && items.length === 0,
+    loadError,
+    loadErrorId,
+    retry,
+    isEmpty: !isLoading && !loadError && items.length === 0,
     isSyncing,
     error,
     dialogCategory: editing,

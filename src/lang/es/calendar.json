@@ -27,6 +27,8 @@
       "allDone": "Todos los hábitos hechos",
       "noneDone": "Nada registrado",
       "someDone": "Hábitos hechos"
-    }
+    },
+    "loading": "Cargando el día",
+    "loadFailed": "No se pudieron cargar tus hábitos."
   }
 }

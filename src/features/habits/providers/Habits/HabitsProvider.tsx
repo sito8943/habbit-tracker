@@ -11,7 +11,7 @@ import {
 } from "@/features/habits/entities";
 import type { CreateHabitInput, UpdateHabitInput } from "@/features/habits/entities";
 import { useTrackFeature } from "@/shared/lib/featureUsage";
-import { getConflictUpdatedAt, isSyncConflictError } from "@/shared/lib/api";
+import { getConflictUpdatedAt, getRequestId, isSyncConflictError } from "@/shared/lib/api";
 import { today } from "@/features/habits/utils/habits";
 import type { HabitsContextType, HabitsProviderProps } from "./types";
 import { getToggleFeature, mergeErrors, resolveSelectedHabitId } from "./utils";
@@ -145,6 +145,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
   // Habits that never loaded are told by the list itself (`loadError`, with Retry); the rest is a
   // notice above the list. A failed toggle gets a toast (see `toggleLog`)
   const loadError = habits === undefined ? mergeErrors(habitsQuery.error) : null;
+  const loadErrorId = getRequestId(loadError);
   const error = mergeErrors(
     loadError ? null : habitsQuery.error,
     logsQuery.error,
@@ -183,6 +184,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       selectHabit,
       isLoading,
       loadError,
+      loadErrorId,
       retry,
       isSyncing,
       isRefreshing,
@@ -207,6 +209,7 @@ export const HabitsProvider = ({ children }: HabitsProviderProps) => {
       selectHabit,
       isLoading,
       loadError,
+      loadErrorId,
       retry,
       isSyncing,
       isRefreshing,
