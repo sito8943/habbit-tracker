@@ -44,6 +44,7 @@ Habit tracker web app. Auth: sito-auth (`VITE_AUTH_URL`, session in `focus_habit
 - `src/features/{auth,calendar,habits,sync}` feature slices (`components`, `hooks`, `views`, `providers`, `entities`, `utils`)
 - `src/shared` components, hooks, `layouts/View`, `lib/{api,http,query}`, providers (`AppProviders`, `Api`), `utils/constants.ts`
 - `src/test` setup, `renderWithProviders`, `mockApi` (fake servers/habits over fetch)
+- Search existing components/hooks/utils and @sito/\* libs before writing a new helper.
 - Imports: `@/…` alias (= `src/`) for anything outside the folder; `../` is banned by ESLint
 
 ## Don't read
