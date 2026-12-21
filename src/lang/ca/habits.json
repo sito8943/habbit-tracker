@@ -1,0 +1,323 @@
+{
+  "weekdays": {
+    "short": {
+      "mon": "Dl",
+      "tue": "Dt",
+      "wed": "Dc",
+      "thu": "Dj",
+      "fri": "Dv",
+      "sat": "Ds",
+      "sun": "Dg"
+    },
+    "toggle": {
+      "mon": "Dl",
+      "tue": "Dt",
+      "wed": "Dc",
+      "thu": "Dj",
+      "fri": "Dv",
+      "sat": "Ds",
+      "sun": "Dg"
+    },
+    "long": {
+      "mon": "Dilluns",
+      "tue": "Dimarts",
+      "wed": "Dimecres",
+      "thu": "Dijous",
+      "fri": "Divendres",
+      "sat": "Dissabte",
+      "sun": "Diumenge"
+    }
+  },
+  "frequency": {
+    "daily": "Cada dia",
+    "weekdaysNone": "Cap dia triat",
+    "interval_one": "Cada dia",
+    "interval_other": "Cada {{count}} dies",
+    "week_one": "Una vegada per setmana",
+    "week_other": "{{count}} vegades per setmana",
+    "month_one": "Una vegada al mes",
+    "month_other": "{{count}} vegades al mes",
+    "weekdaysMin_one": "Almenys una vegada per setmana: {{days}}",
+    "weekdaysMin_other": "Almenys {{count}} per setmana: {{days}}"
+  },
+  "streak_one": "Ratxa de {{count}} dia",
+  "streak_other": "Ratxa de {{count}} dies",
+  "streak_times_one": "Ratxa de {{count}} vegada",
+  "streak_times_other": "Ratxa de {{count}} vegades",
+  "streak_weeks_one": "Ratxa de {{count}} setmana",
+  "streak_weeks_other": "Ratxa de {{count}} setmanes",
+  "streak_months_one": "Ratxa de {{count}} mes",
+  "streak_months_other": "Ratxa de {{count}} mesos",
+  "actions": {
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "deleting": "Eliminant...",
+    "markToday": "Marca avui com a fet",
+    "markDay": "Marca com a fet",
+    "undoToday": "Desfés avui",
+    "undoDay": "Desfés",
+    "relapseToday": "He recaigut avui",
+    "undoRelapseToday": "Desfés la recaiguda d'avui",
+    "relapseDay": "Vaig recaure aquest dia",
+    "undoRelapseDay": "Desfés aquesta recaiguda"
+  },
+  "colors": {
+    "legend": "Color",
+    "names": {
+      "red": "Vermell",
+      "blue": "Blau",
+      "green": "Verd",
+      "orange": "Taronja",
+      "purple": "Lila",
+      "teal": "Turquesa"
+    }
+  },
+  "celebration": {
+    "title": "Bona feina!",
+    "message": "Tots els hàbits d'avui, fets."
+  },
+  "today": {
+    "greeting": {
+      "morning": "Bon dia",
+      "afternoon": "Bona tarda",
+      "evening": "Bona nit"
+    },
+    "backToToday": "Torna a avui",
+    "dayStrip": "Dies de la setmana"
+  },
+  "list": {
+    "ariaLabel": "Hàbits",
+    "empty": "Encara no tens hàbits.",
+    "emptyHint": "Et porta menys d'un minut. Ho podràs canviar més tard.",
+    "noStreak": "Encara sense ratxa",
+    "openDetails": "Obre els detalls de {{name}}",
+    "markDone": "Marca {{name}} com a fet",
+    "markRelapse": "Marca una recaiguda a {{name}}",
+    "heading": "Hàbits",
+    "others": "Altres dies",
+    "nothingDue": "Res pendent aquest dia.",
+    "toggleFailed": "No s'ha pogut desar, torna-ho a provar.",
+    "loading": "Carregant hàbits",
+    "loadFailed": "No s'han pogut carregar els teus hàbits.",
+    "new": "Afegeix el teu primer hàbit",
+    "allDone": "Tot fet per aquest dia.",
+    "noMatchClear": "Treu els filtres",
+    "refreshing": "Actualitzant",
+    "noMatch_one": "Cap hàbit coincideix amb el filtre actiu.",
+    "noMatch_other": "Cap hàbit coincideix amb els {{count}} filtres actius."
+  },
+  "fab": {
+    "label": "Nou hàbit"
+  },
+  "progress": {
+    "done_one": "{{done}}/{{count}} fet",
+    "done_other": "{{done}}/{{count}} fets"
+  },
+  "selected": {
+    "ariaLabel": "Hàbit seleccionat",
+    "streakLabel": "Ratxa ({{unit}})",
+    "bestStreak": "Millor ratxa",
+    "openDetails": "Mostra els detalls",
+    "delete": "Elimina l'hàbit",
+    "cleanLabel": "Sense recaure ({{unit}})"
+  },
+  "deleteDialog": {
+    "title": "Eliminar «{{name}}»?",
+    "body": "El seu historial també s'eliminarà. No es pot desfer.",
+    "confirm": "Elimina l'hàbit"
+  },
+  "dialog": {
+    "titleNew": "Nou hàbit",
+    "titleEdit": "Edita l'hàbit",
+    "name": "Nom",
+    "namePlaceholder": "p. ex. Llegir 20 minuts",
+    "time": "Hora (opcional)",
+    "timeHint": "Ordena la teva llista. Sense recordatoris.",
+    "goal": "Meta (opcional)",
+    "goalPlaceholder": "p. ex. 100 vegades",
+    "goalHint": "Un total a assolir.",
+    "endDate": "Acaba el (opcional)",
+    "endDateHint": "Últim dia que compta. Buit = sense final.",
+    "save": "Desa l'hàbit",
+    "saving": "Desant...",
+    "nameRequired": "Escriu un nom.",
+    "invalidFields": "Revisa els camps marcats i torna-ho a provar.",
+    "goalHintQuit": "Dies seguits sense fer-ho.",
+    "goalPlaceholderQuit": "p. ex. 30 dies seguits"
+  },
+  "iconField": {
+    "legend": "Icona",
+    "searchLabel": "Cerca icones",
+    "searchPlaceholder": "Aigua, llegir, córrer…",
+    "default": "Sense icona, fes servir la inicial",
+    "noResults": "No s'han trobat icones.",
+    "credit": "Icones: Font Awesome Free (CC BY 4.0)",
+    "initial": "Aa",
+    "searching": "Cercant entre totes les icones…"
+  },
+  "categoryField": {
+    "legend": "Categoria",
+    "none": "Sense categoria",
+    "empty": "Encara no tens categories. Afegeix-ne a la pàgina Categories."
+  },
+  "frequencyField": {
+    "legend": "Freqüència",
+    "options": {
+      "daily": "Cada dia",
+      "weekdays": "Alguns dies de la setmana",
+      "interval": "Cada pocs dies",
+      "week": "Vegades per setmana",
+      "month": "Vegades al mes",
+      "weekdays_min": "Almenys N de certs dies"
+    },
+    "count": {
+      "interval": {
+        "label": "Repeteix cada N dies",
+        "hint": "De {{min}} a {{max}} dies."
+      },
+      "week": {
+        "label": "Vegades per setmana",
+        "hint": "De {{min}} a {{max}}."
+      },
+      "month": {
+        "label": "Vegades al mes",
+        "hint": "De {{min}} a {{max}}."
+      },
+      "weekdays_min": {
+        "label": "Almenys N d'aquests dies",
+        "hint": "De {{min}} als dies triats."
+      }
+    }
+  },
+  "weekdayToggles": {
+    "ariaLabel": "Dies de la setmana",
+    "required": "Tria almenys un dia."
+  },
+  "goal": {
+    "title": "Meta",
+    "count": "{{done}}/{{total}} vegades",
+    "reached": "Meta assolida.",
+    "remaining_one": "Falta {{count}}.",
+    "remaining_other": "Falten {{count}}.",
+    "ariaLabel": "Progrés de la meta",
+    "countQuit": "{{done}}/{{total}} dies seguits"
+  },
+  "heatmap": {
+    "ariaLabel": "Proporció d'hàbits fets cada dia en les últimes 26 setmanes",
+    "compactAriaLabel": "Proporció d'hàbits fets cada dia",
+    "less": "Menys",
+    "more": "Més"
+  },
+  "weekly": {
+    "title_one": "Activitat setmanal · {{count}} setmana",
+    "title_other": "Activitat setmanal · {{count}} setmanes",
+    "barLabel_one": "{{weekday}}: {{count}} vegada",
+    "barLabel_other": "{{weekday}}: {{count}} vegades",
+    "relapsesTitle_one": "Recaigudes per dia · {{count}} setmana",
+    "relapsesTitle_other": "Recaigudes per dia · {{count}} setmanes",
+    "relapseBarLabel_one": "{{weekday}}: {{count}} recaiguda",
+    "relapseBarLabel_other": "{{weekday}}: {{count}} recaigudes"
+  },
+  "detail": {
+    "edit": "Edita",
+    "delete": "Elimina",
+    "history": "Últims 6 mesos",
+    "heatAriaLabel": "Dies en què es va fer aquest hàbit en els últims 6 mesos",
+    "stats": "Ratxes",
+    "streak": "Ratxa",
+    "bestStreak": "Millor ratxa",
+    "bestStreakCaption": "Rècord històric",
+    "completedDays_one": "{{count}} dia completat",
+    "completedDays_other": "{{count}} dies completats",
+    "cleanStreak": "Sense recaure",
+    "cleanDays_one": "{{count}} dia net",
+    "cleanDays_other": "{{count}} dies nets",
+    "cleanHeatAriaLabel": "Dies sense recaigudes en els últims 6 mesos",
+    "next": "Pròxim dia",
+    "nextToday": "Avui",
+    "nextTomorrow": "Demà",
+    "endDate": "Data de finalització",
+    "ended": "Acabat",
+    "period": "Aquest període",
+    "loading": "Carregant l’hàbit",
+    "loadFailed": "No s’ha pogut carregar aquest hàbit."
+  },
+  "units": {
+    "days_one": "dia",
+    "days_other": "dies",
+    "times_one": "vegada",
+    "times_other": "vegades",
+    "weeks_one": "setmana",
+    "weeks_other": "setmanes",
+    "months_one": "mes",
+    "months_other": "mesos"
+  },
+  "kindField": {
+    "legend": "Tipus",
+    "options": {
+      "build": "Fer",
+      "quit": "Deixar"
+    },
+    "hints": {
+      "build": "Alguna cosa que vols fer. Marca-la quan la facis.",
+      "quit": "Alguna cosa que vols deixar. Cada dia compta com a net llevat que marquis una recaiguda."
+    }
+  },
+  "streak_clean_one": "{{count}} dia sense recaure",
+  "streak_clean_other": "{{count}} dies sense recaure",
+  "listView": {
+    "label": "Vista",
+    "list": "Vista de llista",
+    "grid": "Vista de graella"
+  },
+  "listOptions": {
+    "label": "Ordena i filtra",
+    "labelActive_one": "Ordena i filtra, {{count}} filtre actiu",
+    "labelActive_other": "Ordena i filtra, {{count}} filtres actius",
+    "reset": "Restableix",
+    "sort": "Ordena per",
+    "sortOptions": {
+      "Default": "Hora",
+      "Name": "Nom",
+      "Status": "Pendents primer",
+      "Frequency": "Freqüència"
+    },
+    "status": "Estat",
+    "statusOptions": {
+      "All": "Tots",
+      "Pending": "Pendents",
+      "Done": "Fets"
+    },
+    "frequency": "Freqüència",
+    "frequencyOptions": {
+      "Daily": "Cada dia",
+      "Weekdays": "Alguns dies",
+      "MinOfDays": "Almenys N dies",
+      "EveryNDays": "Cada N dies",
+      "PerWeek": "Per setmana",
+      "PerMonth": "Per mes"
+    },
+    "category": "Categoria",
+    "noCategory": "Sense categoria",
+    "group": "Agrupa per categoria"
+  },
+  "period": {
+    "thisWeek": "{{done}}/{{target}} aquesta setmana",
+    "thisMonth": "{{done}}/{{target}} aquest mes",
+    "ariaLabel": "Progrés d'aquest període"
+  },
+  "shortcuts": {
+    "title": "Dreceres de teclat",
+    "button": "Dreceres de teclat",
+    "new": "Nou hàbit",
+    "next": "Hàbit següent",
+    "previous": "Hàbit anterior",
+    "toggle": "Marca com a fet (recaiguda en hàbits a deixar)",
+    "details": "Obre els detalls",
+    "help": "Mostra aquesta ajuda"
+  },
+  "conflict": {
+    "changed": "Aquest hàbit ha canviat en un altre dispositiu. Revisa'l i desa de nou.",
+    "deleted": "Aquest hàbit s'ha eliminat en un altre dispositiu."
+  }
+}

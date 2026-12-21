@@ -1,0 +1,42 @@
+{
+  "title": "Categories",
+  "new": "Nova categoria",
+  "actions": {
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "deleting": "Eliminant..."
+  },
+  "empty": "Encara no hi ha categories. Afegeix-ne una amb el botó Nova categoria o tria'n una de suggerida.",
+  "list": {
+    "ariaLabel": "Categories",
+    "habitCount_one": "{{count}} hàbit",
+    "habitCount_other": "{{count}} hàbits",
+    "edit": "Edita {{name}}",
+    "delete": "Elimina {{name}}",
+    "habitCount_zero": "Cap hàbit"
+  },
+  "suggestions": {
+    "title": "Suggerides",
+    "hint": "Fes clic en una per afegir-la.",
+    "add": "Afegeix {{name}}"
+  },
+  "dialog": {
+    "titleNew": "Nova categoria",
+    "titleEdit": "Edita la categoria",
+    "name": "Nom",
+    "namePlaceholder": "Nom, p. ex. Salut",
+    "save": "Desa la categoria",
+    "saving": "Desant..."
+  },
+  "deleteDialog": {
+    "title": "Eliminar «{{name}}»?",
+    "body": "Els seus hàbits es queden, sense categoria.",
+    "confirm": "Elimina la categoria"
+  },
+  "conflict": {
+    "changed": "Aquesta categoria ha canviat en un altre dispositiu. Revisa-la i desa de nou.",
+    "deleted": "Aquesta categoria s'ha eliminat en un altre dispositiu."
+  },
+  "loading": "Carregant les categories",
+  "loadFailed": "No s’han pogut carregar les teves categories."
+}

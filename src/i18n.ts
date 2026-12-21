@@ -16,6 +16,12 @@ import esCalendar from "./lang/es/calendar.json";
 import esCategories from "./lang/es/categories.json";
 import esCommon from "./lang/es/common.json";
 import esHabits from "./lang/es/habits.json";
+// ca
+import caAuth from "./lang/ca/auth.json";
+import caCalendar from "./lang/ca/calendar.json";
+import caCategories from "./lang/ca/categories.json";
+import caCommon from "./lang/ca/common.json";
+import caHabits from "./lang/ca/habits.json";
 
 export default createI18n({
   i18n,
@@ -34,6 +40,13 @@ export default createI18n({
       habits: esHabits,
       calendar: esCalendar,
       categories: esCategories,
+    },
+    ca: {
+      common: caCommon,
+      auth: caAuth,
+      habits: caHabits,
+      calendar: caCalendar,
+      categories: caCategories,
     },
   },
   namespaces,

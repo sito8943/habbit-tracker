@@ -2,6 +2,7 @@
 export const Language = {
   En: "en",
   Es: "es",
+  Ca: "ca",
 } as const;
 
 export type Language = (typeof Language)[keyof typeof Language];
