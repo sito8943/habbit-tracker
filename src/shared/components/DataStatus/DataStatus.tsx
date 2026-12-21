@@ -1,8 +1,10 @@
 import { faRotateRight, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { LoadStatus } from "@sito/ui";
 import type { DataStatusProps } from "./types";
+import "./styles.css";
 
 /** The box of a query's first answer: skeleton while it loads, the failure with Retry and error ID */
 const DataStatus = ({
@@ -18,7 +20,7 @@ const DataStatus = ({
 
   return (
     <LoadStatus
-      className={className}
+      className={clsx("data-status", className)}
       status={status}
       loadingLabel={loadingLabel}
       skeleton={skeleton}
