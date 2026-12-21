@@ -1,20 +1,16 @@
-import {
-  faCheck,
-  faPlus,
-  faRotateRight,
-  faTriangleExclamation,
-  faXmark,
-} from "@fortawesome/free-solid-svg-icons";
+import { faCheck, faPlus, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { EmptyState, LoadStatus, NoResults, Skeleton } from "@sito/ui";
+import { EmptyState, NoResults } from "@sito/ui";
 import { CategoryChip } from "@/features/categories/components/CategoryChip";
 import { HabitView, useHabitList, type HabitListItemViewModel } from "@/features/habits/hooks";
 import { HabitCard } from "@/features/habits/components/HabitCard";
+import { HabitListSkeleton } from "@/features/habits/components/HabitListSkeleton";
 import { HabitListOptions } from "@/features/habits/components/HabitListOptions";
 import { HabitViewToggle } from "@/features/habits/components/HabitViewToggle";
 import { Button } from "@/shared/components/Button";
+import { DataStatus } from "@/shared/components/DataStatus";
 import { Notice } from "@/shared/components/Notice";
 import HabitRow from "./HabitRow";
 import type { HabitListProps } from "./types";
@@ -40,6 +36,7 @@ const HabitList = ({ onNewHabit }: HabitListProps) => {
     isRefreshing,
     isLoading,
     loadError,
+    loadErrorId,
     retry,
     allDone,
     clearFilters,
@@ -80,16 +77,14 @@ const HabitList = ({ onNewHabit }: HabitListProps) => {
   // The box tells loading and failure apart from "no habits"; the page header stays
   if (isLoading || loadError) {
     return (
-      <LoadStatus
+      <DataStatus
         className="habit-list__status"
         status={isLoading ? "loading" : "error"}
         loadingLabel={t("list.loading")}
-        skeleton={<Skeleton variant="rows" count={4} label={t("list.loading")} />}
+        skeleton={<HabitListSkeleton view={options.view} label={t("list.loading")} />}
         message={t("list.loadFailed")}
-        icon={<FontAwesomeIcon icon={faTriangleExclamation} />}
-        retryLabel={t("list.retry")}
-        retryIcon={<FontAwesomeIcon icon={faRotateRight} />}
         onRetry={retry}
+        errorId={loadErrorId}
       />
     );
   }

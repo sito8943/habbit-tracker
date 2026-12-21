@@ -1,7 +1,7 @@
-import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faTriangleExclamation, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Dialog } from "@sito/ui";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/Button";
 import { HABIT_NAME_MAX_LENGTH, useHabitDialog } from "@/features/habits/hooks";
@@ -23,9 +23,13 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
     categories,
     isEdit,
     isSaving,
-    canSave,
+    nameError,
+    goalInvalid,
+    hasInvalidFields,
+    rejectedSubmits,
     error,
     onNameChange,
+    onNameBlur,
     onColorSelect,
     onIconSelect,
     onKindSelect,
@@ -41,6 +45,13 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
   const { t } = useTranslation("habits");
   const fieldId = useId();
   const isQuit = values.kind === HabitKind.Quit;
+  const sectionsRef = useRef<HTMLDivElement>(null);
+
+  // After a rejected submit, the first invalid field takes focus (the alert above names the problem)
+  useEffect(() => {
+    if (rejectedSubmits === 0) return;
+    sectionsRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [rejectedSubmits]);
 
   return (
     <Dialog
@@ -53,15 +64,23 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
       closeLabel={t("actions.close")}
       closeIcon={<FontAwesomeIcon icon={faXmark} />}
     >
-      <div className="habit-dialog__sections">
+      {error || hasInvalidFields ? (
+        <p role="alert" className="habit-dialog__error">
+          <FontAwesomeIcon icon={faTriangleExclamation} />
+          {error ? error.message : t("dialog.invalidFields")}
+        </p>
+      ) : null}
+      <div ref={sectionsRef} className="habit-dialog__sections">
         <HabitField
           id={`${fieldId}-name`}
           label={t("dialog.name")}
           placeholder={t("dialog.namePlaceholder")}
           maxLength={HABIT_NAME_MAX_LENGTH}
           autoComplete="off"
-          required
+          aria-required="true"
           value={values.name}
+          error={nameError ? t("dialog.nameRequired") : undefined}
+          onBlur={onNameBlur}
           onValueChange={onNameChange}
         />
         <HabitColorField value={values.color} onSelect={onColorSelect} />
@@ -100,6 +119,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
             label={t("dialog.goal")}
             hint={isQuit ? t("dialog.goalHintQuit") : t("dialog.goalHint")}
             placeholder={isQuit ? t("dialog.goalPlaceholderQuit") : t("dialog.goalPlaceholder")}
+            invalid={goalInvalid}
             value={values.goal}
             onValueChange={onGoalChange}
           />
@@ -115,18 +135,12 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
           onValueChange={onEndDateChange}
         />
       </div>
-      {error ? (
-        <p role="alert" className="habit-dialog__error">
-          {error.message}
-        </p>
-      ) : null}
       <div className="habit-dialog__footer">
         <div className="habit-dialog__actions">
           <Button
             type="submit"
             variant="filled"
             color="primary"
-            disabled={!canSave}
             loading={isSaving}
             loadingLabel={t("dialog.saving")}
           >

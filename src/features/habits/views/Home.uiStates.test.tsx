@@ -4,6 +4,9 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "./Home";
 import { createMockApi, type MockApi, type MockApiSeed } from "@/test/mockApi";
 import { jsonResponse } from "@/test/http";
+import { holdGets } from "@/test/holdGets";
+import { DEFAULT_HABIT_LIST_OPTIONS, HabitView } from "@/features/habits/hooks";
+import { HABIT_LIST_OPTIONS_STORAGE_KEY } from "@/features/habits/hooks/useHabitList/constants";
 import { createTestQueryClient, renderWithProviders } from "@/test/renderWithProviders";
 
 const renderHome = (seed?: MockApiSeed) => {
@@ -20,39 +23,7 @@ const renderHome = (seed?: MockApiSeed) => {
   return { api, queryClient };
 };
 
-type Gate = { release: () => void; fail: () => void; stop: () => void };
-
-/**
- * Holds every GET /habits until `release` (served normally) or `fail` (HTTP 500); `stop` lets
- * later requests through untouched
- */
-const holdHabitsGets = (api: MockApi): Gate => {
-  const server = api.fetchFn.getMockImplementation()!;
-  let held = true;
-  let answer: "ok" | "fail" = "ok";
-  let release = () => {};
-  const gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  api.fetchFn.mockImplementation(async (input, init) => {
-    const isGet = (init?.method ?? "GET") === "GET";
-    if (held && isGet && new URL(String(input), "http://x").pathname.endsWith("/habits")) {
-      await gate;
-      if (answer === "fail") return jsonResponse(500, { message: "boom" });
-    }
-    return server(input, init);
-  });
-  return {
-    release,
-    fail: () => {
-      answer = "fail";
-      release();
-    },
-    stop: () => {
-      held = false;
-    },
-  };
-};
+const holdHabitsGets = (api: MockApi) => holdGets(api, "habits");
 
 const HABIT = { id: 1, name: "Read", color: "#3498db" };
 
@@ -72,11 +43,42 @@ describe("Today loading, error and empty states", () => {
     expect(screen.getByText("Loading habits").closest("[role=status]")).toBeInTheDocument();
     expect(screen.queryByText("No habits yet.")).not.toBeInTheDocument();
 
+    // The progress and side cards are already there as placeholders, so the list keeps its width
+    expect(document.querySelector(".progress-summary-skeleton")).toBeInTheDocument();
+    expect(document.querySelector(".today__side .selected-habit-skeleton")).toBeInTheDocument();
+
     gate.release();
     expect(
       await screen.findByRole("checkbox", { name: "Mark Read as done" }, { timeout: 10_000 })
     ).toBeInTheDocument();
     expect(screen.queryByText("Loading habits")).not.toBeInTheDocument();
+    expect(document.querySelector(".selected-habit-skeleton")).not.toBeInTheDocument();
+  });
+
+  it("shows grid-shaped placeholders while the habits load in the grid view", async () => {
+    localStorage.setItem(
+      HABIT_LIST_OPTIONS_STORAGE_KEY,
+      JSON.stringify({ ...DEFAULT_HABIT_LIST_OPTIONS, view: HabitView.Grid })
+    );
+    const api = createMockApi({ habits: [HABIT] });
+    const gate = holdHabitsGets(api);
+    renderWithProviders(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+      { apiManager: api.apiManager }
+    );
+
+    expect(await screen.findByText("Loading habits")).toBeInTheDocument();
+    expect(document.querySelectorAll(".habit-list-skeleton__card").length).toBeGreaterThan(0);
+    expect(screen.queryByText("No habits yet.")).not.toBeInTheDocument();
+
+    gate.release();
+    expect(
+      await screen.findByRole("checkbox", { name: "Mark Read as done" }, { timeout: 10_000 })
+    ).toBeInTheDocument();
+    expect(document.querySelector(".habit-list-skeleton")).toBeNull();
+    localStorage.removeItem(HABIT_LIST_OPTIONS_STORAGE_KEY);
   });
 
   it("shows the failure with Retry, never 'No habits yet', and Retry asks again", async () => {
@@ -101,6 +103,40 @@ describe("Today loading, error and empty states", () => {
       await screen.findByRole("checkbox", { name: "Mark Read as done" }, { timeout: 10_000 })
     ).toBeInTheDocument();
     expect(screen.queryByText("Couldn’t load your habits.")).not.toBeInTheDocument();
+  });
+
+  it("shows the server's request id with a copy button when the failure has one", async () => {
+    const api = createMockApi({ habits: [HABIT] });
+    const gate = holdHabitsGets(api);
+    renderWithProviders(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+      { apiManager: api.apiManager }
+    );
+
+    gate.fail("req-4f2a");
+    expect(await screen.findByText("Couldn’t load your habits.")).toBeInTheDocument();
+    expect(screen.getByText(/Error ID/)).toHaveTextContent("req-4f2a");
+    expect(screen.getByRole("button", { name: "Copy Error ID" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+  });
+
+  it("shows no error id when the server sent none", async () => {
+    const api = createMockApi({ habits: [HABIT] });
+    const gate = holdHabitsGets(api);
+    renderWithProviders(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+      { apiManager: api.apiManager }
+    );
+
+    gate.fail();
+    expect(await screen.findByText("Couldn’t load your habits.")).toBeInTheDocument();
+    expect(screen.queryByText(/Error ID/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Copy Error ID" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
   });
 
   it("offers one button to create the first habit, which opens the dialog", async () => {

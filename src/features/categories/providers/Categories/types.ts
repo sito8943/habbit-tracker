@@ -16,6 +16,12 @@ export type CategoriesContextType = {
   /** @param onDeleted - runs once the server confirmed the delete */
   deleteCategory: (id: number, onDeleted?: () => void) => void;
   isLoading: boolean;
+  /** The categories never loaded and the request failed: not the same as "no categories" */
+  loadError: Error | null;
+  /** Request id the server gave the failed load; none when it sent none */
+  loadErrorId: string | undefined;
+  /** Asks again for the categories */
+  retry: () => void;
   isSyncing: boolean;
   isCreatingCategory: boolean;
   isUpdatingCategory: boolean;
@@ -23,7 +29,7 @@ export type CategoriesContextType = {
   /** Error of the last create or update; the dialog shows it instead of the list */
   saveError: Error | null;
   clearSaveError: () => void;
-  /** Error of loading, deleting or adding a suggestion */
+  /** Error of deleting or adding a suggestion, or of a reload that kept the old list */
   error: Error | null;
 };
 

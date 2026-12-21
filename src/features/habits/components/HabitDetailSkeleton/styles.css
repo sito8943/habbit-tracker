@@ -1,0 +1,66 @@
+@reference "@/index.css";
+
+/* Same layout as HabitDetail: identity row, then history and weekly blocks beside the stats */
+.habit-detail-skeleton__label {
+  @apply sr-only;
+}
+
+.habit-detail-skeleton__shapes {
+  @apply flex flex-col gap-7;
+}
+
+.habit-detail-skeleton__identity {
+  @apply flex items-center gap-4;
+}
+
+.habit-detail-skeleton__tile {
+  @apply size-16 shrink-0 rounded-xl;
+}
+
+.habit-detail-skeleton__titles {
+  @apply flex min-w-0 flex-1 flex-col gap-3;
+}
+
+.habit-detail-skeleton__name {
+  @apply h-10 w-3/5 rounded-lg;
+}
+
+.habit-detail-skeleton__sub {
+  @apply h-4 w-1/4 rounded;
+}
+
+.habit-detail-skeleton__columns {
+  @apply flex flex-col gap-8 lg:flex-row lg:items-start;
+}
+
+.habit-detail-skeleton__main {
+  @apply flex min-w-0 flex-1 flex-col gap-3;
+}
+
+.habit-detail-skeleton__heading {
+  @apply h-3 w-24 rounded;
+}
+
+.habit-detail-skeleton__heatmap {
+  @apply mb-5 block h-40 w-full rounded-xl;
+}
+
+.habit-detail-skeleton__bars {
+  @apply block h-36 w-full rounded-xl;
+}
+
+.habit-detail-skeleton__side {
+  @apply flex flex-col gap-6 lg:w-90 lg:shrink-0;
+}
+
+.habit-detail-skeleton__stats {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.habit-detail-skeleton__stat {
+  @apply block h-24 rounded-xl;
+}
+
+.habit-detail-skeleton__action {
+  @apply block h-10 w-full rounded-lg;
+}

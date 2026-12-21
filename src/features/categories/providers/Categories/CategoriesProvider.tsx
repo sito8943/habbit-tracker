@@ -9,7 +9,7 @@ import {
 } from "@/features/categories/entities";
 import type { CreateCategoryInput, UpdateCategoryInput } from "@/features/categories/entities";
 import { useTrackFeature } from "@/shared/lib/featureUsage";
-import { getConflictUpdatedAt, isSyncConflictError } from "@/shared/lib/api";
+import { getConflictUpdatedAt, getRequestId, isSyncConflictError } from "@/shared/lib/api";
 import { mergeErrors } from "@/features/habits/providers/Habits/utils";
 import type { CategoriesContextType, CategoriesProviderProps } from "./types";
 import { CategoriesContext } from "./useCategoriesContext";
@@ -95,7 +95,11 @@ export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
   const categories = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
   // Conflicts are told with a toast, not as a dialog error
   const saveError = mergeErrors(createError, isSyncConflictError(updateError) ? null : updateError);
-  const error = mergeErrors(categoriesQuery.error, deleteError);
+  const loadError = categoriesQuery.data === undefined ? mergeErrors(categoriesQuery.error) : null;
+  const loadErrorId = getRequestId(loadError);
+  const error = mergeErrors(loadError ? null : categoriesQuery.error, deleteError);
+  const retryCategoriesQuery = categoriesQuery.refetch;
+  const retry = useCallback(() => void retryCategoriesQuery(), [retryCategoriesQuery]);
   const isLoading = categoriesQuery.isLoading;
   const isSyncing =
     categoriesQuery.isFetching || isCreatingCategory || isUpdatingCategory || isDeletingCategory;
@@ -107,6 +111,9 @@ export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
       updateCategory,
       deleteCategory,
       isLoading,
+      loadError,
+      loadErrorId,
+      retry,
       isSyncing,
       isCreatingCategory,
       isUpdatingCategory,
@@ -121,6 +128,9 @@ export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
       updateCategory,
       deleteCategory,
       isLoading,
+      loadError,
+      loadErrorId,
+      retry,
       isSyncing,
       isCreatingCategory,
       isUpdatingCategory,

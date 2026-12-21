@@ -1,0 +1,11 @@
+@reference "@/index.css";
+
+/* The lib's "Copy" for the error ID is a bare button: give it a visible outline and a hover so it
+   reads as a small button (its label stays the accessible name) */
+.data-status .sito-ui-load-error__copy {
+  @apply inline-flex cursor-pointer items-center rounded-lg border border-solid border-outline bg-transparent px-3 py-2 text-xs leading-none font-medium text-on-surface transition-colors duration-200 ease-out hover:bg-surface-container-high;
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}

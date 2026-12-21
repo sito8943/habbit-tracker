@@ -7,7 +7,7 @@ import {
   type CategoryPrefab,
 } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
-import { isSpanish } from "@/features/categories/utils";
+import { categoryLanguage } from "@/features/categories/utils";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import type { CategoryItem, UseCategoriesViewResult } from "./types";
 import { buildCategoryItems, createCategoryStyle } from "./utils";
@@ -15,11 +15,14 @@ import { buildCategoryItems, createCategoryStyle } from "./utils";
 /** The categories list with its habit counts, suggestions, and the edit and delete flows */
 export const useCategoriesView = (): UseCategoriesViewResult => {
   const { i18n } = useTranslation();
-  const spanish = isSpanish(i18n.resolvedLanguage);
+  const language = categoryLanguage(i18n.resolvedLanguage);
   const { habits } = useHabitsContext();
   const {
     categories,
     isLoading,
+    loadError,
+    loadErrorId,
+    retry,
     isSyncing,
     error,
     addCategory,
@@ -31,17 +34,17 @@ export const useCategoriesView = (): UseCategoriesViewResult => {
   const [deleting, setDeleting] = useState<Category | null>(null);
 
   const items = useMemo(
-    () => buildCategoryItems(categories, habits, spanish),
-    [categories, habits, spanish]
+    () => buildCategoryItems(categories, habits, language),
+    [categories, habits, language]
   );
   const suggestionItems = useMemo(
     () =>
       suggestions(categories).map((prefab) => ({
         prefab,
-        name: prefabName(prefab, spanish),
+        name: prefabName(prefab, language),
         style: createCategoryStyle(prefab.color),
       })),
-    [categories, spanish]
+    [categories, language]
   );
 
   const openNew = useCallback(() => {
@@ -63,12 +66,12 @@ export const useCategoriesView = (): UseCategoriesViewResult => {
   const addSuggestion = useCallback(
     (prefab: CategoryPrefab) =>
       addCategory({
-        name: prefabName(prefab, spanish),
+        name: prefabName(prefab, language),
         color: prefab.color,
         icon: prefab.icon,
         prefabKey: prefab.key,
       }),
-    [addCategory, spanish]
+    [addCategory, language]
   );
 
   const deletingItem: CategoryItem | null = deleting
@@ -79,7 +82,10 @@ export const useCategoriesView = (): UseCategoriesViewResult => {
     items,
     suggestions: suggestionItems,
     isLoading,
-    isEmpty: !isLoading && items.length === 0,
+    loadError,
+    loadErrorId,
+    retry,
+    isEmpty: !isLoading && !loadError && items.length === 0,
     isSyncing,
     error,
     dialogCategory: editing,

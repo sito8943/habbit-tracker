@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { BackLink } from "@/shared/components/BackLink";
+import { DataStatus } from "@/shared/components/DataStatus";
 import { Fab } from "@/shared/components/Fab";
 import { Notice } from "@/shared/components/Notice";
+import { RowsSkeleton } from "@/shared/components/RowsSkeleton";
 import {
   CategoryDialog,
   CategoryRow,
@@ -19,6 +21,9 @@ const Categories = () => {
     suggestions,
     isEmpty,
     isLoading,
+    loadError,
+    loadErrorId,
+    retry,
     isSyncing,
     error,
     dialogCategory,
@@ -47,6 +52,16 @@ const Categories = () => {
           {error.message}
         </Notice>
       ) : null}
+      {isLoading || loadError ? (
+        <DataStatus
+          status={isLoading ? "loading" : "error"}
+          loadingLabel={t("loading")}
+          skeleton={<RowsSkeleton count={3} label={t("loading")} />}
+          message={t("loadFailed")}
+          onRetry={retry}
+          errorId={loadErrorId}
+        />
+      ) : null}
       {isEmpty ? <p className="categories-view__empty">{t("empty")}</p> : null}
       {items.length > 0 ? (
         <ul className="categories-view__list" aria-label={t("list.ariaLabel")}>
@@ -60,7 +75,7 @@ const Categories = () => {
           ))}
         </ul>
       ) : null}
-      {isLoading ? null : (
+      {isLoading || loadError ? null : (
         <CategorySuggestions items={suggestions} disabled={isSyncing} onAdd={addSuggestion} />
       )}
       <Fab label={t("new")} onClick={openNew} />

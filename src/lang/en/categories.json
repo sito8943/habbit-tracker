@@ -12,7 +12,8 @@
     "habitCount_one": "{{count}} habit",
     "habitCount_other": "{{count}} habits",
     "edit": "Edit {{name}}",
-    "delete": "Delete {{name}}"
+    "delete": "Delete {{name}}",
+    "habitCount_zero": "No habits"
   },
   "suggestions": {
     "title": "Suggestions",
@@ -35,5 +36,7 @@
   "conflict": {
     "changed": "This category changed on another device. Review and save again.",
     "deleted": "This category was deleted on another device."
-  }
+  },
+  "loading": "Loading categories",
+  "loadFailed": "Couldn’t load your categories."
 }

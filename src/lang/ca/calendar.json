@@ -1,0 +1,34 @@
+{
+  "view": {
+    "today": "Avui",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes següent",
+    "monthLabel": "Mes"
+  },
+  "grid": {
+    "ariaLabel": "Dies del mes",
+    "legend": {
+      "allDone": "Tot fet",
+      "someDone": "Alguna cosa feta",
+      "selected": "Seleccionat",
+      "today": "Avui"
+    }
+  },
+  "day": {
+    "label": "{{date}}, {{done}} de {{total}} fets",
+    "labelUpcoming": "{{date}}, pròxim"
+  },
+  "panel": {
+    "ariaLabel": "Dia seleccionat",
+    "habitsLabel": "Hàbits del dia",
+    "pastNote": "Els canvis en dies passats actualitzen les teves ratxes.",
+    "summary": {
+      "noHabits": "Sense hàbits aquest dia",
+      "allDone": "Tots els hàbits fets",
+      "noneDone": "Res registrat",
+      "someDone": "Hàbits fets"
+    },
+    "loading": "Carregant el dia",
+    "loadFailed": "No s’han pogut carregar els teus hàbits."
+  }
+}

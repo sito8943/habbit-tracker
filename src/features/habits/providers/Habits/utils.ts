@@ -28,7 +28,11 @@ export const mergeErrors = (...candidates: unknown[]): Error | null => {
 /**
  * @returns the picked habit while it still exists, else the first habit, else null
  */
-export const resolveSelectedHabitId = (habits: Habit[], pickedId: number | null): number | null => {
+export const resolveSelectedHabitId = (
+  habits: Habit[] | undefined,
+  pickedId: number | null
+): number | null => {
+  if (!habits) return null;
   if (pickedId !== null && habits.some((habit) => habit.id === pickedId)) return pickedId;
   return habits[0]?.id ?? null;
 };

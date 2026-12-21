@@ -3,8 +3,10 @@ import type { CreateHabitInput, UpdateHabitInput } from "@/features/habits/entit
 import type { Habit, LogEntry } from "@/features/habits/models";
 
 export type HabitsContextType = {
-  habits: Habit[];
-  logs: LogEntry[];
+  /** `undefined` until the habits answered: `[]` means the server said there are none */
+  habits: Habit[] | undefined;
+  /** `undefined` until the logs answered, like `habits` */
+  logs: LogEntry[] | undefined;
   selectedDate: string;
   /** Habit shown in the side card; the first habit when none was picked */
   selectedHabitId: number | null;
@@ -24,10 +26,10 @@ export type HabitsContextType = {
   selectDate: (date: string) => void;
   selectHabit: (id: number) => void;
   isLoading: boolean;
-  /** The habits answered at least once: until then `habits` is `[]` only as a placeholder */
-  hasLoaded: boolean;
   /** The habits never loaded and the request failed: not the same as "no habits" */
   loadError: Error | null;
+  /** Request id the server gave the failed load; none when it sent none */
+  loadErrorId: string | undefined;
   /** Asks again for whatever failed (habits, logs) */
   retry: () => void;
   /** A habit is being saved or deleted */

@@ -133,5 +133,12 @@
       "allowed": "Allow",
       "declined": "Don't allow"
     }
+  },
+  "loadStatus": {
+    "retry": "Retry",
+    "errorId": "Error ID",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Couldn’t copy"
   }
 }

@@ -14,12 +14,13 @@ const health: Category = {
 
 describe("getInitialValues", () => {
   it("is blank with the default color for a new category", () => {
-    expect(getInitialValues(undefined, false)).toEqual({ name: "", color: "#e74c3c" });
+    expect(getInitialValues(undefined, "en")).toEqual({ name: "", color: "#e74c3c" });
   });
 
   it("shows a suggestion's name in the current language", () => {
-    expect(getInitialValues(health, false).name).toBe("Health");
-    expect(getInitialValues(health, true).name).toBe("Salud");
+    expect(getInitialValues(health, "en").name).toBe("Health");
+    expect(getInitialValues(health, "ca").name).toBe("Salut");
+    expect(getInitialValues(health, "es").name).toBe("Salud");
   });
 });
 

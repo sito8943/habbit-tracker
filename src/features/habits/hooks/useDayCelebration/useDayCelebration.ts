@@ -17,7 +17,7 @@ export const useDayCelebration = (): boolean => {
   const previous = useRef<{ date: string; allDone: boolean } | null>(null);
 
   const schedules = useMemo(
-    () => createSchedules(habits, logs, weekStart),
+    () => createSchedules(habits ?? [], logs ?? [], weekStart),
     [habits, logs, weekStart]
   );
   const allDone = dayCompletion(schedules, selectedDate) === 1;

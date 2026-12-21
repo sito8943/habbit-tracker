@@ -19,7 +19,7 @@ export const useCalendarMonth = ({
   const track = useTrackFeature();
 
   const schedules = useMemo(
-    () => createSchedules(habits, logs, weekStart),
+    () => createSchedules(habits ?? [], logs ?? [], weekStart),
     [habits, logs, weekStart]
   );
 

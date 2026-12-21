@@ -25,6 +25,12 @@ export type UseDayPanelResult = {
   /** Before today: logging it changes past streaks */
   isPast: boolean;
   error: Error | null;
+  /** First load of the habits in flight: no totals or list yet */
+  isLoading: boolean;
+  /** The habits never loaded: show the failure with Retry, not "no habits" */
+  loadError: Error | null;
+  loadErrorId: string | undefined;
+  retry: () => void;
   isSyncing: boolean;
   onToggle: (habitId: number) => void;
 };

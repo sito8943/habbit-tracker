@@ -5,6 +5,7 @@ describe("toAppLanguage", () => {
   it("keeps the supported languages", () => {
     expect(toAppLanguage("en")).toBe("en");
     expect(toAppLanguage("es")).toBe("es");
+    expect(toAppLanguage("ca")).toBe("ca");
   });
 
   it("maps regional variants to their language", () => {
@@ -21,6 +22,7 @@ describe("toAppLanguage", () => {
 describe("getNextLanguage", () => {
   it("cycles between the languages", () => {
     expect(getNextLanguage("en")).toBe("es");
-    expect(getNextLanguage("es")).toBe("en");
+    expect(getNextLanguage("es")).toBe("ca");
+    expect(getNextLanguage("ca")).toBe("en");
   });
 });

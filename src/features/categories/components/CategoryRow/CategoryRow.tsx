@@ -21,7 +21,9 @@ const CategoryRow = ({ item, onEdit, onDelete }: CategoryRowProps) => {
         onClick={onEdit}
       >
         <span className="category-row__name">{name}</span>
-        <span className="category-row__sub">{t("list.habitCount", { count: habitCount })}</span>
+        {habitCount === undefined ? null : (
+          <span className="category-row__sub">{t("list.habitCount", { count: habitCount })}</span>
+        )}
       </button>
       <IconButton color="secondary" aria-label={t("list.delete", { name })} onClick={onDelete}>
         <FontAwesomeIcon icon={faTrash} />

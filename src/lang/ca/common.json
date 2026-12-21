@@ -1,0 +1,144 @@
+{
+  "sidebar": {
+    "ariaLabel": "Navegació principal",
+    "home": "Focus Habit, ves a Avui",
+    "sections": {
+      "today": "Avui",
+      "calendar": "Calendari",
+      "categories": "Categories"
+    },
+    "footerAriaLabel": "Navegació del compte",
+    "settings": "Configuració",
+    "expand": "Amplia la barra lateral",
+    "collapse": "Contreu la barra lateral"
+  },
+  "theme": {
+    "toDark": "Canvia al tema fosc",
+    "toLight": "Canvia al tema clar"
+  },
+  "language": {
+    "switchTo": "Canvia a {{language}}"
+  },
+  "account": {
+    "ariaLabel": "Compte",
+    "signIn": "Inicia la sessió",
+    "signOut": "Tanca la sessió"
+  },
+  "splash": {
+    "loading": "Carregant Focus Habit"
+  },
+  "layout": {
+    "openMenu": "Obre el menú",
+    "back": "Enrere",
+    "closeMenu": "Tanca el menú"
+  },
+  "settings": {
+    "title": "Configuració",
+    "account": {
+      "title": "Compte",
+      "guest": "Mode convidat: els teus hàbits es queden en aquest navegador.",
+      "signIn": "Inicia la sessió"
+    },
+    "appearance": {
+      "title": "Aparença",
+      "label": "Tema",
+      "light": "Clar",
+      "dark": "Fosc",
+      "system": "Sistema"
+    },
+    "weekStart": {
+      "title": "La setmana comença el",
+      "label": "La setmana comença el",
+      "sunday": "Diumenge",
+      "monday": "Dilluns"
+    },
+    "language": {
+      "title": "Idioma",
+      "label": "Idioma"
+    },
+    "data": {
+      "title": "Dades",
+      "hint": "Desa els teus hàbits, registres i categories en un fitxer, o carrega’n una còpia. Importar combina: afegeix el que és nou i actualitza el que ja tens, sense esborrar res.",
+      "export": "Exporta",
+      "import": "Importa",
+      "fileLabel": "Fitxer de còpia",
+      "exported": "Còpia desada com a {{file}}.",
+      "exportError": "No s’han pogut exportar les teves dades. Torna-ho a provar.",
+      "imported": "Importació completa: {{habits}} hàbits, {{logs}} registres, {{categories}} categories.",
+      "importError": "La importació ha fallat. Repetir-la amb el mateix fitxer és segur.",
+      "errors": {
+        "notJson": "Aquest fitxer no és un JSON vàlid.",
+        "notBackup": "Això no és una còpia de Focus Habit.",
+        "version": "Versió de còpia no admesa: {{version}}.",
+        "shape": "El fitxer de còpia està malmès o incomplet."
+      },
+      "dialog": {
+        "title": "Importar la còpia?",
+        "body": "El fitxer es combinarà amb les teves dades: el que ja tens s’actualitza i la resta s’afegeix. No s’esborra res.",
+        "habits": "Hàbits: {{n}}",
+        "logs": "Registres: {{n}}",
+        "categories": "Categories: {{n}}",
+        "confirm": "Importa",
+        "importing": "Important...",
+        "cancel": "Cancel·la",
+        "close": "Tanca"
+      },
+      "exporting": "Exportant...",
+      "progress": {
+        "reading": "Llegint el fitxer...",
+        "existing": "Revisant les teves dades actuals...",
+        "categories_one": "Combinant {{count}} categoria...",
+        "categories_other": "Combinant {{count}} categories...",
+        "habits_one": "Combinant {{count}} hàbit...",
+        "habits_other": "Combinant {{count}} hàbits...",
+        "logs_one": "Combinant {{count}} registre...",
+        "logs_other": "Combinant {{count}} registres...",
+        "export": {
+          "reading": "Reunint les teves dades...",
+          "saving": "Desant el fitxer..."
+        }
+      }
+    },
+    "about": {
+      "title": "Quant a",
+      "version": "Focus Habit {{version}}",
+      "source": "Codi font",
+      "feedback": "Comentaris i incidències",
+      "iconCredit": "Icones: Font Awesome Free (CC BY 4.0)",
+      "fontsCredit": "Tipus de lletra: Bebas Neue i Roboto (SIL OFL)"
+    }
+  },
+  "pwaUpdate": {
+    "title": "Nova versió disponible",
+    "description": "S’ha desplegat una nova versió de l’aplicació. Actualitza per fer servir els últims canvis.",
+    "update": "Actualitza",
+    "later": "Més tard",
+    "close": "Tanca"
+  },
+  "toast": {
+    "label": "Notificacions",
+    "close": "Tanca la notificació"
+  },
+  "privacy": {
+    "notice": {
+      "title": "Estadístiques d’ús anònimes",
+      "body": "Ens permets comptar quines funcions de Focus Habit s’utilitzen i en quin dia? Mai rebem qui ets, el teu compte, dispositiu, adreça IP ni els teus hàbits. Ho pots canviar més tard a Configuració.",
+      "accept": "Permet",
+      "decline": "No permetis"
+    },
+    "settings": {
+      "title": "Privadesa",
+      "hint": "Recomptes anònims de quines funcions s’utilitzen i en quin dia. No s’envia usuari, compte, dispositiu, IP ni contingut, i els recomptes van al nostre propi servei.",
+      "label": "Estadístiques d’ús anònimes",
+      "allowed": "Permet",
+      "declined": "No permetis"
+    }
+  },
+  "loadStatus": {
+    "retry": "Torna-ho a provar",
+    "errorId": "ID de l’error",
+    "copy": "Copia",
+    "copied": "Copiat",
+    "copyFailed": "No s’ha pogut copiar"
+  }
+}

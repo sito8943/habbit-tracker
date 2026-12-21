@@ -30,6 +30,7 @@ export interface CategoryPrefab {
   key: string;
   nameEn: string;
   nameEs: string;
+  nameCa: string;
   color: string;
   icon: string;
 }

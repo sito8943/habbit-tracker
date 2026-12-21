@@ -5,7 +5,8 @@ export type CategoryItem = {
   category: Category;
   /** Name in the current language */
   name: string;
-  habitCount: number;
+  /** Undefined while the habits load or failed: the row says nothing rather than "0 habits" */
+  habitCount: number | undefined;
   /** Sets `--category-color` */
   style: CSSProperties;
 };
@@ -20,6 +21,10 @@ export type UseCategoriesViewResult = {
   items: CategoryItem[];
   suggestions: SuggestionItem[];
   isLoading: boolean;
+  /** The categories never loaded: show the failure with Retry, not the empty state */
+  loadError: Error | null;
+  loadErrorId: string | undefined;
+  retry: () => void;
   isEmpty: boolean;
   isSyncing: boolean;
   error: Error | null;

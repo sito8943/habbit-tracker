@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { findCategoryChip, toCategoryChip } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
-import { isSpanish } from "@/features/categories/utils";
+import { categoryLanguage } from "@/features/categories/utils";
 import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import useLocalStorage from "@/shared/hooks/useLocalStorage";
@@ -22,7 +22,7 @@ import {
 export const useHabitList = (): UseHabitListResult => {
   const { t, i18n } = useTranslation("habits");
   const { categories } = useCategoriesContext();
-  const spanish = isSpanish(i18n.resolvedLanguage);
+  const language = categoryLanguage(i18n.resolvedLanguage);
   const { weekStart } = useWeekStart();
   const {
     habits,
@@ -35,8 +35,8 @@ export const useHabitList = (): UseHabitListResult => {
     isSyncing,
     isRefreshing,
     isLoading,
-    hasLoaded,
     loadError,
+    loadErrorId,
     retry,
   } = useHabitsContext();
   const [stored, setStored] = useLocalStorage(
@@ -45,26 +45,26 @@ export const useHabitList = (): UseHabitListResult => {
   );
 
   const categoryChips = useMemo(
-    () => categories.map((category) => toCategoryChip(category, spanish)),
-    [categories, spanish]
+    () => categories.map((category) => toCategoryChip(category, language)),
+    [categories, language]
   );
 
   const all = useMemo(
     () =>
       sortByTime(
-        habits.map((habit) =>
+        (habits ?? []).map((habit) =>
           mapHabitToListItem(
             habit,
-            logs,
+            logs ?? [],
             selectedDate,
             selectedHabitId,
             t,
             weekStart,
-            findCategoryChip(categories, habit.categoryId, spanish)
+            findCategoryChip(categories, habit.categoryId, language)
           )
         )
       ),
-    [habits, logs, selectedDate, selectedHabitId, t, weekStart, categories, spanish]
+    [habits, logs, selectedDate, selectedHabitId, t, weekStart, categories, language]
   );
 
   const hasUncategorized = all.some((habit) => !habit.category);
@@ -109,7 +109,7 @@ export const useHabitList = (): UseHabitListResult => {
     isGrouped,
     others,
     // Only a loaded answer can say "no habits"; while loading or after a failure it cannot
-    isEmpty: hasLoaded && all.length === 0,
+    isEmpty: habits !== undefined && all.length === 0,
     emptyReason: items.length > 0 ? null : open.length > 0 ? "noMatch" : "nothingDue",
     allDone: items.length > 0 && items.every((habit) => habit.done),
     options,
@@ -124,6 +124,7 @@ export const useHabitList = (): UseHabitListResult => {
     isRefreshing,
     isLoading,
     loadError,
+    loadErrorId,
     retry,
     onToggle: toggleLog,
     onSelect: selectHabit,

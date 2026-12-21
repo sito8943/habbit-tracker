@@ -6,10 +6,12 @@ import { Navigate } from "react-router";
 import { CategoryChip } from "@/features/categories/components/CategoryChip";
 import { BackLink } from "@/shared/components/BackLink";
 import { Button } from "@/shared/components/Button";
+import { DataStatus } from "@/shared/components/DataStatus";
 import { AppRoute } from "@/shared/utils/routes";
 import {
   DeleteHabitDialog,
   GoalProgress,
+  HabitDetailSkeleton,
   HabitDialog,
   HabitTile,
   Heatmap,
@@ -26,6 +28,10 @@ const HabitDetail = () => {
     habit,
     source,
     notFound,
+    isLoading,
+    loadError,
+    loadErrorId,
+    retry,
     isSyncing,
     isDeletingHabit,
     confirmOpen,
@@ -39,7 +45,26 @@ const HabitDetail = () => {
   } = useHabitDetail();
 
   if (notFound) return <Navigate to={AppRoute.Home} replace />;
-  if (!habit) return null;
+  if (!habit) {
+    // The shell (back link) stays; only the box of the habit loads or fails
+    return (
+      <div className="habit-detail">
+        <header className="habit-detail__header">
+          <BackLink />
+        </header>
+        {isLoading || loadError ? (
+          <DataStatus
+            status={isLoading ? "loading" : "error"}
+            loadingLabel={t("detail.loading")}
+            skeleton={<HabitDetailSkeleton />}
+            message={t("detail.loadFailed")}
+            onRetry={retry}
+            errorId={loadErrorId}
+          />
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div className="habit-detail" style={habit.style}>

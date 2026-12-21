@@ -37,9 +37,18 @@ export type UseHabitDialogResult = {
   categories: CategoryChipData[];
   isEdit: boolean;
   isSaving: boolean;
-  canSave: boolean;
+  /** Why the name cannot be saved yet; only after it was left (blur) or a save was tried */
+  nameError: "required" | null;
+  /** The goal text is not a whole number >= 1; only after a save was tried */
+  goalInvalid: boolean;
+  /** A save was tried and a field is wrong: shown at the top of the dialog */
+  hasInvalidFields: boolean;
+  /** How many submits were rejected for invalid fields (a change means "focus the first one") */
+  rejectedSubmits: number;
+  /** Server error of the last save, shown at the top of the dialog */
   error: Error | null;
   onNameChange: (name: string) => void;
+  onNameBlur: () => void;
   onColorSelect: (color: string) => void;
   /** @param icon - the Font Awesome name to pick; null for the default */
   onIconSelect: (icon: string | null) => void;

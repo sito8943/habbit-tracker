@@ -99,7 +99,6 @@
     "toggleFailed": "No se pudo guardar, inténtalo de nuevo.",
     "loading": "Cargando hábitos",
     "loadFailed": "No se pudieron cargar tus hábitos.",
-    "retry": "Reintentar",
     "new": "Añade tu primer hábito",
     "allDone": "Todo hecho por este día.",
     "noMatchClear": "Quitar filtros",
@@ -141,6 +140,8 @@
     "endDateHint": "Último día que cuenta. Vacío = sin fin.",
     "save": "Guardar hábito",
     "saving": "Guardando...",
+    "nameRequired": "Escribe un nombre.",
+    "invalidFields": "Revisa los campos marcados e inténtalo de nuevo.",
     "goalHintQuit": "Días seguidos sin hacerlo.",
     "goalPlaceholderQuit": "p. ej. 30 días seguidos"
   },
@@ -237,7 +238,9 @@
     "nextTomorrow": "Mañana",
     "endDate": "Fecha de fin",
     "ended": "Terminado",
-    "period": "Este periodo"
+    "period": "Este periodo",
+    "loading": "Cargando hábito",
+    "loadFailed": "No se pudo cargar este hábito."
   },
   "units": {
     "days_one": "día",

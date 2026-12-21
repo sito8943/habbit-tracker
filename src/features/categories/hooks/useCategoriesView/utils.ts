@@ -1,3 +1,4 @@
+import type { Language } from "@/lang/constants";
 import type { CSSProperties } from "react";
 import { displayName, type Category } from "@/features/categories/models";
 import type { Habit } from "@/features/habits/models";
@@ -18,17 +19,20 @@ export const countHabitsByCategory = (habits: readonly Habit[]): Map<number, num
   return counts;
 };
 
-/** @returns a row per category, with its name in the current language and its habit count */
+/**
+ * @returns a row per category, with its name in the current language and its habit count (none
+ *   while `habits` is undefined)
+ */
 export const buildCategoryItems = (
   categories: readonly Category[],
-  habits: readonly Habit[],
-  spanish: boolean
+  habits: readonly Habit[] | undefined,
+  language: Language
 ): CategoryItem[] => {
-  const counts = countHabitsByCategory(habits);
+  const counts = habits ? countHabitsByCategory(habits) : undefined;
   return categories.map((category) => ({
     category,
-    name: displayName(category, spanish),
-    habitCount: counts.get(category.id) ?? 0,
+    name: displayName(category, language),
+    habitCount: counts ? (counts.get(category.id) ?? 0) : undefined,
     style: createCategoryStyle(category.color),
   }));
 };

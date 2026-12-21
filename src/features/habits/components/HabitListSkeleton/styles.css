@@ -1,0 +1,59 @@
+@reference "@/index.css";
+
+/* Same layout as the habit list (see HabitList and HabitCard styles): section head, group head,
+   then the cards or rows */
+.habit-list-skeleton {
+  @apply flex flex-col gap-3;
+}
+
+.habit-list-skeleton__head {
+  @apply flex h-10 items-center justify-between gap-3;
+}
+
+.habit-list-skeleton__heading {
+  @apply h-3 w-16 rounded;
+}
+
+.habit-list-skeleton__tools {
+  @apply h-10 w-28 rounded-lg;
+}
+
+.habit-list-skeleton__group {
+  @apply flex flex-col gap-2.5;
+}
+
+.habit-list-skeleton__group-head {
+  @apply h-6 w-20 rounded-lg;
+}
+
+.habit-list-skeleton__label {
+  @apply sr-only;
+}
+
+.habit-list-skeleton__grid {
+  @apply m-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-3 2xl:grid-cols-4;
+}
+
+.habit-list-skeleton__card {
+  @apply m-0 flex min-h-32.5 min-w-0 flex-col items-start gap-2 rounded-xl border border-solid border-outline-variant bg-surface p-3 shadow-1;
+}
+
+.habit-list-skeleton__top {
+  @apply flex items-center gap-2;
+}
+
+.habit-list-skeleton__tile {
+  @apply size-10 shrink-0 rounded-xl;
+}
+
+.habit-list-skeleton__check {
+  @apply size-6 shrink-0 rounded-full;
+}
+
+.habit-list-skeleton__name {
+  @apply h-4 w-3/4 rounded;
+}
+
+.habit-list-skeleton__sub {
+  @apply mt-auto h-3 w-1/2 rounded;
+}

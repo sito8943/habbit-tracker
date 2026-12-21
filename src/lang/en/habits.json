@@ -99,7 +99,6 @@
     "toggleFailed": "Couldn’t save, try again.",
     "loading": "Loading habits",
     "loadFailed": "Couldn’t load your habits.",
-    "retry": "Retry",
     "new": "Add your first habit",
     "allDone": "All done for this day.",
     "noMatchClear": "Clear filters",
@@ -141,6 +140,8 @@
     "endDateHint": "Last day it counts. Leave empty for no end.",
     "save": "Save habit",
     "saving": "Saving...",
+    "nameRequired": "Enter a name.",
+    "invalidFields": "Check the highlighted fields and try again.",
     "goalHintQuit": "Days in a row without it.",
     "goalPlaceholderQuit": "e.g. 30 days in a row"
   },
@@ -237,7 +238,9 @@
     "nextTomorrow": "Tomorrow",
     "endDate": "End date",
     "ended": "Ended",
-    "period": "This period"
+    "period": "This period",
+    "loading": "Loading habit",
+    "loadFailed": "Couldn’t load this habit."
   },
   "units": {
     "days_one": "day",

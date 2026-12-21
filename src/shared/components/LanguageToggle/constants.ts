@@ -4,4 +4,5 @@ import { Language } from "@/lang/constants";
 export const LANGUAGE_NAMES: Record<Language, string> = {
   [Language.En]: "English",
   [Language.Es]: "Español",
+  [Language.Ca]: "Català",
 };
