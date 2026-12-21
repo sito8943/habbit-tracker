@@ -41,7 +41,7 @@ describe("buildCategoryItems", () => {
     const items = buildCategoryItems(
       [category(7, "Salud", "health"), category(8, "Gym")],
       [habit(1, 7)],
-      false
+      "en"
     );
     expect(items.map((item) => item.name)).toEqual(["Health", "Gym"]);
     expect(items.map((item) => item.habitCount)).toEqual([1, 0]);

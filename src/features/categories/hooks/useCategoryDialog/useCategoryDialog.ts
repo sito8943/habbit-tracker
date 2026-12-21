@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
-import { isSpanish } from "@/features/categories/utils";
+import { categoryLanguage } from "@/features/categories/utils";
 import type { CategoryFormValues, UseCategoryDialogProps, UseCategoryDialogResult } from "./types";
 import { buildFormFields, getInitialValues } from "./utils";
 
@@ -12,7 +12,7 @@ export const useCategoryDialog = ({
   onClose,
 }: UseCategoryDialogProps): UseCategoryDialogResult => {
   const { i18n } = useTranslation();
-  const spanish = isSpanish(i18n.resolvedLanguage);
+  const language = categoryLanguage(i18n.resolvedLanguage);
   const {
     addCategory,
     updateCategory,
@@ -22,7 +22,7 @@ export const useCategoryDialog = ({
     clearSaveError,
   } = useCategoriesContext();
   const [values, setValues] = useState<CategoryFormValues>(() =>
-    getInitialValues(category, spanish)
+    getInitialValues(category, language)
   );
   // `updatedAt` the form values come from; moves only when a conflict is reported, never on refetch
   const [baseUpdatedAt, setBaseUpdatedAt] = useState(category?.updatedAt);
@@ -32,7 +32,7 @@ export const useCategoryDialog = ({
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) {
-      setValues(getInitialValues(category, spanish));
+      setValues(getInitialValues(category, language));
       setBaseUpdatedAt(category?.updatedAt);
     }
   }

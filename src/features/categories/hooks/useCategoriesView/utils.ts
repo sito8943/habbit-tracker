@@ -1,3 +1,4 @@
+import type { Language } from "@/lang/constants";
 import type { CSSProperties } from "react";
 import { displayName, type Category } from "@/features/categories/models";
 import type { Habit } from "@/features/habits/models";
@@ -25,12 +26,12 @@ export const countHabitsByCategory = (habits: readonly Habit[]): Map<number, num
 export const buildCategoryItems = (
   categories: readonly Category[],
   habits: readonly Habit[] | undefined,
-  spanish: boolean
+  language: Language
 ): CategoryItem[] => {
   const counts = habits ? countHabitsByCategory(habits) : undefined;
   return categories.map((category) => ({
     category,
-    name: displayName(category, spanish),
+    name: displayName(category, language),
     habitCount: counts ? (counts.get(category.id) ?? 0) : undefined,
     style: createCategoryStyle(category.color),
   }));

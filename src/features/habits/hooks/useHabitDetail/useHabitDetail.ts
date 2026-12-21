@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { findCategoryChip } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
-import { isSpanish } from "@/features/categories/utils";
+import { categoryLanguage } from "@/features/categories/utils";
 import { AppRoute, RouteParam } from "@/shared/utils/routes";
 import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
@@ -27,7 +27,7 @@ import {
 export const useHabitDetail = (): UseHabitDetailResult => {
   const { t, i18n } = useTranslation("habits");
   const { categories } = useCategoriesContext();
-  const spanish = isSpanish(i18n.resolvedLanguage);
+  const language = categoryLanguage(i18n.resolvedLanguage);
   const params = useParams();
   const habitId = Number(params[RouteParam.HabitId]);
   const navigate = useNavigate();
@@ -71,7 +71,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
       isQuit,
       subtitle: getHabitSubtitle(found, t),
       style: createHabitStyle(found.color),
-      category: findCategoryChip(categories, found.categoryId, spanish) ?? null,
+      category: findCategoryChip(categories, found.categoryId, language) ?? null,
       heat,
       completedLabel: t(isQuit ? "detail.cleanDays" : "detail.completedDays", { count: completed }),
       bars: getWeekdayBars(logged, todayDate, WEEKLY_ACTIVITY_WEEKS, t),
@@ -92,7 +92,7 @@ export const useHabitDetail = (): UseHabitDetailResult => {
       loggedToday,
       actionLabel: action,
     };
-  }, [found, logs, t, i18n.resolvedLanguage, categories, spanish, weekStart]);
+  }, [found, logs, t, i18n.resolvedLanguage, categories, language, weekStart]);
 
   const onToggleToday = useCallback(() => {
     if (found) toggleLog(found.id, today());

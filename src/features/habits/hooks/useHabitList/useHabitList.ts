@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { findCategoryChip, toCategoryChip } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
-import { isSpanish } from "@/features/categories/utils";
+import { categoryLanguage } from "@/features/categories/utils";
 import { useWeekStart } from "@/features/settings/providers/WeekStart";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import useLocalStorage from "@/shared/hooks/useLocalStorage";
@@ -22,7 +22,7 @@ import {
 export const useHabitList = (): UseHabitListResult => {
   const { t, i18n } = useTranslation("habits");
   const { categories } = useCategoriesContext();
-  const spanish = isSpanish(i18n.resolvedLanguage);
+  const language = categoryLanguage(i18n.resolvedLanguage);
   const { weekStart } = useWeekStart();
   const {
     habits,
@@ -45,8 +45,8 @@ export const useHabitList = (): UseHabitListResult => {
   );
 
   const categoryChips = useMemo(
-    () => categories.map((category) => toCategoryChip(category, spanish)),
-    [categories, spanish]
+    () => categories.map((category) => toCategoryChip(category, language)),
+    [categories, language]
   );
 
   const all = useMemo(
@@ -60,11 +60,11 @@ export const useHabitList = (): UseHabitListResult => {
             selectedHabitId,
             t,
             weekStart,
-            findCategoryChip(categories, habit.categoryId, spanish)
+            findCategoryChip(categories, habit.categoryId, language)
           )
         )
       ),
-    [habits, logs, selectedDate, selectedHabitId, t, weekStart, categories, spanish]
+    [habits, logs, selectedDate, selectedHabitId, t, weekStart, categories, language]
   );
 
   const hasUncategorized = all.some((habit) => !habit.category);

@@ -17,13 +17,14 @@ const category = (id: number, name: string, extra: Partial<Category> = {}): Cate
 describe("displayName", () => {
   it("shows a suggestion's name in the current language", () => {
     const health = category(1, "Salud", { prefabKey: "health" });
-    expect(displayName(health, false)).toBe("Health");
-    expect(displayName(health, true)).toBe("Salud");
+    expect(displayName(health, "en")).toBe("Health");
+    expect(displayName(health, "es")).toBe("Salud");
+    expect(displayName(health, "ca")).toBe("Salut");
   });
 
   it("shows the stored name of a plain or unknown category", () => {
-    expect(displayName(category(1, "Gym"), true)).toBe("Gym");
-    expect(displayName(category(1, "Gym", { prefabKey: "gone" }), false)).toBe("Gym");
+    expect(displayName(category(1, "Gym"), "es")).toBe("Gym");
+    expect(displayName(category(1, "Gym", { prefabKey: "gone" }), "en")).toBe("Gym");
   });
 });
 
@@ -31,6 +32,7 @@ describe("keepPrefabKey", () => {
   it("keeps the key while the name matches the suggestion in either language", () => {
     expect(keepPrefabKey("health", " health ")).toBe("health");
     expect(keepPrefabKey("health", "SALUD")).toBe("health");
+    expect(keepPrefabKey("health", "salut")).toBe("health");
   });
 
   it("drops the key on a rename or when there is none", () => {

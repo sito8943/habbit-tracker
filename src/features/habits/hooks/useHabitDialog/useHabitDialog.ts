@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toCategoryChip } from "@/features/categories/models";
 import { useCategoriesContext } from "@/features/categories/providers/Categories";
-import { isSpanish } from "@/features/categories/utils";
+import { categoryLanguage } from "@/features/categories/utils";
 import type { HabitFrequency, HabitKind } from "@/features/habits/models";
 import { useHabitsContext } from "@/features/habits/providers/Habits";
 import type { HabitFormValues, UseHabitDialogProps, UseHabitDialogResult } from "./types";
@@ -25,10 +25,10 @@ export const useHabitDialog = ({
     useHabitsContext();
   const { i18n } = useTranslation();
   const { categories, isLoading: isLoadingCategories } = useCategoriesContext();
-  const spanish = isSpanish(i18n.resolvedLanguage);
+  const language = categoryLanguage(i18n.resolvedLanguage);
   const categoryOptions = useMemo(
-    () => categories.map((category) => toCategoryChip(category, spanish)),
-    [categories, spanish]
+    () => categories.map((category) => toCategoryChip(category, language)),
+    [categories, language]
   );
   const [values, setValues] = useState<HabitFormValues>(() => getInitialValues(habit));
   // `updatedAt` the form values come from; moves only when a conflict is reported, never on refetch
