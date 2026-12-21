@@ -37,6 +37,8 @@ export const useHabitDialog = ({
   // Validation is shown on blur or submit, never while typing
   const [nameTouched, setNameTouched] = useState(false);
   const [submitTried, setSubmitTried] = useState(false);
+  // Counts the submits rejected for invalid fields; the dialog moves focus to the first one each time
+  const [rejectedSubmits, setRejectedSubmits] = useState(0);
 
   // Start from the habit's values (or blank) every time the dialog opens
   if (open !== wasOpen) {
@@ -79,6 +81,7 @@ export const useHabitDialog = ({
     if (isSaving) return;
     if (!fields) {
       setSubmitTried(true);
+      setRejectedSubmits((count) => count + 1);
       return;
     }
     if (habit) {
@@ -103,6 +106,7 @@ export const useHabitDialog = ({
     nameError: (nameTouched || submitTried) && values.name.trim() === "" ? "required" : null,
     goalInvalid,
     hasInvalidFields: submitTried && fields === null,
+    rejectedSubmits,
     error: saveError,
     onNameChange: (name) => update({ name }),
     onNameBlur: () => setNameTouched(true),

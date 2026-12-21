@@ -43,6 +43,8 @@ export type UseHabitDialogResult = {
   goalInvalid: boolean;
   /** A save was tried and a field is wrong: shown at the top of the dialog */
   hasInvalidFields: boolean;
+  /** How many submits were rejected for invalid fields (a change means "focus the first one") */
+  rejectedSubmits: number;
   /** Server error of the last save, shown at the top of the dialog */
   error: Error | null;
   onNameChange: (name: string) => void;

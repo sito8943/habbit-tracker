@@ -52,6 +52,21 @@ describe("HabitDialog", () => {
     expect(requests.some((request) => request.path === "/habits/batch")).toBe(false);
   });
 
+  it("moves focus to the first invalid field after a failed submit", async () => {
+    renderDialog();
+
+    fireEvent.change(await screen.findByLabelText("Goal (optional)"), { target: { value: "50" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+    await screen.findByRole("alert");
+    expect(screen.getByLabelText("Name")).toHaveFocus();
+
+    // Rejected again: focus comes back to the field even after the user moved away
+    screen.getByLabelText("Goal (optional)").focus();
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+    await waitFor(() => expect(screen.getByLabelText("Name")).toHaveFocus());
+  });
+
   it("creates a habit with the defaults: red, every day, starting today", async () => {
     const { requests, onClose } = renderDialog();
 

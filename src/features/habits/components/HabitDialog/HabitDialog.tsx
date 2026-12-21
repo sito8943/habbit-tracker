@@ -1,7 +1,7 @@
 import { faTriangleExclamation, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Dialog } from "@sito/ui";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/Button";
 import { HABIT_NAME_MAX_LENGTH, useHabitDialog } from "@/features/habits/hooks";
@@ -26,6 +26,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
     nameError,
     goalInvalid,
     hasInvalidFields,
+    rejectedSubmits,
     error,
     onNameChange,
     onNameBlur,
@@ -44,6 +45,13 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
   const { t } = useTranslation("habits");
   const fieldId = useId();
   const isQuit = values.kind === HabitKind.Quit;
+  const sectionsRef = useRef<HTMLDivElement>(null);
+
+  // After a rejected submit, the first invalid field takes focus (the alert above names the problem)
+  useEffect(() => {
+    if (rejectedSubmits === 0) return;
+    sectionsRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [rejectedSubmits]);
 
   return (
     <Dialog
@@ -62,7 +70,7 @@ const HabitDialog = ({ open, habit, onClose }: HabitDialogProps) => {
           {error ? error.message : t("dialog.invalidFields")}
         </p>
       ) : null}
-      <div className="habit-dialog__sections">
+      <div ref={sectionsRef} className="habit-dialog__sections">
         <HabitField
           id={`${fieldId}-name`}
           label={t("dialog.name")}
