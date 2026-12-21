@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { WeekStart } from "@/features/habits/models";
 import { getLeadingBlanks } from "@/features/calendar/hooks/useCalendarMonth/utils";
-import { getMonthOf, shiftMonth } from "./utils";
+import { capitalizeFirst, getMonthOf, shiftMonth } from "./utils";
 
 describe("calendar month helpers", () => {
   it("reads the month of a day", () => {
@@ -24,5 +24,14 @@ describe("calendar month helpers", () => {
     expect(getLeadingBlanks(2026, 11, WeekStart.Sunday)).toBe(2);
     expect(getLeadingBlanks(2027, 1, WeekStart.Sunday)).toBe(1);
     expect(getLeadingBlanks(2026, 10, WeekStart.Sunday)).toBe(0);
+  });
+});
+
+describe("capitalizeFirst", () => {
+  it("upper-cases only the first letter, so Catalan and Spanish keep their lower-case 'del'/'de'", () => {
+    expect(capitalizeFirst("desembre del 2026", "ca")).toBe("Desembre del 2026");
+    expect(capitalizeFirst("diciembre de 2026", "es")).toBe("Diciembre de 2026");
+    expect(capitalizeFirst("December 2026", "en")).toBe("December 2026");
+    expect(capitalizeFirst("")).toBe("");
   });
 });

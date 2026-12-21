@@ -14,7 +14,7 @@
 }
 
 .calendar-view__title {
-  @apply m-0 min-w-0 flex-1 basis-60 text-6xl leading-none capitalize;
+  @apply m-0 min-w-0 flex-1 basis-60 text-6xl leading-none;
 }
 
 .calendar-view__today {

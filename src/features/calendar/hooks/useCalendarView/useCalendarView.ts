@@ -5,7 +5,7 @@ import { useHabitsContext } from "@/features/habits/providers/Habits";
 import { today } from "@/features/habits/utils/habits";
 import { MONTH_LABEL_FORMAT } from "./constants";
 import type { UseCalendarViewResult } from "./types";
-import { getMonthOf, shiftMonth } from "./utils";
+import { capitalizeFirst, getMonthOf, shiftMonth } from "./utils";
 
 /** Which month the grid shows; starts on the month of the selected day */
 export const useCalendarView = (): UseCalendarViewResult => {
@@ -32,9 +32,12 @@ export const useCalendarView = (): UseCalendarViewResult => {
 
   return {
     ...visible,
-    monthLabel: new Date(visible.year, visible.month, 1).toLocaleDateString(
-      i18n.resolvedLanguage,
-      MONTH_LABEL_FORMAT
+    monthLabel: capitalizeFirst(
+      new Date(visible.year, visible.month, 1).toLocaleDateString(
+        i18n.resolvedLanguage,
+        MONTH_LABEL_FORMAT
+      ),
+      i18n.resolvedLanguage
     ),
     isCurrentMonth: visible.year === current.year && visible.month === current.month,
     onPrev,
