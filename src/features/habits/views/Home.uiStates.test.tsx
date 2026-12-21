@@ -4,6 +4,8 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import Home from "./Home";
 import { createMockApi, type MockApi, type MockApiSeed } from "@/test/mockApi";
 import { jsonResponse } from "@/test/http";
+import { DEFAULT_HABIT_LIST_OPTIONS, HabitView } from "@/features/habits/hooks";
+import { HABIT_LIST_OPTIONS_STORAGE_KEY } from "@/features/habits/hooks/useHabitList/constants";
 import { createTestQueryClient, renderWithProviders } from "@/test/renderWithProviders";
 
 const renderHome = (seed?: MockApiSeed) => {
@@ -77,6 +79,32 @@ describe("Today loading, error and empty states", () => {
       await screen.findByRole("checkbox", { name: "Mark Read as done" }, { timeout: 10_000 })
     ).toBeInTheDocument();
     expect(screen.queryByText("Loading habits")).not.toBeInTheDocument();
+  });
+
+  it("shows grid-shaped placeholders while the habits load in the grid view", async () => {
+    localStorage.setItem(
+      HABIT_LIST_OPTIONS_STORAGE_KEY,
+      JSON.stringify({ ...DEFAULT_HABIT_LIST_OPTIONS, view: HabitView.Grid })
+    );
+    const api = createMockApi({ habits: [HABIT] });
+    const gate = holdHabitsGets(api);
+    renderWithProviders(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+      { apiManager: api.apiManager }
+    );
+
+    expect(await screen.findByText("Loading habits")).toBeInTheDocument();
+    expect(document.querySelectorAll(".habit-list-skeleton__card").length).toBeGreaterThan(0);
+    expect(screen.queryByText("No habits yet.")).not.toBeInTheDocument();
+
+    gate.release();
+    expect(
+      await screen.findByRole("checkbox", { name: "Mark Read as done" }, { timeout: 10_000 })
+    ).toBeInTheDocument();
+    expect(document.querySelector(".habit-list-skeleton")).toBeNull();
+    localStorage.removeItem(HABIT_LIST_OPTIONS_STORAGE_KEY);
   });
 
   it("shows the failure with Retry, never 'No habits yet', and Retry asks again", async () => {
