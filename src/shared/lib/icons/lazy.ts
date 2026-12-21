@@ -25,7 +25,8 @@ export const loadFaDefinitions = (): Promise<ReadonlyMap<string, IconDefinition>
       definitions = map;
       return map;
     })
-    .catch(() => {
+    .catch((error: unknown) => {
+      console.error("Could not load the Font Awesome icon set", error);
       // Try again the next time something asks
       definitionsLoading = null;
       return new Map<string, IconDefinition>();
@@ -37,7 +38,8 @@ export const loadFaDefinitions = (): Promise<ReadonlyMap<string, IconDefinition>
 export const loadFullCatalog = (): Promise<readonly FullCatalogEntry[]> => {
   catalog ??= import("./catalog.json")
     .then((module) => module.default as unknown as readonly FullCatalogEntry[])
-    .catch(() => {
+    .catch((error: unknown) => {
+      console.error("Could not load the icon catalog", error);
       catalog = null;
       return [];
     });

@@ -47,14 +47,17 @@ const HabitList = ({ onNewHabit }: HabitListProps) => {
   const isGrid = options.view === HabitView.Grid;
 
   /** The items of one section, as rows or as cards: same habits, same order */
-  const renderItems = (habits: HabitListItemViewModel[], showCategory: boolean, other: boolean) => (
+  const renderItems = (
+    habits: HabitListItemViewModel[],
+    { showCategory, isOthersSection }: { showCategory: boolean; isOthersSection: boolean }
+  ) => (
     <ul className={clsx("habit-list__items", { "habit-list__items--grid": isGrid })}>
       {habits.map((habit) =>
         isGrid ? (
           <HabitCard
             key={habit.id}
             habit={habit}
-            other={other}
+            other={isOthersSection}
             disabled={isSyncing}
             onSelect={onSelect}
             onToggle={onToggle}
@@ -64,7 +67,7 @@ const HabitList = ({ onNewHabit }: HabitListProps) => {
             key={habit.id}
             habit={habit}
             showCategory={showCategory}
-            other={other}
+            other={isOthersSection}
             disabled={isSyncing}
             onSelect={onSelect}
             onToggle={onToggle}
@@ -168,13 +171,13 @@ const HabitList = ({ onNewHabit }: HabitListProps) => {
               </span>
             </div>
           ) : null}
-          {renderItems(group.rows, !isGrouped, false)}
+          {renderItems(group.rows, { showCategory: !isGrouped, isOthersSection: false })}
         </div>
       ))}
       {others.length > 0 ? (
         <div className="habit-list__group">
           <h3 className="habit-list__heading">{t("list.others")}</h3>
-          {renderItems(others, true, true)}
+          {renderItems(others, { showCategory: true, isOthersSection: true })}
         </div>
       ) : null}
     </section>

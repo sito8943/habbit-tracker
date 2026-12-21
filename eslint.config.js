@@ -23,6 +23,7 @@ export default defineConfig([
     },
     rules: {
       semi: ["error", "always"],
+      "no-warning-comments": ["error", { terms: ["todo", "fixme"], location: "anywhere" }],
       "no-restricted-imports": [
         "error",
         {
