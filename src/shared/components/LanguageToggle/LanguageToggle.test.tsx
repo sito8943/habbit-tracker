@@ -9,17 +9,17 @@ describe("LanguageToggle", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Switch to Español" }));
 
-    expect(await screen.findByRole("button", { name: "Cambiar a English" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Cambiar a Català" })).toBeInTheDocument();
     expect(i18n.resolvedLanguage).toBe("es");
     expect(document.documentElement.lang).toBe("es");
     expect(localStorage.getItem("focus_habit_language")).toBe("es");
   });
 
   it("goes back to English", async () => {
-    await i18n.changeLanguage("es");
+    await i18n.changeLanguage("ca");
     render(<LanguageToggle />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Cambiar a English" }));
+    fireEvent.click(screen.getByRole("button", { name: "Canvia a English" }));
 
     expect(await screen.findByRole("button", { name: "Switch to Español" })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("en");
