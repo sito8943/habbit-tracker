@@ -145,6 +145,8 @@
     "endDateHint": "Last day it counts. Leave empty for no end.",
     "save": "Save habit",
     "saving": "Saving...",
+    "nameRequired": "Enter a name.",
+    "invalidFields": "Check the highlighted fields and try again.",
     "goalHintQuit": "Days in a row without it.",
     "goalPlaceholderQuit": "e.g. 30 days in a row"
   },

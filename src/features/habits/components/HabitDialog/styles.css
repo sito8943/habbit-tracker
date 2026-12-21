@@ -15,7 +15,7 @@
 }
 
 .habit-dialog__error {
-  @apply mx-0 mt-4 mb-0 text-sm text-error;
+  @apply mx-0 mt-0 mb-4 flex items-center gap-2 text-sm font-medium text-error;
 }
 
 /* Stays at the bottom while the long form scrolls (same as @sito/ui's DialogActions) */

@@ -145,6 +145,8 @@
     "endDateHint": "Último día que cuenta. Vacío = sin fin.",
     "save": "Guardar hábito",
     "saving": "Guardando...",
+    "nameRequired": "Escribe un nombre.",
+    "invalidFields": "Revisa los campos marcados e inténtalo de nuevo.",
     "goalHintQuit": "Días seguidos sin hacerlo.",
     "goalPlaceholderQuit": "p. ej. 30 días seguidos"
   },
