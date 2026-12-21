@@ -2,7 +2,7 @@
 
 Date: 2026-12-21
 
-Status: **planned**
+Status: **in progress** (steps 1-4 and 6 done on `chore/code-health`; step 5 pending, cross-repo)
 
 Summary: The code is in good shape: no TODOs, tests (79 files), one-command setup, CI with lint/test/build. Gaps are small: one boolean-flag helper, a service-worker update hook copied in three apps, `lint` without `--max-warnings 0`, Node 20 actions and no `packageManager`. Read was grep-based plus `jscpd` (5 clones, 0.52%); UI loading/empty states live in `plans/ui-states.md`.
 
@@ -30,9 +30,11 @@ Summary: The code is in good shape: no TODOs, tests (79 files), one-command setu
 
 ## Steps
 
-1. **S** — CI + lint hygiene: bump actions, `--max-warnings 0`, `no-warning-comments` (error unless ticket). Files: `.github/workflows/ci.yml`, `package.json`, `eslint.config.js`.
-2. **S** — `HabitList.tsx`: replace the two boolean params with named render helpers. Files: `HabitList.tsx` (+ test if any).
-3. **S** — `lazy.ts`: log the failed icon load. File: `src/shared/lib/icons/lazy.ts`.
-4. **S** — Add `engines`/`packageManager`; add the "search before writing a helper" line to `CLAUDE.md`.
-5. **M** — Extract `useServiceWorkerUpdate` + `UpdateDialog` to one shared package (new `@sito/app-core` export or `@sito/ui`), then replace the 4 copies (one PR per app). Files: here `src/shared/components/UpdateDialog/*`.
-6. **S** — Optional: `npx jscpd@4 --min-lines 10 src` as a non-blocking CI step.
+1. **S** — ✅ done — CI + lint hygiene: bump actions, `--max-warnings 0`, `no-warning-comments` (error unless ticket). Files: `.github/workflows/ci.yml`, `package.json`, `eslint.config.js`.
+2. **S** — ✅ done — `HabitList.tsx`: replace the two boolean params with named render helpers. Files: `HabitList.tsx` (+ test if any).
+3. **S** — ✅ done — `lazy.ts`: log the failed icon load. File: `src/shared/lib/icons/lazy.ts`.
+4. **S** — ✅ done — Add `engines`/`packageManager`; add the "search before writing a helper" line to `CLAUDE.md`.
+5. **M** — ⏳ pending — Extract `useServiceWorkerUpdate` + `UpdateDialog` to one shared package (new `@sito/app-core` export or `@sito/ui`), then replace the 4 copies (one PR per app). Files: here `src/shared/components/UpdateDialog/*`.
+6. **S** — ✅ done — Optional: `npx jscpd@4 --min-lines 10 src` as a non-blocking CI step.
+
+Notes: the repo stays on npm (`packageManager: npm@10.9.3`, `engines.node: ^22.13.0`), so CI keeps `npm ci` and needs no `pnpm/action-setup`. jscpd in CI is non-blocking; first run: 9 clones (css 4, tsx 3, ts 2), 0.84% duplicated lines.
