@@ -6,7 +6,7 @@
     "close": "Tanca",
     "deleting": "Eliminant..."
   },
-  "empty": "Encara no hi ha categories. Afegeix-ne una amb el botó Nova categoria o tria'n una de suggerida.",
+  "empty": "Encara no hi ha categories. Afegeix-ne una amb el botó Nova categoria o tria’n una de suggerida.",
   "list": {
     "ariaLabel": "Categories",
     "habitCount_one": "{{count}} hàbit",
@@ -35,7 +35,7 @@
   },
   "conflict": {
     "changed": "Aquesta categoria ha canviat en un altre dispositiu. Revisa-la i desa de nou.",
-    "deleted": "Aquesta categoria s'ha eliminat en un altre dispositiu."
+    "deleted": "Aquesta categoria s’ha eliminat en un altre dispositiu."
   },
   "loading": "Carregant les categories",
   "loadFailed": "No s’han pogut carregar les teves categories."

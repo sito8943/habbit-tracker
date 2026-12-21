@@ -57,7 +57,7 @@
     "undoToday": "Desfés avui",
     "undoDay": "Desfés",
     "relapseToday": "He recaigut avui",
-    "undoRelapseToday": "Desfés la recaiguda d'avui",
+    "undoRelapseToday": "Desfés la recaiguda d’avui",
     "relapseDay": "Vaig recaure aquest dia",
     "undoRelapseDay": "Desfés aquesta recaiguda"
   },
@@ -74,7 +74,7 @@
   },
   "celebration": {
     "title": "Bona feina!",
-    "message": "Tots els hàbits d'avui, fets."
+    "message": "Tots els hàbits d’avui, fets."
   },
   "today": {
     "greeting": {
@@ -88,7 +88,7 @@
   "list": {
     "ariaLabel": "Hàbits",
     "empty": "Encara no tens hàbits.",
-    "emptyHint": "Et porta menys d'un minut. Ho podràs canviar més tard.",
+    "emptyHint": "Et porta menys d’un minut. Ho podràs canviar més tard.",
     "noStreak": "Encara sense ratxa",
     "openDetails": "Obre els detalls de {{name}}",
     "markDone": "Marca {{name}} com a fet",
@@ -96,9 +96,9 @@
     "heading": "Hàbits",
     "others": "Altres dies",
     "nothingDue": "Res pendent aquest dia.",
-    "toggleFailed": "No s'ha pogut desar, torna-ho a provar.",
+    "toggleFailed": "No s’ha pogut desar, torna-ho a provar.",
     "loading": "Carregant hàbits",
-    "loadFailed": "No s'han pogut carregar els teus hàbits.",
+    "loadFailed": "No s’han pogut carregar els teus hàbits.",
     "new": "Afegeix el teu primer hàbit",
     "allDone": "Tot fet per aquest dia.",
     "noMatchClear": "Treu els filtres",
@@ -118,17 +118,17 @@
     "streakLabel": "Ratxa ({{unit}})",
     "bestStreak": "Millor ratxa",
     "openDetails": "Mostra els detalls",
-    "delete": "Elimina l'hàbit",
+    "delete": "Elimina l’hàbit",
     "cleanLabel": "Sense recaure ({{unit}})"
   },
   "deleteDialog": {
     "title": "Eliminar «{{name}}»?",
-    "body": "El seu historial també s'eliminarà. No es pot desfer.",
-    "confirm": "Elimina l'hàbit"
+    "body": "El seu historial també s’eliminarà. No es pot desfer.",
+    "confirm": "Elimina l’hàbit"
   },
   "dialog": {
     "titleNew": "Nou hàbit",
-    "titleEdit": "Edita l'hàbit",
+    "titleEdit": "Edita l’hàbit",
     "name": "Nom",
     "namePlaceholder": "p. ex. Llegir 20 minuts",
     "time": "Hora (opcional)",
@@ -138,7 +138,7 @@
     "goalHint": "Un total a assolir.",
     "endDate": "Acaba el (opcional)",
     "endDateHint": "Últim dia que compta. Buit = sense final.",
-    "save": "Desa l'hàbit",
+    "save": "Desa l’hàbit",
     "saving": "Desant...",
     "nameRequired": "Escriu un nom.",
     "invalidFields": "Revisa els camps marcats i torna-ho a provar.",
@@ -150,7 +150,7 @@
     "searchLabel": "Cerca icones",
     "searchPlaceholder": "Aigua, llegir, córrer…",
     "default": "Sense icona, fes servir la inicial",
-    "noResults": "No s'han trobat icones.",
+    "noResults": "No s’han trobat icones.",
     "credit": "Icones: Font Awesome Free (CC BY 4.0)",
     "initial": "Aa",
     "searching": "Cercant entre totes les icones…"
@@ -184,7 +184,7 @@
         "hint": "De {{min}} a {{max}}."
       },
       "weekdays_min": {
-        "label": "Almenys N d'aquests dies",
+        "label": "Almenys N d’aquests dies",
         "hint": "De {{min}} als dies triats."
       }
     }
@@ -203,8 +203,8 @@
     "countQuit": "{{done}}/{{total}} dies seguits"
   },
   "heatmap": {
-    "ariaLabel": "Proporció d'hàbits fets cada dia en les últimes 26 setmanes",
-    "compactAriaLabel": "Proporció d'hàbits fets cada dia",
+    "ariaLabel": "Proporció d’hàbits fets cada dia en les últimes 26 setmanes",
+    "compactAriaLabel": "Proporció d’hàbits fets cada dia",
     "less": "Menys",
     "more": "Més"
   },
@@ -304,7 +304,7 @@
   "period": {
     "thisWeek": "{{done}}/{{target}} aquesta setmana",
     "thisMonth": "{{done}}/{{target}} aquest mes",
-    "ariaLabel": "Progrés d'aquest període"
+    "ariaLabel": "Progrés d’aquest període"
   },
   "shortcuts": {
     "title": "Dreceres de teclat",
@@ -317,7 +317,7 @@
     "help": "Mostra aquesta ajuda"
   },
   "conflict": {
-    "changed": "Aquest hàbit ha canviat en un altre dispositiu. Revisa'l i desa de nou.",
-    "deleted": "Aquest hàbit s'ha eliminat en un altre dispositiu."
+    "changed": "Aquest hàbit ha canviat en un altre dispositiu. Revisa’l i desa de nou.",
+    "deleted": "Aquest hàbit s’ha eliminat en un altre dispositiu."
   }
 }

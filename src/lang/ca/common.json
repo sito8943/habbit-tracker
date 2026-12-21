@@ -58,12 +58,12 @@
     },
     "data": {
       "title": "Dades",
-      "hint": "Desa els teus hàbits, registres i categories en un fitxer, o carrega'n una còpia. Importar combina: afegeix el que és nou i actualitza el que ja tens, sense esborrar res.",
+      "hint": "Desa els teus hàbits, registres i categories en un fitxer, o carrega’n una còpia. Importar combina: afegeix el que és nou i actualitza el que ja tens, sense esborrar res.",
       "export": "Exporta",
       "import": "Importa",
       "fileLabel": "Fitxer de còpia",
       "exported": "Còpia desada com a {{file}}.",
-      "exportError": "No s'han pogut exportar les teves dades. Torna-ho a provar.",
+      "exportError": "No s’han pogut exportar les teves dades. Torna-ho a provar.",
       "imported": "Importació completa: {{habits}} hàbits, {{logs}} registres, {{categories}} categories.",
       "importError": "La importació ha fallat. Repetir-la amb el mateix fitxer és segur.",
       "errors": {
@@ -74,7 +74,7 @@
       },
       "dialog": {
         "title": "Importar la còpia?",
-        "body": "El fitxer es combinarà amb les teves dades: el que ja tens s'actualitza i la resta s'afegeix. No s'esborra res.",
+        "body": "El fitxer es combinarà amb les teves dades: el que ja tens s’actualitza i la resta s’afegeix. No s’esborra res.",
         "habits": "Hàbits: {{n}}",
         "logs": "Registres: {{n}}",
         "categories": "Categories: {{n}}",
@@ -110,7 +110,7 @@
   },
   "pwaUpdate": {
     "title": "Nova versió disponible",
-    "description": "S'ha desplegat una nova versió de l'aplicació. Actualitza per fer servir els últims canvis.",
+    "description": "S’ha desplegat una nova versió de l’aplicació. Actualitza per fer servir els últims canvis.",
     "update": "Actualitza",
     "later": "Més tard",
     "close": "Tanca"
@@ -121,15 +121,15 @@
   },
   "privacy": {
     "notice": {
-      "title": "Estadístiques d'ús anònimes",
-      "body": "Ens permets comptar quines funcions de Focus Habit s'utilitzen i en quin dia? Mai rebem qui ets, el teu compte, dispositiu, adreça IP ni els teus hàbits. Ho pots canviar més tard a Configuració.",
+      "title": "Estadístiques d’ús anònimes",
+      "body": "Ens permets comptar quines funcions de Focus Habit s’utilitzen i en quin dia? Mai rebem qui ets, el teu compte, dispositiu, adreça IP ni els teus hàbits. Ho pots canviar més tard a Configuració.",
       "accept": "Permet",
       "decline": "No permetis"
     },
     "settings": {
       "title": "Privadesa",
-      "hint": "Recomptes anònims de quines funcions s'utilitzen i en quin dia. No s'envia usuari, compte, dispositiu, IP ni contingut, i els recomptes van al nostre propi servei.",
-      "label": "Estadístiques d'ús anònimes",
+      "hint": "Recomptes anònims de quines funcions s’utilitzen i en quin dia. No s’envia usuari, compte, dispositiu, IP ni contingut, i els recomptes van al nostre propi servei.",
+      "label": "Estadístiques d’ús anònimes",
       "allowed": "Permet",
       "declined": "No permetis"
     }
