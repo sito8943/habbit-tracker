@@ -8,10 +8,11 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { EmptyState, LoadStatus, NoResults, Skeleton } from "@sito/ui";
+import { EmptyState, LoadStatus, NoResults } from "@sito/ui";
 import { CategoryChip } from "@/features/categories/components/CategoryChip";
 import { HabitView, useHabitList, type HabitListItemViewModel } from "@/features/habits/hooks";
 import { HabitCard } from "@/features/habits/components/HabitCard";
+import { HabitListSkeleton } from "@/features/habits/components/HabitListSkeleton";
 import { HabitListOptions } from "@/features/habits/components/HabitListOptions";
 import { HabitViewToggle } from "@/features/habits/components/HabitViewToggle";
 import { Button } from "@/shared/components/Button";
@@ -84,7 +85,7 @@ const HabitList = ({ onNewHabit }: HabitListProps) => {
         className="habit-list__status"
         status={isLoading ? "loading" : "error"}
         loadingLabel={t("list.loading")}
-        skeleton={<Skeleton variant="rows" count={4} label={t("list.loading")} />}
+        skeleton={<HabitListSkeleton view={options.view} label={t("list.loading")} />}
         message={t("list.loadFailed")}
         icon={<FontAwesomeIcon icon={faTriangleExclamation} />}
         retryLabel={t("list.retry")}

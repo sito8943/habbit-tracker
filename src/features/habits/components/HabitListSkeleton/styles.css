@@ -1,0 +1,64 @@
+@reference "@/index.css";
+
+/* Same grid and card size as the habit list (see HabitList and HabitCard styles). Like the lib
+   skeleton, it fades in after a short delay so a fast answer never flashes it. */
+.habit-list-skeleton {
+  animation: habit-list-skeleton-in var(--sito-ui-motion-duration-loading-in, 200ms)
+    var(--sito-ui-motion-loading-delay, 500ms) var(--sito-ui-motion-easing-standard, ease-out) both;
+}
+
+.habit-list-skeleton__label {
+  @apply sr-only;
+}
+
+.habit-list-skeleton__grid {
+  @apply m-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-3 2xl:grid-cols-4;
+}
+
+.habit-list-skeleton__card {
+  @apply m-0 flex min-h-32 min-w-0 flex-col items-start gap-2 rounded-xl border border-solid border-outline-variant bg-surface p-3 shadow-1;
+}
+
+.habit-list-skeleton__tile {
+  @apply size-10 shrink-0 rounded-xl;
+}
+
+.habit-list-skeleton__name {
+  @apply h-4 w-3/4 rounded;
+}
+
+.habit-list-skeleton__sub {
+  @apply mt-auto h-3 w-1/2 rounded;
+}
+
+.habit-list-skeleton__tile,
+.habit-list-skeleton__name,
+.habit-list-skeleton__sub {
+  @apply bg-surface-container-high;
+  animation: habit-list-skeleton-pulse 2s var(--sito-ui-motion-easing-standard, ease-in-out)
+    infinite;
+}
+
+@keyframes habit-list-skeleton-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes habit-list-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habit-list-skeleton,
+  .habit-list-skeleton__tile,
+  .habit-list-skeleton__name,
+  .habit-list-skeleton__sub {
+    animation: none;
+  }
+}
