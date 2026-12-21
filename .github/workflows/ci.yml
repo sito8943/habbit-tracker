@@ -45,6 +45,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Duplicate code (jscpd, non-blocking)
+        continue-on-error: true
+        run: npx --yes jscpd src --min-lines 10 --ignore "**/*.test.ts,**/*.test.tsx" --reporters consoleFull
+
   deploy-preview:
     # Fork PRs have no access to secrets
     if: >-
