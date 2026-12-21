@@ -1,7 +1,10 @@
 import { afterEach, beforeEach } from "vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import i18n from "@/i18n";
+
+// findBy*/waitFor default to 1 s, too short when the full suite loads every core
+configure({ asyncUtilTimeout: 5_000 });
 
 // Specs assert the English copy whatever the machine language is
 beforeEach(async () => {
