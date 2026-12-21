@@ -100,6 +100,8 @@ export type UseHabitListResult = {
   isLoading: boolean;
   /** The habits never loaded: show the failure with Retry, not the empty state */
   loadError: Error | null;
+  /** Request id the server gave the failed load, to quote to support; none when it sent none */
+  loadErrorId: string | undefined;
   retry: () => void;
   onToggle: (habitId: number) => void;
   onSelect: (habitId: number) => void;

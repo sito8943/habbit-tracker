@@ -41,6 +41,7 @@ const HabitList = ({ onNewHabit }: HabitListProps) => {
     isRefreshing,
     isLoading,
     loadError,
+    loadErrorId,
     retry,
     allDone,
     clearFilters,
@@ -91,6 +92,11 @@ const HabitList = ({ onNewHabit }: HabitListProps) => {
         retryLabel={t("list.retry")}
         retryIcon={<FontAwesomeIcon icon={faRotateRight} />}
         onRetry={retry}
+        errorId={loadErrorId}
+        errorIdLabel={t("list.errorId")}
+        copyLabel={t("list.copyErrorId")}
+        copiedLabel={t("list.copiedErrorId")}
+        copyFailedLabel={t("list.copyErrorIdFailed")}
       />
     );
   }
