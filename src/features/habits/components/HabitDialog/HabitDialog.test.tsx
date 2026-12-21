@@ -18,15 +18,38 @@ const renderDialog = (
 };
 
 describe("HabitDialog", () => {
-  it("disables Save while the name is blank", async () => {
-    renderDialog();
+  it("does not complain about a blank name while typing, only on blur or submit", async () => {
+    const { requests } = renderDialog();
 
-    const save = await screen.findByRole("button", { name: "Save habit" });
-    expect(save).toBeDisabled();
-    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "  " } });
-    expect(save).toBeDisabled();
-    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Read" } });
+    const name = await screen.findByLabelText("Name");
+    const save = screen.getByRole("button", { name: "Save habit" });
     expect(save).toBeEnabled();
+    fireEvent.change(name, { target: { value: "  " } });
+    expect(screen.queryByText("Enter a name.")).not.toBeInTheDocument();
+
+    fireEvent.blur(name);
+    expect(screen.getByText("Enter a name.")).toBeInTheDocument();
+    expect(name).toHaveAttribute("aria-invalid", "true");
+    expect(name).toHaveAccessibleDescription(/Enter a name/);
+
+    fireEvent.change(name, { target: { value: "Read" } });
+    expect(screen.queryByText("Enter a name.")).not.toBeInTheDocument();
+    expect(name).not.toHaveAttribute("aria-invalid");
+    expect(requests.some((request) => request.path === "/habits/batch")).toBe(false);
+  });
+
+  it("a blank submit shows the error at the top and the field, and keeps the other values", async () => {
+    const { requests, onClose } = renderDialog();
+
+    fireEvent.change(await screen.findByLabelText("Goal (optional)"), { target: { value: "50" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Check the highlighted fields and try again.");
+    expect(screen.getByText("Enter a name.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Goal (optional)")).toHaveValue(50);
+    expect(onClose).not.toHaveBeenCalled();
+    expect(requests.some((request) => request.path === "/habits/batch")).toBe(false);
   });
 
   it("creates a habit with the defaults: red, every day, starting today", async () => {
@@ -88,7 +111,8 @@ describe("HabitDialog", () => {
     }
 
     expect(screen.getByText("Pick at least one day.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Save habit" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
+    expect(await screen.findByText("Check the highlighted fields and try again.")).toBeVisible();
   });
 
   it.each([
@@ -112,13 +136,17 @@ describe("HabitDialog", () => {
   });
 
   it("blocks a number out of range", async () => {
-    renderDialog();
+    const { onClose, requests } = renderDialog();
 
     fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Walk" } });
     fireEvent.click(screen.getByRole("button", { name: "Times per week" }));
     fireEvent.change(screen.getByLabelText("Times per week"), { target: { value: "9" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save habit" }));
 
-    expect(screen.getByRole("button", { name: "Save habit" })).toBeDisabled();
+    // The browser's own range check stops the submit with its message at the field
+    expect(screen.getByLabelText("Times per week")).toBeInvalid();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(requests.some((request) => request.path === "/habits/batch")).toBe(false);
   });
 
   it("edits a habit: prefilled, saved with PATCH, start date untouched", async () => {
@@ -260,6 +288,14 @@ describe("HabitDialog", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/name is taken/i);
     expect(onClose).not.toHaveBeenCalled();
+    // Typed values stay, and the error is the first thing in the dialog
+    expect(screen.getByLabelText("Name")).toHaveValue("Read");
+    const dialog = screen.getByRole("dialog");
+    expect(
+      screen.getByRole("alert").compareDocumentPosition(screen.getByLabelText("Name")) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(dialog).toContainElement(screen.getByRole("alert"));
   });
 
   describe("category", () => {
