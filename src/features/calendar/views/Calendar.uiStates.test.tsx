@@ -42,6 +42,8 @@ describe("Calendar loading and error states", () => {
     gate.fail("req-cal-1");
     expect(await screen.findByText("Couldn’t load your habits.")).toBeInTheDocument();
     expect(screen.getByText(/Error ID/)).toHaveTextContent("req-cal-1");
+    // The failure is told once: no second notice under the box
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
     expect(screen.queryByText("No habits on this day")).not.toBeInTheDocument();
     expect(screen.queryByText("0/0")).not.toBeInTheDocument();
 

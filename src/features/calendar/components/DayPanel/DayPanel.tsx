@@ -49,7 +49,8 @@ const DayPanel = () => {
           <span className="day-panel__summary">{summary}</span>
         </div>
       )}
-      {error ? (
+      {/* A failed load is already told by the box above; the notice is for failed actions */}
+      {error && !loadError ? (
         <Notice role="alert" tone="error">
           {error.message}
         </Notice>
